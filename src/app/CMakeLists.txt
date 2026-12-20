@@ -14,6 +14,38 @@ endif()
 
 set_target_properties(scapp PROPERTIES OUTPUT_NAME ${APP_EXE_NAME})
 
+# The controls style: every page's `import QtQuick.Controls` resolves to it,
+# with Basic filling in for controls it doesn't restyle.
+qt_add_library(scstyle STATIC)
+set_source_files_properties(style/Chevron.qml PROPERTIES QT_QML_INTERNAL_TYPE TRUE)
+qt_add_qml_module(scstyle
+    URI ScStyle
+    VERSION 1.0
+    IMPORTS QtQuick.Controls.Basic
+    QML_FILES
+        style/Button.qml
+        style/CheckBox.qml
+        style/Chevron.qml
+        style/ComboBox.qml
+        style/ItemDelegate.qml
+        style/Menu.qml
+        style/MenuItem.qml
+        style/MenuSeparator.qml
+        style/Popup.qml
+        style/ProgressBar.qml
+        style/ScrollBar.qml
+        style/ScrollIndicator.qml
+        style/Slider.qml
+        style/SpinBox.qml
+        style/SplitView.qml
+        style/TabBar.qml
+        style/TabButton.qml
+        style/TextArea.qml
+        style/TextField.qml
+        style/ToolTip.qml
+)
+set_target_properties(scstyle PROPERTIES QT_QMLCACHEGEN_ARGUMENTS "--only-bytecode")
+
 set(SC_QML_SINGLETONS
     qml/Theme.qml
 )
@@ -29,6 +61,8 @@ qt_add_qml_module(scapp
         DocsController.h DocsController.cpp
         LogModel.h LogModel.cpp
         LoadoutController.h LoadoutController.cpp
+        FpsLoadoutController.h FpsLoadoutController.cpp
+        PickerTable.h PickerTable.cpp
         MissionsController.h MissionsController.cpp
         EnhancementsController.h EnhancementsController.cpp
         ExplorerController.h ExplorerController.cpp
@@ -51,6 +85,16 @@ qt_add_qml_module(scapp
         qml/components/StatusFooter.qml
         qml/components/NavBar.qml
         qml/components/CoachMarkOverlay.qml
+        qml/components/Card.qml
+        qml/components/Stat.qml
+        qml/components/KeyValue.qml
+        qml/components/Pill.qml
+        qml/components/ItemPicker.qml
+        qml/components/SlotList.qml
+        qml/components/StatStrip.qml
+        qml/components/TabbedPanel.qml
+        qml/components/PanelPage.qml
+        qml/components/SavedLoadouts.qml
         qml/pages/StringsPage.qml
         qml/pages/ConfigPage.qml
         qml/pages/EnhancementsPage.qml
@@ -58,6 +102,7 @@ qt_add_qml_module(scapp
         qml/pages/BlueprintsPage.qml
         qml/pages/MissionsPage.qml
         qml/pages/LoadoutPage.qml
+        qml/pages/FpsLoadoutPage.qml
         qml/pages/GameSettingsPage.qml
         qml/pages/ExplorerPage.qml
         qml/pages/SimplePage.qml
@@ -82,6 +127,7 @@ qt_add_resources(scapp "bundled_data"
 target_include_directories(scapp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(scapp PRIVATE
     sccore
+    scstyleplugin
     Qt6::Gui
     Qt6::Qml
     Qt6::Quick

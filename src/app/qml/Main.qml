@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
@@ -19,6 +19,9 @@ ApplicationWindow {
     title: App.fmt(qsTr("window.title"), { version: App.version })
     color: Theme.window
 
+    // The controls style (src/app/style) reads only these roles: mid is an
+    // input border, midlight a hairline, light a hover fill, dark an icon, and
+    // brightText the ink on an accent fill.
     palette.window: Theme.window
     palette.windowText: Theme.text
     palette.base: Theme.base
@@ -26,17 +29,29 @@ ApplicationWindow {
     palette.text: Theme.text
     palette.button: Theme.button
     palette.buttonText: Theme.text
+    palette.brightText: Theme.accentText
     palette.highlight: Theme.highlight
     palette.highlightedText: Theme.highlightedText
+    palette.accent: Theme.accent
     palette.toolTipBase: Theme.tooltip
     palette.toolTipText: Theme.text
     palette.placeholderText: Theme.placeholder
     palette.link: Theme.link
-    palette.mid: Theme.border
-    palette.light: Theme.alternateBase
-    palette.dark: Theme.border
-    palette.midlight: Theme.button
-    palette.shadow: "#000000"
+    palette.mid: Theme.borderStrong
+    palette.midlight: Theme.border
+    palette.light: Theme.raised
+    palette.dark: Theme.dim
+    palette.shadow: Theme.shadow
+
+    readonly property string uiFont: {
+        const families = Qt.fontFamilies()
+        for (const f of ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans"])
+            if (families.indexOf(f) >= 0)
+                return f
+        return ""
+    }
+    font.pixelSize: Theme.fontSize
+    onUiFontChanged: if (uiFont !== "") font.family = uiFont
 
     readonly property var pages: [
         { id: "strings", title: qsTr("tabs.string_editor") },
@@ -45,6 +60,7 @@ ApplicationWindow {
         { id: "blueprints", title: qsTr("tabs.blueprint_tracker") },
         { id: "missions", title: qsTr("tabs.missions") },
         { id: "loadout", title: qsTr("tabs.loadout") },
+        { id: "fps_loadout", title: qsTr("tabs.fps_loadout") },
         { id: "gamesettings", title: qsTr("tabs.game_settings") },
         { id: "explorer", title: qsTr("scx.tab_explorer") },
         { id: "log", title: qsTr("tabs.log") },
@@ -105,6 +121,8 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
+        if (uiFont !== "")
+            font.family = uiFont
         if (tourStep >= 0) {
             Qt.callLater(() => { tutorial.start(); for (let i = 0; i < tourStep; ++i) tutorial.next() })
             return
@@ -127,31 +145,47 @@ ApplicationWindow {
         spacing: 0
         Rectangle {
             Layout.fillWidth: true
-            implicitHeight: 54
+            implicitHeight: 58
             color: Theme.window
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: 16
-                anchors.rightMargin: 16
-                spacing: 14
+                anchors.leftMargin: 18
+                anchors.rightMargin: 18
+                spacing: 12
+                Rectangle {
+                    implicitWidth: 28
+                    implicitHeight: 28
+                    radius: 8
+                    color: Theme.accentSoft
+                    border.color: Theme.alpha(Theme.accent, 0.55)
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: 10
+                        height: 10
+                        radius: 2
+                        rotation: 45
+                        color: Theme.accent
+                    }
+                }
                 ColumnLayout {
-                    spacing: 0
+                    spacing: 1
                     Label {
                         text: App.appName.toUpperCase()
                         color: Theme.title
-                        font.pixelSize: 22
-                        font.bold: true
-                        font.letterSpacing: 3
+                        font.pixelSize: 17
+                        font.weight: Font.DemiBold
+                        font.letterSpacing: 3.5
                     }
                     Label {
                         text: qsTr("scx.tagline")
                         color: Theme.tagline
-                        font.pixelSize: 10
-                        font.letterSpacing: 2
+                        font.pixelSize: 9
+                        font.letterSpacing: 1.8
                     }
                 }
                 Item { Layout.fillWidth: true }
                 AppButton {
+                    role: "ghost"
                     visible: !window.simple
                     text: qsTr("toolbar.tutorial_btn")
                     tip: qsTr("toolbar.tutorial_tooltip")
@@ -160,6 +194,7 @@ ApplicationWindow {
                 }
                 AppButton {
                     objectName: "helpButton"
+                    role: "ghost"
                     visible: !window.simple
                     text: qsTr("toolbar.help_btn")
                     tip: qsTr("toolbar.help_tooltip")
@@ -167,7 +202,13 @@ ApplicationWindow {
                     checked: helpDrawer.opened
                     onClicked: helpDrawer.opened ? helpDrawer.close() : helpDrawer.open()
                 }
-                Label { text: qsTr("scx.channel_label"); color: Theme.dim }
+                Rectangle {
+                    visible: !window.simple
+                    implicitWidth: 1
+                    implicitHeight: 22
+                    color: Theme.border
+                }
+                Label { text: qsTr("scx.channel_label"); color: Theme.placeholder; font.pixelSize: Theme.smallFont + 1 }
                 ComboBox {
                     id: channelCombo
                     objectName: "channelCombo"
@@ -175,7 +216,7 @@ ApplicationWindow {
                     currentIndex: App.channels.indexOf(App.channel)
                     enabled: !App.busy
                     onActivated: (i) => App.channel = App.channels[i]
-                    implicitWidth: 150
+                    implicitWidth: 140
                     delegate: ItemDelegate {
                         required property int index
                         required property string modelData
@@ -213,6 +254,7 @@ ApplicationWindow {
         BlueprintsPage {}
         MissionsPage { active: window.page === "missions" }
         LoadoutPage { active: window.page === "loadout" }
+        FpsLoadoutPage { active: window.page === "fps_loadout" }
         GameSettingsPage { active: window.page === "gamesettings" }
         ExplorerPage { active: window.page === "explorer"; revealPath: window.explorerPath }
         LogPage {}

@@ -1,22 +1,28 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
 Rectangle {
-    implicitHeight: 26
-    color: Theme.panel
-    border.color: Theme.border
+    implicitHeight: 28
+    color: Theme.window
+
+    Rectangle {
+        anchors.top: parent.top
+        width: parent.width
+        height: 1
+        color: Theme.border
+    }
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
+        anchors.leftMargin: 14
+        anchors.rightMargin: 14
         spacing: 16
 
         Label {
             text: App.statusText
-            color: Theme.text
+            color: Theme.dim
             elide: Text.ElideRight
             Layout.fillWidth: true
             font.pixelSize: Theme.smallFont
@@ -31,11 +37,21 @@ Rectangle {
             color: Theme.placeholder
             font.pixelSize: Theme.smallFont
         }
-        Label {
-            text: App.fmt(qsTr("status_bar.channel_indicator"), { channel: App.channel })
-            color: Theme.title
-            font.pixelSize: Theme.smallFont
-            font.bold: true
+        Row {
+            spacing: 6
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 6
+                height: 6
+                radius: 3
+                color: Theme.accent
+            }
+            Label {
+                text: App.fmt(qsTr("status_bar.channel_indicator"), { channel: App.channel })
+                color: Theme.accent
+                font.pixelSize: Theme.smallFont
+                font.weight: Font.DemiBold
+            }
         }
         Label {
             text: "v" + App.version

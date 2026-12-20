@@ -1,6 +1,7 @@
 #include "LoadoutController.h"
 
 #include "AppController.h"
+#include "PickerTable.h"
 #include "core/i18n/Translator.h"
 #include "core/pipeline/Extraction.h"
 #include "core/text/IniFile.h"
@@ -108,9 +109,9 @@ QString trackingShort(const QString &signal)
     return signal;
 }
 
-QVariantMap statRow(const char *labelKey, const QString &value)
+QVariantMap statRow(const char *labelKey, const QString &value, const QVariant &sort = {})
 {
-    return {{QStringLiteral("label"), text(labelKey)}, {QStringLiteral("value"), value}};
+    return statCell(labelKey, text(labelKey), value, sort);
 }
 
 QString sectionOfType(const QString &t)
@@ -585,79 +586,80 @@ QVariantList LoadoutController::statsOf(const Item &item) const
 {
     QVariantList out;
     if (const auto &w = item.weapon) {
-        out << statRow("loadout.stat_alpha", num(w->alpha(), 1))
-            << statRow("loadout.stat_rate", num(w->fireRate) + QStringLiteral(" rpm"))
-            << statRow("loadout.stat_burst", num(w->burstDps()))
-            << statRow("loadout.stat_sustained", num(w->sustainedDps(current_.weaponEfficiency)));
+        const double sustained = w->sustainedDps(current_.weaponEfficiency);
+        out << statRow("loadout.stat_alpha", num(w->alpha(), 1), w->alpha())
+            << statRow("loadout.stat_rate", num(w->fireRate) + QStringLiteral(" rpm"), w->fireRate)
+            << statRow("loadout.stat_burst", num(w->burstDps()), w->burstDps())
+            << statRow("loadout.stat_sustained", num(sustained), sustained);
         if (w->regenerates)
-            out << statRow("loadout.stat_capacitor", num(w->ammo));
+            out << statRow("loadout.stat_capacitor", num(w->ammo), w->ammo);
         else if (w->ammo > 0)
-            out << statRow("loadout.stat_ammo", num(w->ammo));
-        out << statRow("loadout.stat_speed", num(w->speed) + QStringLiteral(" m/s"))
-            << statRow("loadout.stat_range", metres(w->range));
+            out << statRow("loadout.stat_ammo", num(w->ammo), w->ammo);
+        out << statRow("loadout.stat_speed", num(w->speed) + QStringLiteral(" m/s"), w->speed)
+            << statRow("loadout.stat_range", metres(w->range), w->range);
         if (w->penetration > 0)
-            out << statRow("loadout.stat_penetration", num(w->penetration, 2) + QStringLiteral(" m"));
+            out << statRow("loadout.stat_penetration", num(w->penetration, 2) + QStringLiteral(" m"),
+                           w->penetration);
         if (const double fire = w->timeToOverheat(); fire > 0)
             out << statRow("loadout.stat_overheat",
-                           seconds(fire) + QStringLiteral(" / ") + seconds(w->overheatFixTime));
+                           seconds(fire) + QStringLiteral(" / ") + seconds(w->overheatFixTime), fire);
     }
     if (const auto &m = item.missile)
-        out << statRow("loadout.stat_damage", num(m->damage.total()))
+        out << statRow("loadout.stat_damage", num(m->damage.total()), m->damage.total())
             << statRow("loadout.stat_tracking", trackingShort(m->tracking))
-            << statRow("loadout.stat_lock", seconds(m->lockTime))
+            << statRow("loadout.stat_lock", seconds(m->lockTime), m->lockTime)
             << statRow("loadout.stat_lock_range",
-                       metres(m->lockRangeMin) + QStringLiteral(" – ") + metres(m->lockRangeMax))
-            << statRow("loadout.stat_speed", num(m->speed) + QStringLiteral(" m/s"));
+                       metres(m->lockRangeMin) + QStringLiteral(" – ") + metres(m->lockRangeMax),
+                       m->lockRangeMax)
+            << statRow("loadout.stat_speed", num(m->speed) + QStringLiteral(" m/s"), m->speed);
     if (const auto &s = item.shield)
-        out << statRow("loadout.stat_shield_hp", num(s->hp))
-            << statRow("loadout.stat_regen", num(s->regen) + QStringLiteral(" HP/s"))
+        out << statRow("loadout.stat_shield_hp", num(s->hp), s->hp)
+            << statRow("loadout.stat_regen", num(s->regen) + QStringLiteral(" HP/s"), s->regen)
             << statRow("loadout.stat_delays",
-                       seconds(s->damagedDelay) + QStringLiteral(" / ") + seconds(s->downedDelay));
+                       seconds(s->damagedDelay) + QStringLiteral(" / ") + seconds(s->downedDelay),
+                       s->damagedDelay);
     if (item.resources.powerOutput > 0)
-        out << statRow("loadout.stat_power_output", num(item.resources.powerOutput));
+        out << statRow("loadout.stat_power_output", num(item.resources.powerOutput),
+                       item.resources.powerOutput);
     if (item.resources.coolantOutput > 0)
-        out << statRow("loadout.stat_coolant", num(item.resources.coolantOutput));
+        out << statRow("loadout.stat_coolant", num(item.resources.coolantOutput),
+                       item.resources.coolantOutput);
     if (const auto &q = item.quantum)
-        out << statRow("loadout.stat_speed", num(q->speed / 1000) + QStringLiteral(" km/s"))
-            << statRow("loadout.stat_spool", seconds(q->spoolTime))
-            << statRow("loadout.stat_cooldown", seconds(q->cooldown))
-            << statRow("loadout.stat_qfuel", num(q->fuelPerGm * 1000, 2) + QStringLiteral(" mSCU/Gm"));
+        out << statRow("loadout.stat_speed", num(q->speed / 1000) + QStringLiteral(" km/s"), q->speed)
+            << statRow("loadout.stat_spool", seconds(q->spoolTime), q->spoolTime)
+            << statRow("loadout.stat_cooldown", seconds(q->cooldown), q->cooldown)
+            << statRow("loadout.stat_qfuel", num(q->fuelPerGm * 1000, 2) + QStringLiteral(" mSCU/Gm"),
+                       q->fuelPerGm);
     if (const auto &c = item.countermeasure)
-        out << statRow(c->kind == u"Noise" ? "loadout.stat_noise" : "loadout.stat_decoys", num(c->ammo));
+        out << statRow(c->kind == u"Noise" ? "loadout.stat_noise" : "loadout.stat_decoys", num(c->ammo),
+                       c->ammo);
     if (item.resources.powerDraw > 0 && item.type != u"WeaponGun")
-        out << statRow("loadout.stat_power", num(item.resources.powerDraw, 1));
+        out << statRow("loadout.stat_power", num(item.resources.powerDraw, 1), item.resources.powerDraw);
     if (item.resources.em > 0)
-        out << statRow("loadout.stat_em", num(item.resources.em));
+        out << statRow("loadout.stat_em", num(item.resources.em), item.resources.em);
     if (item.resources.ir > 0)
-        out << statRow("loadout.stat_ir", num(item.resources.ir));
+        out << statRow("loadout.stat_ir", num(item.resources.ir), item.resources.ir);
     return out;
 }
 
-QVariantList LoadoutController::compatibleItems(const QString &path) const
+QVariantMap LoadoutController::compatibleItems(const QString &path) const
 {
-    QVariantList out;
+    QVariantList entries;
     const Slot *slot = loadout_.find(path);
     if (!slot)
-        return out;
-    for (const Item *item : loadout_.compatible(path)) {
-        QStringList summary;
-        const QVariantList stats = statsOf(*item);
-        for (qsizetype i = 0; i < stats.size() && i < 4; ++i) {
-            const QVariantMap m = stats[i].toMap();
-            summary << m.value(QStringLiteral("label")).toString() + u' ' +
-                           m.value(QStringLiteral("value")).toString();
-        }
-        out << QVariantMap{{QStringLiteral("id"), item->id},
-                           {QStringLiteral("name"), item->name},
-                           {QStringLiteral("maker"),
-                            item->manufacturerCode.isEmpty() ? item->manufacturer : item->manufacturerCode},
-                           {QStringLiteral("size"), QStringLiteral("S%1").arg(item->size)},
-                           {QStringLiteral("grade"), item->gradeLetter()},
-                           {QStringLiteral("cls"), item->itemClass},
-                           {QStringLiteral("summary"), summary.join(QStringLiteral("  ·  "))},
-                           {QStringLiteral("current"), item == slot->item}};
-    }
-    return out;
+        return pickerTable(entries);
+    for (const Item *item : loadout_.compatible(path))
+        entries << QVariantMap{{QStringLiteral("id"), item->id},
+                               {QStringLiteral("name"), item->name},
+                               {QStringLiteral("maker"), item->manufacturerCode.isEmpty()
+                                                             ? item->manufacturer
+                                                             : item->manufacturerCode},
+                               {QStringLiteral("size"), QStringLiteral("S%1").arg(item->size)},
+                               {QStringLiteral("grade"), item->gradeLetter()},
+                               {QStringLiteral("cls"), item->itemClass},
+                               {QStringLiteral("stats"), statsOf(*item)},
+                               {QStringLiteral("current"), item == slot->item}};
+    return pickerTable(entries);
 }
 
 QString LoadoutController::travelTime(double gigametres) const

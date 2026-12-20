@@ -67,6 +67,12 @@ sc_add_test(tst_core_loadout
     LABELS unit core
 )
 
+sc_add_test(tst_core_fps
+    SOURCES tst_fps.cpp
+    LIBS sccore
+    LABELS unit core
+)
+
 sc_add_test(tst_core_blueprints
     SOURCES tst_blueprints.cpp
     LIBS sccore

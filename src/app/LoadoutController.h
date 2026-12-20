@@ -52,7 +52,8 @@ public:
     bool modified() const { return modified_; }
     QStringList saved() const;
 
-    Q_INVOKABLE QVariantList compatibleItems(const QString &path) const;
+    // The items that fit a slot, as a pickerTable() of their stats.
+    Q_INVOKABLE QVariantMap compatibleItems(const QString &path) const;
     Q_INVOKABLE void setItem(const QString &path, const QString &itemId);
     Q_INVOKABLE void resetLoadout();
     Q_INVOKABLE void setPips(const QString &key, int pips);

@@ -1,7 +1,7 @@
 set(APP_NAME     "SCXtool")
 set(APP_ORG      "SCXtool")
 set(APP_EXE_NAME "SCXtool")
-set(APP_VERSION  "0.5.0")
+set(APP_VERSION  "0.6.0")
 set(APP_USER_MODEL_ID "SCXtool.App")
 set(APP_LEGACY_NAME "Smart Citizen++")
 set(APP_UPDATE_REPO "Ishikudeska/SCXtool" CACHE STRING "GitHub owner/repo for the update check")

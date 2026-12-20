@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import ScApp
 
 Item {
@@ -13,7 +13,7 @@ Item {
         contentWidth: availableWidth
         clip: true
 
-        Text {
+        Label {
             x: 24
             width: Math.min(scroller.availableWidth - 48, 980)
             topPadding: 16

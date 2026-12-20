@@ -2,6 +2,7 @@
 
 #include "core/enhancements/Common.h"
 #include "core/enhancements/RecordStore.h"
+#include "core/loadout/Parse.h"
 #include "core/missions/Places.h"
 
 #include <QDir>
@@ -31,115 +32,15 @@ using enh::XmlDoc;
 
 namespace {
 
-double num(Node n, const char *attr, double fallback = 0)
-{
-    if (!n)
-        return fallback;
-    const auto v = enh::toFloat(get(n, attr));
-    return v && std::isfinite(*v) ? *v : fallback;
-}
-
-double numAny(Node n, std::initializer_list<const char *> attrs, double fallback = 0)
-{
-    for (const char *a : attrs)
-        if (get(n, a))
-            return num(n, a, fallback);
-    return fallback;
-}
-
-QString textAny(Node n, std::initializer_list<const char *> attrs)
-{
-    for (const char *a : attrs)
-        if (const auto v = get(n, a))
-            return qs(*v);
-    return QString();
-}
-
-QStringList splitTags(const QString &s)
-{
-    static const QRegularExpression sep(QStringLiteral("[\\s,]+"));
-    return s.split(sep, Qt::SkipEmptyParts);
-}
-
-Damage damageOf(Node info)
-{
-    Damage d;
-    if (!info)
-        return d;
-    d.physical = num(info, "DamagePhysical");
-    d.energy = num(info, "DamageEnergy");
-    d.distortion = num(info, "DamageDistortion");
-    d.thermal = num(info, "DamageThermal");
-    d.biochemical = num(info, "DamageBiochemical");
-    d.stun = num(info, "DamageStun");
-    return d;
-}
-
-struct Description
-{
-    QHash<QString, QString> header;
-    QString prose;
-};
-
-Description splitDescription(const QString &raw)
-{
-    Description d;
-    QStringList lines = raw.split(QStringLiteral("\\n"));
-    static const QRegularExpression headerLine(
-        QStringLiteral("^\\s*([A-Za-z][A-Za-z /]{0,30}):\\s*(.*?)\\s*$"));
-    qsizetype i = 0;
-    for (; i < lines.size(); ++i) {
-        const QRegularExpressionMatch m = headerLine.match(lines[i]);
-        if (!m.hasMatch())
-            break;
-        d.header.insert(m.captured(1).trimmed(), m.captured(2));
-    }
-    while (i < lines.size() && lines[i].trimmed().isEmpty())
-        ++i;
-    d.prose = lines.mid(i).join(u'\n').trimmed();
-    if (d.prose.isEmpty() && d.header.isEmpty())
-        d.prose = raw.trimmed();
-    return d;
-}
-
-QString fallbackName(const QString &id)
-{
-    QString s = id;
-    static const QRegularExpression suffix(QStringLiteral("_SCItem$"),
-                                           QRegularExpression::CaseInsensitiveOption);
-    s.remove(suffix);
-    return s.replace(u'_', u' ').simplified();
-}
-
-std::vector<LoadoutEntry> parseLoadout(Node loadoutParent, const QHash<QString, int> &byGuid,
-                                       const std::vector<Item> *items)
-{
-    std::vector<LoadoutEntry> out;
-    const Node entries = find(loadoutParent, "SItemPortLoadoutManualParams/entries");
-    if (!entries)
-        return out;
-    for (const Node entry : children(entries)) {
-        if (enh::tag(entry) != "SItemPortLoadoutEntryParams")
-            continue;
-        LoadoutEntry e;
-        e.port = qs(getOr(entry, "itemPortName"));
-        e.item = qs(getOr(entry, "entityClassName"));
-        const QString ref = qs(getOr(entry, "entityClassReference"));
-        if (!ref.isEmpty() && ref != qs(enh::kNullUuid)) {
-            if (items) {
-                const auto it = byGuid.constFind(ref);
-                if (it != byGuid.cend())
-                    e.refItem = (*items)[std::size_t(*it)].id;
-            } else {
-                e.refItem = u'#' + ref;
-            }
-        }
-        if (const Node sub = find(entry, "loadout"))
-            e.children = parseLoadout(sub, byGuid, items);
-        out.push_back(std::move(e));
-    }
-    return out;
-}
+using parse::damageOf;
+using parse::Description;
+using parse::fallbackName;
+using parse::num;
+using parse::numAny;
+using parse::portFromItemDef;
+using parse::splitDescription;
+using parse::splitTags;
+using parse::textAny;
 
 Port portFromVehicleXml(const QString &name, Node itemPort, const missions::LocText &loc)
 {
@@ -160,34 +61,6 @@ Port portFromVehicleXml(const QString &name, Node itemPort, const missions::LocT
             PortType pt;
             pt.type = textAny(t, {"type", "Type"});
             pt.subTypes = splitTags(textAny(t, {"subtypes", "subTypes", "SubTypes"}));
-            if (!pt.type.isEmpty())
-                p.types.push_back(std::move(pt));
-        }
-    }
-    return p;
-}
-
-Port portFromItemDef(Node def, const missions::LocText &loc)
-{
-    Port p;
-    p.name = qs(getOr(def, "Name"));
-    p.label = loc(qs(getOr(def, "DisplayName")));
-    p.minSize = int(num(def, "MinSize"));
-    p.maxSize = int(num(def, "MaxSize"));
-    const QStringList flags = splitTags(qs(getOr(def, "Flags")));
-    p.editable = !flags.contains(QStringLiteral("uneditable"));
-    p.hidden = flags.contains(QStringLiteral("invisible"));
-    p.portTags = splitTags(qs(getOr(def, "PortTags")));
-    p.requiredTags = splitTags(qs(getOr(def, "RequiredPortTags")));
-    if (const Node types = find(def, "Types")) {
-        for (const Node t : children(types)) {
-            if (enh::tag(t) != "SItemPortDefTypes")
-                continue;
-            PortType pt;
-            pt.type = qs(getOr(t, "Type"));
-            for (const Node e : iter(t, "Enum"))
-                if (const QString v = qs(getOr(e, "value")); !v.isEmpty())
-                    pt.subTypes << v;
             if (!pt.type.isEmpty())
                 p.types.push_back(std::move(pt));
         }
@@ -277,27 +150,6 @@ struct AmmoInfo
     double speed = 0, lifetime = 0, penetration = 0;
 };
 
-class RefIndex
-{
-public:
-    void add(const QStringList &files)
-    {
-        static const QRegularExpression ref(QStringLiteral("__ref=\"([0-9a-f-]{36})\""));
-        for (const QString &file : files) {
-            QFile f(file);
-            if (!f.open(QIODevice::ReadOnly))
-                continue;
-            const QString head = QString::fromUtf8(f.read(4096));
-            if (const QRegularExpressionMatch m = ref.match(head); m.hasMatch())
-                files_.insert(m.captured(1), file);
-        }
-    }
-    QString file(const QString &guid) const { return files_.value(guid); }
-
-private:
-    QHash<QString, QString> files_;
-};
-
 class Builder
 {
 public:
@@ -311,24 +163,22 @@ private:
     void addItem(const QString &file, Node root);
     std::optional<WeaponStats> weapon(Node root);
     const AmmoInfo *ammo(const QString &guid);
-    std::pair<QString, QString> manufacturer(const QString &guid);
     void addShip(const QString &file, bool ground);
     void resolve(std::vector<LoadoutEntry> &entries) const;
 
     const CatalogSources &sources_;
     const enh::RecordStore &store_;
     missions::LocText loc_;
-    RefIndex ammoFiles_, manufacturerFiles_;
+    parse::RefIndex ammoFiles_;
+    parse::Manufacturers manufacturer_;
     QHash<QString, AmmoInfo> ammo_;
-    QHash<QString, std::pair<QString, QString>> manufacturers_;
     Catalog catalog_;
 };
 
 Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
-    : sources_(sources), store_(store), loc_(*sources.loc)
+    : sources_(sources), store_(store), loc_(*sources.loc), manufacturer_(store, loc_)
 {
     ammoFiles_.add(store.rglob(QStringLiteral("ammoparams/vehicle")));
-    manufacturerFiles_.add(store.rglob(QStringLiteral("scitemmanufacturer")));
 }
 
 const AmmoInfo *Builder::ammo(const QString &guid)
@@ -352,25 +202,6 @@ const AmmoInfo *Builder::ammo(const QString &guid)
     if (const Node pen = projectile ? find(projectile, ".//penetrationParams") : Node())
         a.penetration = num(pen, "basePenetrationDistance");
     return &*ammo_.insert(guid, a);
-}
-
-std::pair<QString, QString> Builder::manufacturer(const QString &guid)
-{
-    if (guid.isEmpty() || guid == qs(enh::kNullUuid))
-        return {};
-    if (const auto it = manufacturers_.constFind(guid); it != manufacturers_.cend())
-        return *it;
-    std::pair<QString, QString> m;
-    if (const QString file = manufacturerFiles_.file(guid); !file.isEmpty())
-        if (const XmlDoc doc = XmlDoc::load(file)) {
-            const Node root = doc.root();
-            m.second = qs(getOr(root, "Code"));
-            m.first = loc_(qs(getOr(find(root, "Localization"), "Name")));
-            if (m.first.isEmpty())
-                m.first = m.second;
-        }
-    manufacturers_.insert(guid, m);
-    return m;
 }
 
 std::optional<WeaponStats> Builder::weapon(Node root)
@@ -516,7 +347,7 @@ void Builder::addItem(const QString &file, Node root)
     item.grade = int(num(attach, "Grade"));
     item.tags = splitTags(qs(getOr(attach, "Tags")));
     item.requiredTags = splitTags(qs(getOr(attach, "RequiredTags")));
-    const auto [mfr, code] = manufacturer(qs(getOr(attach, "Manufacturer")));
+    const auto [mfr, code] = manufacturer_(qs(getOr(attach, "Manufacturer")));
     item.manufacturer = mfr;
     item.manufacturerCode = code;
     if (const Node l = find(attach, "Localization")) {
@@ -549,7 +380,7 @@ void Builder::addItem(const QString &file, Node root)
                     item.ports.push_back(portFromItemDef(def, loc_));
     if (const Node dl = findDescendant(root, "SEntityComponentDefaultLoadoutParams"))
         if (const Node l = find(dl, "loadout"))
-            item.loadout = parseLoadout(l, catalog_.byGuid, nullptr);
+            item.loadout = parse::parseLoadout(l);
 
     item.resources = parseResources(root);
 
@@ -790,7 +621,7 @@ void Builder::addShip(const QString &file, bool ground)
         ship.length = num(box, "y");
         ship.height = num(box, "z");
     }
-    const auto [mfr, code] = manufacturer(qs(getOr(vpc, "manufacturer")));
+    const auto [mfr, code] = manufacturer_(qs(getOr(vpc, "manufacturer")));
     ship.manufacturer = mfr;
     ship.manufacturerCode = code;
     ship.size = int(num(vehicle, "size"));
@@ -818,7 +649,10 @@ void Builder::addShip(const QString &file, bool ground)
     }
     if (const Node dl = findDescendant(root, "SEntityComponentDefaultLoadoutParams"))
         if (const Node l = find(dl, "loadout"))
-            ship.loadout = parseLoadout(l, catalog_.byGuid, &catalog_.items);
+            ship.loadout = parse::parseLoadout(l, [this](const QString &ref) {
+                const auto it = catalog_.byGuid.constFind(ref);
+                return it == catalog_.byGuid.cend() ? QString() : catalog_.items[std::size_t(*it)].id;
+            });
     if (const Node pools = findDescendant(root, "resourceNetworkPowerPools"))
         if (const Node itemPools = find(pools, "itemPools"))
             for (const Node p : children(itemPools)) {
@@ -890,42 +724,6 @@ void Builder::addShips(const std::atomic<bool> *cancel)
 Catalog Builder::take()
 {
     return std::move(catalog_);
-}
-
-bool same(const QString &a, QLatin1StringView b)
-{
-    return a.compare(b, Qt::CaseInsensitive) == 0;
-}
-
-QStringView bareTag(const QString &tag)
-{
-    return tag.startsWith(u'$') ? QStringView(tag).sliced(1) : QStringView(tag);
-}
-
-bool hasTag(const QStringList &tags, const QString &tag)
-{
-    const QStringView want = bareTag(tag);
-    return std::any_of(tags.begin(), tags.end(),
-                       [&](const QString &t) { return bareTag(t).compare(want, Qt::CaseInsensitive) == 0; });
-}
-
-bool typeMatches(const PortType &t, const Item &item)
-{
-    if (t.type.compare(item.type, Qt::CaseInsensitive) == 0) {
-        if (t.subTypes.isEmpty() || item.subType.isEmpty() || same(item.subType, "UNDEFINED"_L1))
-            return true;
-        for (const QString &s : t.subTypes)
-            if (s.compare(item.subType, Qt::CaseInsensitive) == 0)
-                return true;
-        return false;
-    }
-    if (same(t.type, "WeaponGun"_L1) && same(item.type, "Turret"_L1) && same(item.subType, "GunTurret"_L1))
-        return true;
-    if ((same(t.type, "WeaponMining"_L1) && same(item.type, "UtilityTurret"_L1)) ||
-        (same(t.type, "UtilityTurret"_L1) && same(item.type, "WeaponMining"_L1)))
-        return true;
-    return same(t.type, "Turret"_L1) && t.subTypes.isEmpty() &&
-           hasTag(item.tags, QStringLiteral("weaponMountUsable"));
 }
 
 }
@@ -1002,18 +800,7 @@ bool isPlayerShipRecord(const QString &recordName)
 
 bool fits(const Port &port, const Item &item, const QStringList &shipTags)
 {
-    if (port.maxSize > 0 && (item.size < port.minSize || item.size > port.maxSize))
-        return false;
-    if (!port.types.empty() && std::none_of(port.types.begin(), port.types.end(),
-                                            [&](const PortType &t) { return typeMatches(t, item); }))
-        return false;
-    for (const QString &tag : item.requiredTags)
-        if (!hasTag(port.portTags, tag) && !hasTag(shipTags, tag))
-            return false;
-    for (const QString &tag : port.requiredTags)
-        if (!hasTag(item.tags, tag))
-            return false;
-    return true;
+    return parse::accepts(port, {item.type, item.subType, item.size, item.tags, item.requiredTags}, shipTags);
 }
 
 Catalog buildCatalog(const CatalogSources &sources, const std::atomic<bool> *cancel)

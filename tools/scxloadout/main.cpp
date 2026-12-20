@@ -2,6 +2,7 @@
 #include "core/loadout/Loadout.h"
 #include "core/loadout/Performance.h"
 #include "core/pipeline/Extraction.h"
+#include "fps.h"
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
@@ -20,7 +21,9 @@ int usage()
                "  scxloadout ships <cache-dir> <base.ini>\n"
                "  scxloadout show <cache-dir> <base.ini> <ship-id>\n"
                "  scxloadout audit <cache-dir> <base.ini>\n"
-               "  scxloadout compat <cache-dir> <base.ini> <ship-id> <slot-path>\n",
+               "  scxloadout compat <cache-dir> <base.ini> <ship-id> <slot-path>\n"
+               "  scxloadout fps-audit <cache-dir> <base.ini>\n"
+               "  scxloadout fps-kit <cache-dir> <base.ini> <item-id>...\n",
                stderr);
     return 2;
 }
@@ -302,5 +305,9 @@ int main(int argc, char **argv)
         return audit(args[2], args[3]);
     if (args.size() >= 5 && args[1] == u"show")
         return show(args[2], args[3], args[4]);
+    if (args.size() >= 4 && args[1] == u"fps-audit")
+        return fpsAudit(args[2], args[3]);
+    if (args.size() >= 4 && args[1] == u"fps-kit")
+        return fpsKit(args[2], args[3], args.mid(4));
     return usage();
 }

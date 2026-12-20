@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
@@ -16,21 +16,21 @@ Popup {
     modal: true
     closePolicy: Popup.CloseOnEscape
     visible: hasPrompt
-    padding: 20
+    padding: 22
     onHasPromptChanged: {
         choice = -1
         check.checked = false
     }
     onClosed: if (hasPrompt) App.prompts.answer(-1, check.checked, choice)
 
-    Overlay.modal: Rectangle { color: "#80000000" }
+    Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, 0.55) }
 
     background: Rectangle {
         color: Theme.panel
-        border.color: host.prompt.kind === "error" ? Theme.action("needsApply")
-                    : host.prompt.kind === "warning" ? Theme.action("restore") : Theme.border
+        border.color: host.prompt.kind === "error" ? Theme.alpha(Theme.danger, 0.6)
+                    : host.prompt.kind === "warning" ? Theme.alpha(Theme.warning, 0.6) : Theme.borderStrong
         border.width: 1
-        radius: 6
+        radius: Theme.radiusLarge
     }
 
     contentItem: ColumnLayout {
@@ -41,16 +41,16 @@ Popup {
             Label {
                 text: host.prompt.kind === "error" ? "✖" : host.prompt.kind === "warning" ? "⚠"
                     : host.prompt.kind === "question" ? "?" : "ℹ"
-                color: host.prompt.kind === "error" ? Theme.action("needsApply")
-                     : host.prompt.kind === "warning" ? Theme.action("restore") : Theme.title
-                font.pixelSize: 22
+                color: host.prompt.kind === "error" ? Theme.danger
+                     : host.prompt.kind === "warning" ? Theme.warning : Theme.accent
+                font.pixelSize: 20
                 font.bold: true
             }
             Label {
                 text: host.prompt.title || ""
                 color: Theme.title
-                font.pixelSize: 16
-                font.bold: true
+                font.pixelSize: Theme.headingFont + 1
+                font.weight: Font.DemiBold
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
             }
@@ -121,7 +121,7 @@ Popup {
                     required property int index
                     required property string modelData
                     text: modelData
-                    role: index === (host.prompt.defaultButton || 0) ? "open" : ""
+                    role: index === (host.prompt.defaultButton || 0) ? "apply" : ""
                     enabled: !choiceList.visible || index !== 0 || host.choice >= 0
                     onClicked: App.prompts.answer(index, check.checked, host.choice)
                 }

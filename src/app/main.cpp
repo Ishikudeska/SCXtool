@@ -12,15 +12,18 @@
 #include <QQuickStyle>
 #include <QQuickWindow>
 #include <QTimer>
+#include <QtQml/qqmlextensionplugin.h>
 
 #include <memory>
+
+Q_IMPORT_QML_PLUGIN(ScStylePlugin)
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     core::applyIdentity();
     QGuiApplication::setDesktopFileName(QString::fromLatin1(core::identity::kExeName));
-    QQuickStyle::setStyle(QStringLiteral("Basic"));
+    QQuickStyle::setStyle(QStringLiteral("ScStyle"));
 
     const QStringList args = QCoreApplication::arguments();
     const bool smokeTest = args.contains(QStringLiteral("--smoke-test"));

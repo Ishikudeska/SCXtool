@@ -103,11 +103,15 @@
       "at": ""
     },
     "loadout": {
-      "ht": "Loadout",
+      "ht": "Ship Loadout",
       "at": ""
     },
     "game_settings": {
       "ht": "Game Settings",
+      "at": ""
+    },
+    "fps_loadout": {
+      "ht": "FPS Loadout",
       "at": ""
     }
   },
@@ -3512,6 +3516,18 @@
       "ht": "Loadout name",
       "at": ""
     },
+    "saved_btn": {
+      "ht": "Saved ({count})",
+      "at": ""
+    },
+    "grade": {
+      "ht": "Grade {grade}",
+      "at": ""
+    },
+    "tab_ship": {
+      "ht": "Ship",
+      "at": ""
+    },
     "save_btn": {
       "ht": "Save",
       "at": ""
@@ -4018,6 +4034,14 @@
     },
     "stat_ir": {
       "ht": "IR",
+      "at": ""
+    },
+    "picker_item": {
+      "ht": "Item",
+      "at": ""
+    },
+    "picker_sort_hint": {
+      "ht": "Click a column to sort by it, highest first. Click it again for lowest first.",
       "at": ""
     }
   },
@@ -5824,6 +5848,552 @@
     },
     "section_count_one": {
       "ht": "1 setting",
+      "at": ""
+    }
+  },
+  "fps": {
+    "title": {
+      "ht": "FPS Loadout",
+      "at": ""
+    },
+    "desc": {
+      "ht": "Build an on-foot kit from your game data: what it weighs, what it protects against, and how its weapons perform at range.",
+      "at": ""
+    },
+    "no_data": {
+      "ht": "The game data hasn't been extracted yet. Extract it to see armor and weapons.",
+      "at": ""
+    },
+    "not_loaded": {
+      "ht": "The armor and weapon list didn't load.",
+      "at": ""
+    },
+    "no_armor_data": {
+      "ht": "This game data was extracted before the FPS Loadout tab was added, so armor protection and health aren't available. Extract it again to read them.",
+      "at": ""
+    },
+    "load_btn": {
+      "ht": "Load gear",
+      "at": ""
+    },
+    "loading": {
+      "ht": "Loading armor and weapons…",
+      "at": ""
+    },
+    "clear_btn": {
+      "ht": "Clear kit",
+      "at": ""
+    },
+    "clear_tip": {
+      "ht": "Take everything off",
+      "at": ""
+    },
+    "fill_btn": {
+      "ht": "Fill magazines",
+      "at": ""
+    },
+    "fill_tip": {
+      "ht": "Fill empty magazine pouches with magazines for the weapons you carry",
+      "at": ""
+    },
+    "no_saved": {
+      "ht": "No saved kits",
+      "at": ""
+    },
+    "save_placeholder": {
+      "ht": "Kit name",
+      "at": ""
+    },
+    "armor_class": {
+      "ht": "armor",
+      "at": ""
+    },
+    "weapon_dps": {
+      "ht": "{weapon} DPS",
+      "at": ""
+    },
+    "tab_weight": {
+      "ht": "Weight",
+      "at": ""
+    },
+    "empty_slot": {
+      "ht": "(empty)",
+      "at": ""
+    },
+    "fits_weapon": {
+      "ht": "FITS YOUR WEAPON",
+      "at": ""
+    },
+    "section_armor": {
+      "ht": "Armor",
+      "at": ""
+    },
+    "section_weapons": {
+      "ht": "Weapons",
+      "at": ""
+    },
+    "section_ammo": {
+      "ht": "Spare magazines",
+      "at": ""
+    },
+    "section_throwables": {
+      "ht": "Throwables",
+      "at": ""
+    },
+    "section_utility": {
+      "ht": "Utility",
+      "at": ""
+    },
+    "section_medical": {
+      "ht": "Medical",
+      "at": ""
+    },
+    "slot_undersuit": {
+      "ht": "Undersuit",
+      "at": ""
+    },
+    "slot_helmet": {
+      "ht": "Helmet",
+      "at": ""
+    },
+    "slot_core": {
+      "ht": "Core",
+      "at": ""
+    },
+    "slot_arms": {
+      "ht": "Arms",
+      "at": ""
+    },
+    "slot_legs": {
+      "ht": "Legs",
+      "at": ""
+    },
+    "slot_backpack": {
+      "ht": "Backpack",
+      "at": ""
+    },
+    "attach_optics": {
+      "ht": "Optic",
+      "at": ""
+    },
+    "attach_barrel": {
+      "ht": "Barrel",
+      "at": ""
+    },
+    "attach_underbarrel": {
+      "ht": "Underbarrel",
+      "at": ""
+    },
+    "attach_magazine": {
+      "ht": "Magazine",
+      "at": ""
+    },
+    "kit": {
+      "ht": "Kit",
+      "at": ""
+    },
+    "carried": {
+      "ht": "carried",
+      "at": ""
+    },
+    "speed": {
+      "ht": "movement speed",
+      "at": ""
+    },
+    "storage": {
+      "ht": "storage",
+      "at": ""
+    },
+    "mass_armor": {
+      "ht": "Armor",
+      "at": ""
+    },
+    "mass_weapons": {
+      "ht": "Weapons and attachments",
+      "at": ""
+    },
+    "mass_ammo": {
+      "ht": "Magazines",
+      "at": ""
+    },
+    "mass_gear": {
+      "ht": "Throwables and gear",
+      "at": ""
+    },
+    "mass_cargo": {
+      "ht": "Extra cargo",
+      "at": ""
+    },
+    "cargo_label": {
+      "ht": "Extra cargo in your backpack",
+      "at": ""
+    },
+    "carrying": {
+      "ht": "Carrying",
+      "at": ""
+    },
+    "carry_value": {
+      "ht": "{magazines} spare magazines · {throwables} throwables · {consumables} pens",
+      "at": ""
+    },
+    "weight_note": {
+      "ht": "Movement speed comes from the game's encumbrance table and counts everything you wear and carry. It is an estimate: the game data doesn't say exactly which weight the table is measured against.",
+      "at": ""
+    },
+    "protection": {
+      "ht": "Protection",
+      "at": ""
+    },
+    "col_part": {
+      "ht": "Hit to",
+      "at": ""
+    },
+    "col_armor": {
+      "ht": "Armor",
+      "at": ""
+    },
+    "col_body": {
+      "ht": "Body",
+      "at": ""
+    },
+    "col_ehp": {
+      "ht": "Eff. HP",
+      "at": ""
+    },
+    "uncovered": {
+      "ht": "none",
+      "at": ""
+    },
+    "part_head": {
+      "ht": "Head",
+      "at": ""
+    },
+    "part_torso": {
+      "ht": "Torso",
+      "at": ""
+    },
+    "part_arms": {
+      "ht": "Arms",
+      "at": ""
+    },
+    "part_legs": {
+      "ht": "Legs",
+      "at": ""
+    },
+    "temperature": {
+      "ht": "Temperature rating",
+      "at": ""
+    },
+    "temperature_value": {
+      "ht": "{min} to {max} °C",
+      "at": ""
+    },
+    "exposed": {
+      "ht": "Not covered",
+      "at": ""
+    },
+    "radiation": {
+      "ht": "Radiation capacity",
+      "at": ""
+    },
+    "radiation_value": {
+      "ht": "{capacity} (clears {rate}/s)",
+      "at": ""
+    },
+    "protection_note": {
+      "ht": "Armor is the change in physical damage from every piece covering that part. Body is the game's damage multiplier for a hit there, which is higher when nothing covers it. Effective HP is how much raw physical damage takes your {pool} HP health pool to zero with hits only there.",
+      "at": ""
+    },
+    "firepower": {
+      "ht": "Firepower",
+      "at": ""
+    },
+    "no_weapons": {
+      "ht": "Put a weapon in a weapon slot to see how it performs.",
+      "at": ""
+    },
+    "no_damage": {
+      "ht": "This weapon doesn't do damage.",
+      "at": ""
+    },
+    "alpha": {
+      "ht": "damage per shot",
+      "at": ""
+    },
+    "dps": {
+      "ht": "damage per second",
+      "at": ""
+    },
+    "rpm": {
+      "ht": "rounds per minute",
+      "at": ""
+    },
+    "stat_alpha": {
+      "ht": "Damage",
+      "at": ""
+    },
+    "stat_per_shot": {
+      "ht": "Per shot",
+      "at": ""
+    },
+    "stat_per_round": {
+      "ht": "Per round",
+      "at": ""
+    },
+    "stat_pellets": {
+      "ht": "Pellets",
+      "at": ""
+    },
+    "stat_rate": {
+      "ht": "Rate",
+      "at": ""
+    },
+    "stat_fire_rate": {
+      "ht": "Fire rate",
+      "at": ""
+    },
+    "stat_dps": {
+      "ht": "DPS",
+      "at": ""
+    },
+    "stat_velocity": {
+      "ht": "Velocity",
+      "at": ""
+    },
+    "stat_range": {
+      "ht": "Max range",
+      "at": ""
+    },
+    "stat_drop": {
+      "ht": "Bullet drop",
+      "at": ""
+    },
+    "stat_rounds": {
+      "ht": "Rounds",
+      "at": ""
+    },
+    "stat_magazine": {
+      "ht": "Magazine",
+      "at": ""
+    },
+    "stat_mag_dump": {
+      "ht": "Whole magazine",
+      "at": ""
+    },
+    "stat_battery": {
+      "ht": "Battery",
+      "at": ""
+    },
+    "stat_beam_range": {
+      "ht": "Full / no damage at",
+      "at": ""
+    },
+    "stat_spread": {
+      "ht": "Spread",
+      "at": ""
+    },
+    "stat_recoil": {
+      "ht": "Recoil",
+      "at": ""
+    },
+    "stat_noise": {
+      "ht": "Noise",
+      "at": ""
+    },
+    "stat_damage": {
+      "ht": "Damage",
+      "at": ""
+    },
+    "stat_damage_taken": {
+      "ht": "Damage taken",
+      "at": ""
+    },
+    "stat_zoom": {
+      "ht": "Zoom",
+      "at": ""
+    },
+    "stat_zeroing": {
+      "ht": "Zeroes to",
+      "at": ""
+    },
+    "stat_ads": {
+      "ht": "Aim time",
+      "at": ""
+    },
+    "stat_mass": {
+      "ht": "Weight",
+      "at": ""
+    },
+    "stat_storage": {
+      "ht": "Storage",
+      "at": ""
+    },
+    "stat_temp_min": {
+      "ht": "Min temp",
+      "at": ""
+    },
+    "stat_temp_max": {
+      "ht": "Max temp",
+      "at": ""
+    },
+    "stat_blast": {
+      "ht": "Blast",
+      "at": ""
+    },
+    "stat_radius": {
+      "ht": "Radius",
+      "at": ""
+    },
+    "type_thermal": {
+      "ht": "Thermal",
+      "at": ""
+    },
+    "type_biochemical": {
+      "ht": "Biochemical",
+      "at": ""
+    },
+    "type_stun": {
+      "ht": "Stun",
+      "at": ""
+    },
+    "rate_burst": {
+      "ht": "{rate} rpm, {shots}-round bursts, {cooldown} between",
+      "at": ""
+    },
+    "rate_charge": {
+      "ht": "{time} charge, {cooldown} cooldown",
+      "at": ""
+    },
+    "magazine_value": {
+      "ht": "{rounds} rounds ({name})",
+      "at": ""
+    },
+    "mag_dump_value": {
+      "ht": "{damage} damage in {time}",
+      "at": ""
+    },
+    "battery_value": {
+      "ht": "{rounds} ({time} of fire)",
+      "at": ""
+    },
+    "no_magazine": {
+      "ht": "None fitted",
+      "at": ""
+    },
+    "no_drop": {
+      "ht": "None (energy round)",
+      "at": ""
+    },
+    "ballistics": {
+      "ht": "Ballistics",
+      "at": ""
+    },
+    "gravity": {
+      "ht": "Gravity",
+      "at": ""
+    },
+    "gravity_none": {
+      "ht": "None (space)",
+      "at": ""
+    },
+    "zero": {
+      "ht": "Zeroed at",
+      "at": ""
+    },
+    "zero_off": {
+      "ht": "Off",
+      "at": ""
+    },
+    "col_range": {
+      "ht": "Range",
+      "at": ""
+    },
+    "col_damage": {
+      "ht": "Damage",
+      "at": ""
+    },
+    "col_dps": {
+      "ht": "DPS",
+      "at": ""
+    },
+    "col_aim": {
+      "ht": "Impact",
+      "at": ""
+    },
+    "col_flight": {
+      "ht": "Flight",
+      "at": ""
+    },
+    "col_shots": {
+      "ht": "Shots",
+      "at": ""
+    },
+    "col_time": {
+      "ht": "Time",
+      "at": ""
+    },
+    "col_time_down": {
+      "ht": "To down",
+      "at": ""
+    },
+    "ballistics_note": {
+      "ht": "Impact is where the round lands relative to your point of aim, above (+) or below (−), with the sight zeroed as set. Shots is how many torso hits it takes to down the target chosen below.",
+      "at": ""
+    },
+    "no_drop_note": {
+      "ht": "These rounds aren't pulled down by gravity, so they fly straight until they expire.",
+      "at": ""
+    },
+    "beam_note": {
+      "ht": "A beam does its damage per second: in full out to the first range, fading to nothing at the second. To down is against a torso.",
+      "at": ""
+    },
+    "time_to_down": {
+      "ht": "Time to down",
+      "at": ""
+    },
+    "target": {
+      "ht": "Target",
+      "at": ""
+    },
+    "at_range": {
+      "ht": "at",
+      "at": ""
+    },
+    "target_none": {
+      "ht": "No armor",
+      "at": ""
+    },
+    "target_undersuit": {
+      "ht": "Undersuit only",
+      "at": ""
+    },
+    "target_light": {
+      "ht": "Light armor",
+      "at": ""
+    },
+    "target_medium": {
+      "ht": "Medium armor",
+      "at": ""
+    },
+    "target_heavy": {
+      "ht": "Heavy armor",
+      "at": ""
+    },
+    "target_mine": {
+      "ht": "Same as my kit",
+      "at": ""
+    },
+    "out_of_range": {
+      "ht": "That's beyond this weapon's range.",
+      "at": ""
+    },
+    "reload": {
+      "ht": "needs a reload",
+      "at": ""
+    },
+    "ttk_note": {
+      "ht": "Every round hits the chosen part, from full health, with this fire mode held down. Distortion and stun don't take health. The first shot is fired at 0 s, except a charged shot, which has to charge first.",
       "at": ""
     }
   }

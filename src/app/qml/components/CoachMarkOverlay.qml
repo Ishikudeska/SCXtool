@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
@@ -102,7 +102,7 @@ Item {
         width: overlay.spot.width; height: overlay.spot.height
         color: "transparent"
         radius: 6
-        border.color: "#00d4ff"
+        border.color: Theme.accent
         border.width: 3
     }
 
@@ -113,7 +113,7 @@ Item {
         width: Math.min(460, overlay.width - 2 * edge)
         height: content.implicitHeight + 28
         color: Theme.panel
-        border.color: "#00d4ff"
+        border.color: Theme.accent
         border.width: 2
         radius: 8
 
@@ -201,7 +201,7 @@ Item {
                     onClicked: overlay.tutorial.back()
                 }
                 AppButton {
-                    role: "open"
+                    role: "apply"
                     text: overlay.tutorial.index + 1 >= overlay.tutorial.count ? qsTr("coach.finish_btn") : qsTr("coach.next_btn")
                     onClicked: overlay.tutorial.next()
                 }

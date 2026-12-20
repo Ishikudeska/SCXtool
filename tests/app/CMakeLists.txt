@@ -19,3 +19,10 @@ sc_add_test(tst_app_stringtablemodel
     LABELS unit app
 )
 target_include_directories(tst_app_stringtablemodel PRIVATE ${PROJECT_SOURCE_DIR}/src/app)
+
+sc_add_test(tst_app_pickertable
+    SOURCES tst_pickertable.cpp ${PROJECT_SOURCE_DIR}/src/app/PickerTable.cpp ${PROJECT_SOURCE_DIR}/src/app/PickerTable.h
+    LIBS sccore
+    LABELS unit app
+)
+target_include_directories(tst_app_pickertable PRIVATE ${PROJECT_SOURCE_DIR}/src/app)

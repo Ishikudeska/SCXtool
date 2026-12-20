@@ -1,5 +1,5 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
@@ -12,14 +12,14 @@ Popup {
     modal: true
     closePolicy: Popup.NoAutoClose
     visible: task.running
-    padding: 20
+    padding: 22
 
-    Overlay.modal: Rectangle { color: "#80000000" }
+    Overlay.modal: Rectangle { color: Qt.rgba(0, 0, 0, 0.55) }
 
     background: Rectangle {
         color: Theme.panel
-        border.color: Theme.border
-        radius: 6
+        border.color: Theme.borderStrong
+        radius: Theme.radiusLarge
     }
 
     contentItem: ColumnLayout {
@@ -28,14 +28,14 @@ Popup {
         Label {
             text: overlay.task.title
             color: Theme.title
-            font.pixelSize: 16
-            font.bold: true
+            font.pixelSize: Theme.headingFont + 1
+            font.weight: Font.DemiBold
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
         }
         Label {
             text: overlay.task.message
-            color: Theme.text
+            color: Theme.dim
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             visible: text !== ""
@@ -47,37 +47,6 @@ Popup {
             to: Math.max(1, overlay.task.total)
             value: overlay.task.completed
             indeterminate: overlay.task.total <= 0
-            background: Rectangle {
-                implicitHeight: 8
-                radius: 4
-                color: Theme.groove
-            }
-            contentItem: Item {
-                implicitHeight: 8
-                clip: true
-                Rectangle {
-                    visible: !bar.indeterminate
-                    width: bar.visualPosition * parent.width
-                    height: parent.height
-                    radius: 4
-                    color: Theme.chunk
-                }
-                Rectangle {
-                    id: runner
-                    visible: bar.indeterminate
-                    width: parent.width * 0.25
-                    height: parent.height
-                    radius: 4
-                    color: Theme.chunk
-                    NumberAnimation on x {
-                        running: bar.indeterminate && overlay.visible
-                        from: -runner.width
-                        to: bar.width
-                        duration: 1400
-                        loops: Animation.Infinite
-                    }
-                }
-            }
         }
         RowLayout {
             Layout.fillWidth: true

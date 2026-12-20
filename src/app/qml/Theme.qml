@@ -2,75 +2,117 @@ pragma Singleton
 import QtQuick
 import ScApp
 
+// The design tokens. Surfaces stay quiet; one accent (cyan) marks what matters:
+// the active tab, primary actions, key figures and links. Amber and red are
+// kept for warnings and problems.
 QtObject {
     id: theme
 
     readonly property string name: App.theme
     readonly property var palettes: ({
         "light": {
-            window: "#c8c8c8", text: "#191919", base: "#d7d7d7", alternateBase: "#d0d0d0",
-            panel: "#bebebe", button: "#c8c8c8", border: "#a0a0a0", highlight: "#1565c0",
-            highlightedText: "#ffffff", link: "#0066cc", placeholder: "#5a5a5a", dim: "#2a2a2a",
-            disabled: "#646464", title: "#1565c0", tagline: "#555555", groove: "#8a8a8a",
-            chunk: "#1565c0", favoriteRow: "#fff4c4", tooltip: "#f0f0da",
-            load: "#2196f3", restore: "#ff5722", apply: "#4caf50", clear: "#9e9e9e",
-            open: "#2196f3", needsApply: "#f44336", buttonText: "#ffffff"
+            window: "#f3f5f8", panel: "#ffffff", base: "#ffffff", alternateBase: "#f2f5f8",
+            button: "#eef1f5", raised: "#e6ebf1", border: "#e1e6ed", borderStrong: "#c9d2dc",
+            text: "#111a24", dim: "#4a5767", placeholder: "#6c7888", disabled: "#a5afbb",
+            title: "#0b1220", tagline: "#6c7888", link: "#0e7490",
+            accent: "#0891b2", accentHover: "#0aa2c6", accentPressed: "#0e7490",
+            accentSoft: "#1a0891b2", accentText: "#ffffff",
+            highlight: "#2b0891b2", highlightedText: "#0b1220",
+            groove: "#e1e6ed", chunk: "#0891b2", favoriteRow: "#fff6d6", tooltip: "#ffffff",
+            success: "#059669", warning: "#c2780a", danger: "#d92d2d",
+            shadow: "#330b1220"
         },
         "dark": {
-            window: "#1e1e1e", text: "#e8e8e8", base: "#1e1e1e", alternateBase: "#2d2d30",
-            panel: "#252528", button: "#37373a", border: "#3c3c3f", highlight: "#3b82f6",
-            highlightedText: "#ffffff", link: "#64aaff", placeholder: "#afafaf", dim: "#d5d5d5",
-            disabled: "#969696", title: "#64b5f6", tagline: "#a0a0a0", groove: "#3c3c3f",
-            chunk: "#3b82f6", favoriteRow: "#3a3000", tooltip: "#2d2d30",
-            load: "#64b5f6", restore: "#ff8a65", apply: "#81c784", clear: "#bdbdbd",
-            open: "#64b5f6", needsApply: "#e57373", buttonText: "#000000"
+            window: "#0a0e13", panel: "#10161e", base: "#0d1219", alternateBase: "#121922",
+            button: "#17202a", raised: "#1c2632", border: "#1d2631", borderStrong: "#2a3543",
+            text: "#e5ecf2", dim: "#9eadbc", placeholder: "#6b7a8c", disabled: "#4a5666",
+            title: "#f5f8fb", tagline: "#5d6c7e", link: "#5ee7f7",
+            accent: "#22d3ee", accentHover: "#5ee7f7", accentPressed: "#0fb5d0",
+            accentSoft: "#2422d3ee", accentText: "#02161b",
+            highlight: "#3322d3ee", highlightedText: "#ffffff",
+            groove: "#1d2631", chunk: "#22d3ee", favoriteRow: "#221d0d", tooltip: "#17202a",
+            success: "#34d399", warning: "#fbbf24", danger: "#f87171",
+            shadow: "#99000000"
         }
     })
     readonly property var p: palettes[name] !== undefined ? palettes[name] : palettes["dark"]
 
+    // Surfaces
     readonly property color window: p.window
-    readonly property color text: p.text
+    readonly property color panel: p.panel
     readonly property color base: p.base
     readonly property color alternateBase: p.alternateBase
-    readonly property color panel: p.panel
     readonly property color button: p.button
+    readonly property color raised: p.raised
     readonly property color border: p.border
-    readonly property color highlight: p.highlight
-    readonly property color highlightedText: p.highlightedText
-    readonly property color link: p.link
-    readonly property color placeholder: p.placeholder
+    readonly property color borderStrong: p.borderStrong
+    readonly property color shadow: p.shadow
+
+    // Text
+    readonly property color text: p.text
     readonly property color dim: p.dim
+    readonly property color placeholder: p.placeholder
     readonly property color disabled: p.disabled
     readonly property color title: p.title
     readonly property color tagline: p.tagline
+    readonly property color link: p.link
+
+    // Accent and states
+    readonly property color accent: p.accent
+    readonly property color accentHover: p.accentHover
+    readonly property color accentPressed: p.accentPressed
+    readonly property color accentSoft: p.accentSoft
+    readonly property color accentText: p.accentText
+    readonly property color highlight: p.highlight
+    readonly property color highlightedText: p.highlightedText
+    readonly property color success: p.success
+    readonly property color warning: p.warning
+    readonly property color danger: p.danger
+
     readonly property color groove: p.groove
     readonly property color chunk: p.chunk
     readonly property color favoriteRow: p.favoriteRow
     readonly property color tooltip: p.tooltip
-    readonly property color buttonText: p.buttonText
+    // Text on an accent-filled button.
+    readonly property color buttonText: p.accentText
 
+    // The colour a status role reads as, for text and indicators.
     function action(role) {
         switch (role) {
-        case "load": return p.load
-        case "restore": return p.restore
-        case "apply": return p.apply
-        case "clear": return p.clear
-        case "open": return p.open
-        case "needsApply": return p.needsApply
+        case "load":
+        case "open":
+            return p.accent
+        case "apply":
+            return p.success
+        case "restore":
+            return p.warning
+        case "needsApply":
+            return p.danger
+        case "clear":
+            return p.dim
         }
         return p.button
     }
 
+    // A colour at a given opacity, for tints and soft borders.
+    function alpha(c, a) {
+        return Qt.rgba(c.r, c.g, c.b, a)
+    }
+
     readonly property var statusColors: ({
-        "Modified": "#4caf50", "Enhanced": "#2196f3", "Unmodified": "#999999", "New": "#ff9800"
+        "Modified": p.success, "Enhanced": p.accent, "Unmodified": p.placeholder, "New": p.warning
     })
-    readonly property color gold: "#ffd700"
-    readonly property color starOff: "#666666"
-    readonly property color em4: "#4a9eff"
+    readonly property color gold: p.warning
+    readonly property color starOff: p.disabled
+    readonly property color em4: p.accent
 
     readonly property int spacing: 8
-    readonly property int radius: 4
+    readonly property int radius: 6
+    readonly property int radiusLarge: 10
+    readonly property int controlHeight: 32
     readonly property int fontSize: 13
     readonly property int smallFont: 11
+    readonly property int headingFont: 15
+    readonly property int titleFont: 22
     readonly property string monoFont: "Consolas"
 }

@@ -89,6 +89,11 @@ const QStringList &dataForgeKeepSubpaths()
         QStringLiteral("reputation/scopes"),
         QStringLiteral("entities/groundvehicles"),
         QStringLiteral("scitemmanufacturer"),
+        QStringLiteral("damage"),
+        QStringLiteral("inventorycontainers/armor"),
+        QStringLiteral("actorhealthcomponent/bodymapping/bodypart"),
+        QStringLiteral("actorhealthcomponent/healthconfig"),
+        QStringLiteral("actorstatuscomponent"),
     };
     return subpaths;
 }

@@ -1,8 +1,9 @@
 import QtQuick
-import QtQuick.Controls.Basic
+import QtQuick.Controls
 import QtQuick.Layouts
 import ScApp
 
+// A card: a titled block of related settings or content.
 Rectangle {
     id: section
 
@@ -14,17 +15,17 @@ Rectangle {
     default property alias content: body.data
     signal toggleRequested()
 
-    implicitHeight: column.implicitHeight + 28
+    implicitHeight: column.implicitHeight + 32
     color: Theme.panel
     border.color: Theme.border
-    radius: 6
+    radius: Theme.radiusLarge
 
     ColumnLayout {
         id: column
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 14
+        anchors.margins: 16
         spacing: 8
 
         RowLayout {
@@ -33,15 +34,17 @@ Rectangle {
             spacing: 8
             Label {
                 visible: section.collapsible
-                text: section.collapsed ? "▸" : "▾"
+                text: "›"
+                rotation: section.collapsed ? 0 : 90
                 color: Theme.dim
-                font.pixelSize: 15
+                font.pixelSize: 17
+                Behavior on rotation { NumberAnimation { duration: 120 } }
             }
             Label {
                 text: section.title
                 color: Theme.title
-                font.pixelSize: 15
-                font.bold: true
+                font.pixelSize: Theme.headingFont
+                font.weight: Font.DemiBold
             }
             Label {
                 visible: section.collapsible && section.collapsed && section.collapsedNote !== ""
@@ -66,6 +69,7 @@ Rectangle {
             Layout.fillWidth: true
             visible: text !== "" && !section.collapsed
             font.pixelSize: Theme.smallFont + 1
+            lineHeight: 1.15
         }
         ColumnLayout {
             id: body

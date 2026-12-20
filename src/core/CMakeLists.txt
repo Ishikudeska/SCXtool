@@ -118,12 +118,20 @@ add_library(sccore STATIC
     missions/Places.cpp
     missions/Catalog.h
     missions/Catalog.cpp
+    loadout/Parse.h
+    loadout/Parse.cpp
     loadout/Catalog.h
     loadout/Catalog.cpp
     loadout/Loadout.h
     loadout/Loadout.cpp
     loadout/Performance.h
     loadout/Performance.cpp
+    fps/Catalog.h
+    fps/Catalog.cpp
+    fps/Kit.h
+    fps/Kit.cpp
+    fps/Performance.h
+    fps/Performance.cpp
 
     gamesettings/GameProfile.h
     gamesettings/GameProfile.cpp
