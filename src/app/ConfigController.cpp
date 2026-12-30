@@ -203,13 +203,10 @@ void ConfigController::resetUserIni()
         return;
     }
     const QString body =
-        QStringLiteral(
-            "This will remove every custom string override for the %1 channel.\n\nFile: %2\nSize: %3 KB\n\n"
-            "A timestamped backup will be saved next to the original (user.ini.bak-YYYYMMDD-HHMMSS) so you "
-            "can restore by renaming it back to user.ini.\n\nThis does NOT touch the game's global.ini: to "
-            "revert what the game shows, apply again after the reset, or use Restore Backup.\n\nProceed?")
-            .arg(channel, QDir::toNativeSeparators(ini.path()),
-                 QString::number(QFileInfo(ini.path()).size() / 1024.0, 'f', 1));
+        text("dialogs.reset_user_ini_body",
+             {{QStringLiteral("channel"), channel},
+              {QStringLiteral("path"), QDir::toNativeSeparators(ini.path())},
+              {QStringLiteral("size"), QString::number(QFileInfo(ini.path()).size() / 1024.0, 'f', 1)}});
     app().prompts()->confirm(
         text("dialogs.reset_user_ini_title"), body,
         [this, channel] {
@@ -222,7 +219,8 @@ void ConfigController::resetUserIni()
                                               QStringLiteral("could not rename %1").arg(file.path())}}));
                 return;
             }
-            app().reloadFromDisk(QStringLiteral("Reloading %1 after user.ini reset...").arg(channel));
+            app().reloadFromDisk(
+                text("progress.reloading_after_user_ini_reset", {{QStringLiteral("channel"), channel}}));
             const QString note = backup.isEmpty()
                                      ? QString()
                                      : text("user_ini_reset.backup_note",
@@ -268,11 +266,10 @@ void ConfigController::restoreUserIni()
             return;
         const QFileInfo chosen = snapshots[choice];
         const UserIni file(app().paths().userIni());
-        if (!file.restore(chosen.absoluteFilePath())) {
-            app().prompts()->error(text("restore_user_ini.restore_failed_title"),
-                                   text("restore_user_ini.restore_failed_body",
-                                        {{QStringLiteral("error_type"), QStringLiteral("OSError")},
-                                         {QStringLiteral("error"), chosen.absoluteFilePath()}}));
+        if (const auto restored = file.restore(chosen.absoluteFilePath()); !restored) {
+            app().prompts()->error(
+                text("restore_user_ini.restore_failed_title"),
+                text("restore_user_ini.restore_failed_body", {{QStringLiteral("error"), restored.error()}}));
             return;
         }
         app().reloadFromDisk(
@@ -489,11 +486,9 @@ void ConfigController::writeImport(const QMap<QString, QString> &resolved, int r
         final.insert(it.key(), it.value());
     for (auto it = resolved.cbegin(); it != resolved.cend(); ++it)
         final.insert(it.key(), it.value());
-    if (!ini.save(final)) {
-        app().prompts()->error(
-            text("import_flow.error_title"),
-            text("import_flow.error_body",
-                 {{QStringLiteral("error"), QStringLiteral("could not write %1").arg(ini.path())}}));
+    if (const auto saved = ini.save(final); !saved) {
+        app().prompts()->error(text("import_flow.error_title"),
+                               text("import_flow.error_body", {{QStringLiteral("error"), saved.error()}}));
         return;
     }
     const int added = static_cast<int>(pendingAdd_.size());
@@ -526,10 +521,9 @@ void ConfigController::exportSettings(const QUrl &target)
     const auto written =
         profile::writeProfileZip(path, values, overrides, app().version(), profile::kSourceInstalled);
     if (!written) {
-        app().prompts()->error(text("settings_backup.export_failed_title"),
-                               text("settings_backup.export_failed_body",
-                                    {{QStringLiteral("error_type"), QStringLiteral("OSError")},
-                                     {QStringLiteral("error"), written.error()}}));
+        app().prompts()->error(
+            text("settings_backup.export_failed_title"),
+            text("settings_backup.export_failed_body", {{QStringLiteral("error"), written.error()}}));
         return;
     }
     app().setStatus(text("status_bar.settings_exported"));
@@ -578,10 +572,9 @@ void ConfigController::importSettings(const QUrl &source)
                 const QByteArray bytes = it.value().toUtf8();
                 if (!f.open(QIODevice::WriteOnly) || f.write(bytes) != bytes.size() || !f.commit()) {
                     const QString error = QStringLiteral("%1: %2").arg(ini.path(), f.errorString());
-                    app().prompts()->error(text("settings_backup.import_failed_title"),
-                                           text("settings_backup.import_failed_body",
-                                                {{QStringLiteral("error_type"), QStringLiteral("OSError")},
-                                                 {QStringLiteral("error"), error}}));
+                    app().prompts()->error(
+                        text("settings_backup.import_failed_title"),
+                        text("settings_backup.import_failed_body", {{QStringLiteral("error"), error}}));
                     return;
                 }
             }

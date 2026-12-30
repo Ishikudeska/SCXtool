@@ -1,0 +1,83 @@
+name: Bug report
+description: Something in SCXtool doesn't work, or the game shows the wrong text.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For security problems, please use **Report a vulnerability** on the Security tab instead of a public issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: SCXtool version
+      description: Shown in the window title and in the bar at the bottom of the window.
+      placeholder: "0.6.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: build
+    attributes:
+      label: How you installed it
+      options:
+        - Installer (Setup.exe)
+        - Portable zip
+        - AUR (scxtool-git)
+        - Built from source
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: On Linux, also say how you run the game (for example LUG Helper, Lutris, Steam/Proton, Bottles).
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Game channel
+      options:
+        - LIVE
+        - PTU
+        - EPTU
+        - HOTFIX
+        - TECH-PREVIEW
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the ... tab
+        2. Click ...
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: key
+    attributes:
+      label: Localization key
+      description: If a string in the game looks wrong, its key from the String Editor.
+      placeholder: "item_NameKlwe_LaserRepeater_S3"
+
+  - type: textarea
+    id: log
+    attributes:
+      label: App log
+      description: Open the **Log** tab, export the log, and drag the file here. Screenshots are welcome too.

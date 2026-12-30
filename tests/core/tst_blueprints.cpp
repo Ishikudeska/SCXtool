@@ -3,16 +3,12 @@
 #include "core/blueprints/BlueprintMeta.h"
 #include "core/blueprints/LogScanner.h"
 #include "core/blueprints/OwnedItems.h"
-#include "core/text/IniFile.h"
-#include "core/text/PyText.h"
 
-#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QTest>
 #include <QTimeZone>
@@ -94,36 +90,6 @@ const QString kDescWithFalsePositives = s("Handle this right and I'll give the m
                                           "\\n\\n<EM4>[Pyro]</EM4>\\n- DuraJet\\n- ZapJet"
                                           "\\n\\n<EM3>ITEM REWARDS</EM3>\\n- Council Scrip"
                                           "\\n\\n<EM3>MISSION DETAILS</EM3>\\n<EM4>Difficulty:</EM4> 3");
-
-QString krakenPath()
-{
-    return QStringLiteral(SC_SOURCE_DIR "/Smart Citizen CPLusPLus/tests/fixtures/kraken_global_latest.ini");
-}
-
-QString digest(const QStringList &lines)
-{
-    return QString::fromLatin1(
-        QCryptographicHash::hash(lines.join(u'\n').toUtf8(), QCryptographicHash::Sha256).toHex());
-}
-
-QStringList pySorted(QStringList list)
-{
-    std::sort(list.begin(), list.end(), [](const QString &a, const QString &b) { return py::less(a, b); });
-    return list;
-}
-
-QStringList pySorted(const QSet<QString> &set)
-{
-    return pySorted(QStringList(set.cbegin(), set.cend()));
-}
-
-QString itemLine(const BlueprintItem &item)
-{
-    return QStringList{
-        item.name,      pySorted(item.missions).join(QChar(0x1E)), item.type, item.cls, item.size, item.grade,
-        item.taggedName}
-        .join(QChar(0x1F));
-}
 
 }
 
@@ -919,117 +885,6 @@ private slots:
         QCOMPARE(st.blueprintLogWatermark(), dt("2026-04-01T00:00:00Z"));
         st.setValue(s("blueprint_log_watermark/PTU"), s("not-a-timestamp"));
         QVERIFY(!st.blueprintLogWatermark().isValid());
-    }
-
-    void krakenParity()
-    {
-        if (!QFile::exists(krakenPath()))
-            QSKIP("kraken_global_latest.ini not present");
-        QFile f(QStringLiteral(SC_SOURCE_DIR "/tests/fixtures/blueprints.json"));
-        QVERIFY(f.open(QIODevice::ReadOnly));
-        const QJsonObject expected = QJsonDocument::fromJson(f.readAll()).object();
-
-        const IniMap ini = loadIni(krakenPath());
-        QList<StringEntry> entries;
-        entries.reserve(ini.size());
-        for (const auto &[key, value] : ini) {
-            StringEntry e;
-            e.key = key;
-            e.originalValue = value;
-            e.category = extractCategory(key);
-            e.sourceFile = s("global");
-            entries.append(e);
-        }
-        QCOMPARE(entries.size(), expected.value(s("entries")).toInteger());
-
-        static const QRegularExpression foreign(
-            QStringLiteral(R"(^[A-Za-z]{2,5}/\d{1,2}/[A-Za-z]%1+)").arg(py::kReSpace),
-            QRegularExpression::UseUnicodePropertiesOption);
-        QHash<QString, QString> stock;
-        for (const auto &[key, value] : ini)
-            if (key.toLower().startsWith(u"item_name") && foreign.match(value).hasMatch())
-                stock.insert(key, QString(value).remove(foreign));
-
-        struct Config
-        {
-            const char *name;
-            Enclosings enclosings;
-            QString bpHeader;
-            bool useStock;
-        };
-        const QList<Config> configs = {
-            {"square", defaultEnclosings(), {}, false},
-            {"mixed", {kNoneStyleEnclosing, {s("("), s(")")}, {s("["), s("]")}}, s("MY LOOT"), false},
-            {"stock", defaultEnclosings(), {}, true},
-        };
-        for (const Config &cfg : configs) {
-            const QJsonObject want = expected.value(s("configs")).toObject().value(s(cfg.name)).toObject();
-            const QHash<QString, QString> defaults = cfg.useStock ? stock : QHash<QString, QString>{};
-            const auto meta = buildBlueprintMetadata(entries, cfg.enclosings, defaults, cfg.bpHeader);
-            const QStringList names = pySorted(QStringList(meta.keyBegin(), meta.keyEnd()));
-            QStringList items;
-            for (const QString &n : names)
-                items << itemLine(meta.value(n));
-            QCOMPARE(items.size(), want.value(s("items_count")).toInteger());
-            if (want.value(s("items")).isArray()) {
-                const QJsonArray wantItems = want.value(s("items")).toArray();
-                for (qsizetype i = 0; i < items.size(); ++i)
-                    QCOMPARE(items[i], wantItems[i].toString());
-            } else {
-                QCOMPARE(digest(items), want.value(s("items")).toString());
-            }
-
-            const QSet<QString> known = knownItemNames(entries, cfg.enclosings, defaults);
-            QCOMPARE(known.size(), want.value(s("known_count")).toInteger());
-            QCOMPARE(digest(pySorted(known)), want.value(s("known")).toString());
-
-            QSet<QString> owned;
-            for (qsizetype i = 0; i < names.size(); i += 3)
-                owned.insert(names[i]);
-            QStringList applied, bullets, normalized;
-            for (const StringEntry &e : entries) {
-                if (e.category != category::kMissions)
-                    continue;
-                const QString out = applyOwnedToValue(e.originalValue, owned, cfg.enclosings, cfg.bpHeader);
-                if (out != e.originalValue)
-                    applied << e.key + u'=' + out;
-                const QSet<QString> found = extractBpItemNames(e.originalValue, cfg.enclosings, cfg.bpHeader);
-                if (!found.isEmpty())
-                    bullets << e.key + u'=' + pySorted(found).join(QChar(0x1E));
-            }
-            for (const auto &[key, value] : ini) {
-                const QString kl = key.toLower();
-                if (kl.startsWith(u"item_name") || kl.startsWith(u"vehicle_name"))
-                    normalized << key + u'=' + normalizeItemName(value, cfg.enclosings);
-            }
-            QCOMPARE(applied.size(), want.value(s("applied_count")).toInteger());
-            QCOMPARE(digest(applied), want.value(s("applied")).toString());
-            QCOMPARE(bullets.size(), want.value(s("bullets_count")).toInteger());
-            QCOMPARE(digest(bullets), want.value(s("bullets")).toString());
-            QCOMPARE(digest(normalized), want.value(s("normalized")).toString());
-        }
-
-        QSet<QString> decoratedSet;
-        for (const auto &[key, value] : ini)
-            if (key.startsWith(u"item_Name") && foreign.match(value).hasMatch())
-                decoratedSet.insert(value);
-        QSet<QString> catalogue;
-        for (const QString &d : decoratedSet)
-            catalogue.insert(QString(d).remove(foreign));
-        QStringList resolved;
-        for (const QString &d : pySorted(decoratedSet))
-            resolved << d + u'=' + resolveAgainstCatalogue(d, catalogue).value_or(s("<none>"));
-        QCOMPARE(resolved.size(), expected.value(s("resolved_count")).toInteger());
-        QCOMPARE(digest(resolved), expected.value(s("resolved")).toString());
-
-        const auto meta = buildBlueprintMetadata(entries);
-        const QStringList names = pySorted(QStringList(meta.keyBegin(), meta.keyEnd()));
-        QSet<QString> owned = set({"Not An Item", "zeta, \"quoted\""});
-        for (qsizetype i = 0; i < names.size(); i += 7)
-            owned.insert(names[i]);
-        QCOMPARE(exportOwnedBlueprintsJson(owned, meta, dt("2026-04-02T03:04:05.678Z")),
-                 expected.value(s("export_json")).toString());
-        QCOMPARE(exportOwnedBlueprintsCsv(owned, meta), expected.value(s("export_csv")).toString());
     }
 };
 

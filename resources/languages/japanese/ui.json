@@ -1,14 +1,4 @@
 {
-  "branding": {
-    "title": {
-      "ht": "",
-      "at": "SMART CITIZEN"
-    },
-    "tagline": {
-      "ht": "",
-      "at": "SMARTER STRINGS FOR STAR CITIZEN"
-    }
-  },
   "window": {
     "title": {
       "ht": "",
@@ -86,17 +76,21 @@
       "ht": "",
       "at": "法的情報"
     },
-    "about_load_failed": {
+    "missions": {
       "ht": "",
-      "at": "アプリ情報を読み込めませんでした。"
+      "at": "ミッション"
     },
-    "faq_load_failed": {
+    "loadout": {
       "ht": "",
-      "at": "FAQ を読み込めませんでした。"
+      "at": "艦船ロードアウト"
     },
-    "legal_load_failed": {
+    "game_settings": {
       "ht": "",
-      "at": "法的情報を読み込めませんでした。"
+      "at": "ゲーム設定"
+    },
+    "fps_loadout": {
+      "ht": "",
+      "at": "FPS ロードアウト"
     }
   },
   "toolbar": {
@@ -107,14 +101,6 @@
     "restore_backup_btn": {
       "ht": "",
       "at": "バックアップを復元"
-    },
-    "clear_btn": {
-      "ht": "",
-      "at": "クリア"
-    },
-    "import_export_btn": {
-      "ht": "",
-      "at": "インポート / エクスポート"
     },
     "open_loc_dir_btn": {
       "ht": "",
@@ -144,17 +130,9 @@
       "ht": "",
       "at": "キャッシュをクリア"
     },
-    "menu_import_ini": {
-      "ht": "",
-      "at": "INI をインポート…"
-    },
     "menu_export_ini": {
       "ht": "",
       "at": "INI をエクスポート…"
-    },
-    "menu_test_plan": {
-      "ht": "",
-      "at": "テストプラン"
     },
     "menu_switch_to_simple": {
       "ht": "",
@@ -180,29 +158,9 @@
       "ht": "",
       "at": "バックアップフォルダーから以前の global.ini を復元します。タイムスタンプ付きのバックアップは最大 5 個まで保持され、新しいものが作成されると最も古いものが削除されます。"
     },
-    "test_plan_tooltip": {
-      "ht": "",
-      "at": "テスター向けのテストプランを開きます。このリリースでの変更点のチェックリストで、進捗の追跡と提出可能なレポートが含まれます。"
-    },
-    "switch_to_simple_tooltip": {
-      "ht": "",
-      "at": "簡略化されたワンボタンビューに切り替えます。"
-    },
-    "reset_window_proportions_tooltip": {
-      "ht": "",
-      "at": "ウィンドウサイズ、パネルのレイアウト、文字列エディターの列幅を既定値に戻します。"
-    },
     "more_tooltip": {
       "ht": "",
       "at": "その他の操作：バックアップの復元、ローカライズまたはキャッシュのクリア、インポートまたはエクスポート、ローカライズフォルダーを開く。"
-    },
-    "osiris_github_tooltip": {
-      "ht": "",
-      "at": "Osiris DevWorks の GitHub 組織を開きます。"
-    },
-    "feedback_tooltip": {
-      "ht": "",
-      "at": "フィードバック、バグ報告、今後の機能への投票のために SCXtool の Discord チャンネルを開きます（Osiris DevWorks の Discord への参加が必要です）。"
     },
     "apply_enabled_tooltip": {
       "ht": "",
@@ -211,18 +169,6 @@
     "apply_disabled_tooltip": {
       "ht": "",
       "at": "すでに適用済みです：前回のゲームへの適用以降、変更はありません。"
-    },
-    "feedback_fallback_text": {
-      "ht": "",
-      "at": "フィードバック・バグ報告・機能投票"
-    },
-    "paypal_fallback_text": {
-      "ht": "",
-      "at": "PayPal で寄付する"
-    },
-    "venmo_fallback_text": {
-      "ht": "",
-      "at": "Venmo"
     }
   },
   "filters": {
@@ -380,14 +326,6 @@
       "ht": "",
       "at": "行を選択すると、レンダリングされたテキストをプレビューできます。"
     },
-    "context_underline": {
-      "ht": "",
-      "at": "下線"
-    },
-    "context_highlight": {
-      "ht": "",
-      "at": "ハイライト"
-    },
     "editor_underline_tooltip": {
       "ht": "",
       "at": "選択したテキストに下線を引きます（<EM3>...</EM3> で囲みます）。"
@@ -399,10 +337,6 @@
     "column_filter_tooltip": {
       "ht": "",
       "at": "{column} 列をフィルタリングします。複数の列にまたがるフィルターは AND で結合されます。"
-    },
-    "column_filter_placeholder": {
-      "ht": "",
-      "at": "{column} をフィルター…"
     },
     "editor_dock_title": {
       "ht": "",
@@ -460,9 +394,25 @@
       "ht": "",
       "at": "コピーしました：{loc_key}"
     },
-    "pyperclip_missing": {
+    "star_tooltip_add": {
       "ht": "",
-      "at": "pyperclip がインストールされていません"
+      "at": "クリックしてお気に入りに追加"
+    },
+    "star_tooltip_remove": {
+      "ht": "",
+      "at": "お気に入り — クリックして解除"
+    },
+    "order_tooltip": {
+      "ht": "",
+      "at": "並び順：ダブルクリックで ASOP の並び順用の番号を設定します"
+    },
+    "owned_tooltip_owned": {
+      "ht": "",
+      "at": "所有済みのブループリント — 所有状況はブループリントトラッカーのページで管理します"
+    },
+    "owned_tooltip_ownable": {
+      "ht": "",
+      "at": "入手可能なブループリント — ブループリントトラッカーのページで所有済みにできます"
     }
   },
   "config": {
@@ -498,6 +448,30 @@
       "ht": "",
       "at": "適用をプレビュー"
     },
+    "backup_group": {
+      "ht": "",
+      "at": "設定バックアップ"
+    },
+    "backup_desc": {
+      "ht": "",
+      "at": "設定（環境設定、タグ設定、Star Citizen フォルダ、各チャンネルのカスタム文字列上書き）をすべて 1 つの小さなバックアップファイルにまとめて保存します。新しい PC で、ポータブル版を展開し直した後、または誤った設定を元に戻すためにインポートできます。バックアップは SCXtool のバージョンをまたいで利用できます。ゲームキャッシュは含まれません。ゲームファイルから自動的に再構築されます。"
+    },
+    "export_settings_btn": {
+      "ht": "",
+      "at": "設定をエクスポート..."
+    },
+    "export_settings_tooltip": {
+      "ht": "",
+      "at": "環境設定、Star Citizen フォルダ、カスタム文字列上書きを小さなバックアップ zip（数 KB）に保存します。クラウドドライブや USB メモリなど、どこにでも保管でき、後で任意の SCXtool バージョンでインポートして設定を復元できます。"
+    },
+    "import_settings_btn": {
+      "ht": "",
+      "at": "設定をインポート..."
+    },
+    "import_settings_tooltip": {
+      "ht": "",
+      "at": "任意の SCXtool バージョンで作成された設定バックアップ zip を復元します。現在の user.ini ファイルはまずスナップショットとして保存され、Star Citizen フォルダが復元されます（バックアップのパスがこの PC に存在しない場合は自動検出されます）。その後 SCXtool はインポートした設定で再起動します。"
+    },
     "check_updates_btn": {
       "ht": "",
       "at": "アップデートを確認"
@@ -521,10 +495,6 @@
     "star_citizen_group": {
       "ht": "",
       "at": "Star Citizen"
-    },
-    "installation_label": {
-      "ht": "",
-      "at": "インストール"
     },
     "installation_desc": {
       "ht": "",
@@ -554,25 +524,9 @@
       "ht": "",
       "at": "各言語の global.ini への URL を設定します。その言語に切り替えると、SCXtool はそれをダウンロードし、英語の Data.p4k 抽出の代わりにベース文字列として使用します。ダウンロードは言語ごとにキャッシュされ、変更があったときにのみ再取得されます。フィールドを空欄のままにすると、バンドルされたデフォルト（ある場合）が使用されます。"
     },
-    "base_localization_label": {
-      "ht": "",
-      "at": "ベースローカライズ"
-    },
-    "base_localization_desc": {
-      "ht": "",
-      "at": "インストール済みの Data.p4k から global.ini を抽出し、インストール中のバージョンに常に一致する標準のゲーム文字列を取得します。"
-    },
     "extract_btn": {
       "ht": "",
       "at": "Data.p4k から抽出"
-    },
-    "data_group": {
-      "ht": "",
-      "at": "SCXtool データ"
-    },
-    "data_desc": {
-      "ht": "",
-      "at": "user.ini、ソースキャッシュ、拡張 INI、バックアップを保存するフォルダーです。キャッシュのクリーンアップに失敗する場合は、OneDrive と同期される Documents の外に移動してください。DataForge XML キャッシュには下に独自のパスがあります。約 1.4 GB あるため、デフォルトでは自動的に OneDrive の外に保持されます。"
     },
     "app_data_label": {
       "ht": "",
@@ -593,10 +547,6 @@
     "p4k_desc": {
       "ht": "",
       "at": "インストール済みの Data.p4k から global.ini を抽出し、インストール中のバージョンに常に一致する標準のゲーム文字列を取得します。"
-    },
-    "p4k_status_found_with_base": {
-      "ht": "",
-      "at": "Data.p4k が見つかりました  |  base.ini の最終更新：{date}"
     },
     "p4k_status_found_no_base": {
       "ht": "",
@@ -638,45 +588,9 @@
       "ht": "",
       "at": "{count} 個のファイルを新しいデータフォルダーに移動しました。"
     },
-    "migrate_data_failed_title": {
-      "ht": "",
-      "at": "移行に失敗しました"
-    },
-    "migrate_data_failed_body": {
-      "ht": "",
-      "at": "データを移行できませんでした：\n{error}"
-    },
-    "channel_not_installed_title": {
-      "ht": "",
-      "at": "チャンネルがインストールされていません"
-    },
-    "channel_not_installed_body": {
-      "ht": "",
-      "at": "{channel} は現在のルートにインストールされていません。RSI ランチャーからインストールするか、別のチャンネルを選択してください。"
-    },
     "invalid_data_folder_title": {
       "ht": "",
       "at": "無効なデータフォルダー"
-    },
-    "invalid_cache_folder_title": {
-      "ht": "",
-      "at": "無効なキャッシュフォルダー"
-    },
-    "dataforge_cache_changed_title": {
-      "ht": "",
-      "at": "DataForge キャッシュパスが変更されました"
-    },
-    "dataforge_cache_changed_body": {
-      "ht": "",
-      "at": "DataForge キャッシュパスを変更するには、Data.p4k から再抽出する必要があります。\n\n再抽出の完了後、以前のキャッシュをどうしますか？"
-    },
-    "re_extract_delete_old": {
-      "ht": "",
-      "at": "再抽出して古いものを削除"
-    },
-    "re_extract_keep_old": {
-      "ht": "",
-      "at": "再抽出して古いものを保持"
     },
     "preview_title": {
       "ht": "",
@@ -738,10 +652,6 @@
       "ht": "",
       "at": "Data.p4k を読み込み、global.ini を書き込む対象の Star Citizen チャンネルです。インストールルートに Data.p4k がないチャンネルは無効になります。チャンネルを切り替えると、新しいチャンネルのデータに対して文字列がすぐに再読み込みされます。"
     },
-    "channel_not_installed_tooltip": {
-      "ht": "",
-      "at": "{channel} はインストールされていません — {path} に Data.p4k がありません"
-    },
     "language_tooltip": {
       "ht": "",
       "at": "ゲームに適用する言語です。翻訳に存在しないキーは自動的に英語にフォールバックします。"
@@ -798,17 +708,9 @@
       "ht": "",
       "at": "このフォルダは OneDrive 内にあります：\n\n{path}\n\nOneDrive はこれらのファイルを同期し、時には空にしてしまうことがあり、編集内容の消失につながることがあります。OneDrive の外にあるローカルフォルダの使用を強くお勧めします。\n\nこのまま OneDrive フォルダを使用しますか？"
     },
-    "dataforge_cache_old_new": {
-      "ht": "",
-      "at": "旧：{old}\n新：{new}"
-    },
     "channel_not_installed_hint": {
       "ht": "",
       "at": "⚠ このルート配下に {channel} はインストールされていません — 別のチャンネルを選択してください"
-    },
-    "preview_merge_failed": {
-      "ht": "",
-      "at": "マージのプレビューに失敗しました：{error}"
     },
     "game_path_placeholder": {
       "ht": "",
@@ -817,30 +719,6 @@
     "language_source_placeholder": {
       "ht": "",
       "at": "https://…/global.ini"
-    },
-    "backup_desc": {
-      "ht": "",
-      "at": "設定（環境設定、タグ設定、Star Citizen フォルダ、各チャンネルのカスタム文字列上書き）をすべて 1 つの小さなバックアップファイルにまとめて保存します。新しい PC で、ポータブル版を展開し直した後、または誤った設定を元に戻すためにインポートできます。バックアップは SCXtool のバージョンをまたいで利用できます。ゲームキャッシュは含まれません。ゲームファイルから自動的に再構築されます。"
-    },
-    "backup_group": {
-      "ht": "",
-      "at": "設定バックアップ"
-    },
-    "export_settings_btn": {
-      "ht": "",
-      "at": "設定をエクスポート..."
-    },
-    "export_settings_tooltip": {
-      "ht": "",
-      "at": "環境設定、Star Citizen フォルダ、カスタム文字列上書きを小さなバックアップ zip（数 KB）に保存します。クラウドドライブや USB メモリなど、どこにでも保管でき、後で任意の SCXtool バージョンでインポートして設定を復元できます。"
-    },
-    "import_settings_btn": {
-      "ht": "",
-      "at": "設定をインポート..."
-    },
-    "import_settings_tooltip": {
-      "ht": "",
-      "at": "任意の SCXtool バージョンで作成された設定バックアップ zip を復元します。現在の user.ini ファイルはまずスナップショットとして保存され、Star Citizen フォルダが復元されます（バックアップのパスがこの PC に存在しない場合は自動検出されます）。その後 SCXtool はインポートした設定で再起動します。"
     }
   },
   "enhancements": {
@@ -896,18 +774,6 @@
       "ht": "",
       "at": "拡張を生成"
     },
-    "favorites_group": {
-      "ht": "",
-      "at": "お気に入り"
-    },
-    "favorites_desc": {
-      "ht": "",
-      "at": "生成された艦船リストで、スターを付けた艦船名の先頭に設定可能なプレフィックスが追加され、ゲーム内の艦船選択の上位に並びます。"
-    },
-    "sort_prefix_label": {
-      "ht": "",
-      "at": "ソートプレフィックス："
-    },
     "tag_builder_group": {
       "ht": "",
       "at": "タグビルダー"
@@ -915,10 +781,6 @@
     "tag_builder_desc": {
       "ht": "",
       "at": "コンポーネント、ミサイル、艦船武器の角括弧付き名称タグをカスタマイズします。変更は「タグの変更を保存」をクリックし、「拡張を生成」を再実行した後に反映されます。"
-    },
-    "preview_label": {
-      "ht": "",
-      "at": "プレビュー："
     },
     "annotate_mission_descs_cb": {
       "ht": "",
@@ -935,10 +797,6 @@
     "edit_mapping_btn": {
       "ht": "",
       "at": "マッピングを編集..."
-    },
-    "blueprints_group": {
-      "ht": "",
-      "at": "ブループリント"
     },
     "blueprints_desc": {
       "ht": "",
@@ -1016,10 +874,6 @@
       "ht": "",
       "at": "{file} をスキャンしています…"
     },
-    "bp_scan_finishing": {
-      "ht": "",
-      "at": "仕上げ中…"
-    },
     "bp_scan_no_path": {
       "ht": "",
       "at": "Star Citizen のインストールパスが設定されていないため、スキャンするログがありません。先に Config タブでゲームフォルダーを設定してください。"
@@ -1044,6 +898,10 @@
       "ht": "",
       "at": "エグゼクティブハンガー（PYX）および Wikelo（WIK）の艦船バリアントを、標準のプレッジストア版と区別できるように接尾辞付きの名前に変更します（例：「Anvil F8C Lightning PYX」）。次回の「拡張を生成」で反映されます。"
     },
+    "rs_ore_name_annotations_tooltip": {
+      "ht": "",
+      "at": "採掘可能な各鉱石の基本リソースシグネチャをその表示名に付加します（例：「Aluminium (RS 4285)」）。これにより、ミッショントラッカーを含め、ゲームがその名前を表示するすべての場所に表示されます。ミッション詳細フィールドのリソースシグネチャとは独立しています。次回の「拡張機能を生成」時に反映されます。"
+    },
     "apply_categories_tooltip": {
       "ht": "",
       "at": "カテゴリーの選択を保存します。チェックを外したカテゴリーは無効になります。"
@@ -1056,10 +914,6 @@
       "ht": "",
       "at": "すでに最新です — 生成される出力に影響する項目（カテゴリー、ミッションフィールド、ステータス／名称オプション、タグビルダー）は前回の実行以降変更されていません。"
     },
-    "favorite_prefix_tooltip": {
-      "ht": "",
-      "at": "お気に入りの艦船名の先頭に追加され、ゲーム内の艦船リストの上位に並ぶ文字です。変更後に「プレフィックスを適用」をクリックすると、既存のお気に入りすべてが更新されます。"
-    },
     "rep_xp_label_tooltip": {
       "ht": "",
       "at": "ランク名のないミッション用のラベル（例：「Rep: +100 XP」）"
@@ -1067,14 +921,6 @@
     "header_em_tooltip": {
       "ht": "",
       "at": "セクションヘッダーのスタイル：下線（EM3）または青文字（EM4）"
-    },
-    "prefix_enabled_tooltip": {
-      "ht": "",
-      "at": "選択したプレフィックスを保存し、既存のお気に入りすべてがそれを使うように更新します"
-    },
-    "prefix_disabled_tooltip": {
-      "ht": "",
-      "at": "すでに適用済みです — 選択したプレフィックスは現在のお気に入りと一致しています。"
     },
     "annotate_mission_descs_tooltip": {
       "ht": "",
@@ -1092,14 +938,6 @@
       "ht": "",
       "at": "すでに保存済みです — 前回の保存以降、タグビルダーの変更はありません。"
     },
-    "generating_enhancements_tooltip": {
-      "ht": "",
-      "at": "拡張を生成しています…"
-    },
-    "extracting_dataforge_tooltip": {
-      "ht": "",
-      "at": "Data.p4k から DataForge を抽出しています…"
-    },
     "tag_move_up_tooltip": {
       "ht": "",
       "at": "この要素を上に移動"
@@ -1115,30 +953,6 @@
     "tag_edit_mapping_row_btn": {
       "ht": "",
       "at": "マッピングを編集…"
-    },
-    "tag_mapping_tooltip_ordinance": {
-      "ht": "",
-      "at": "各追尾タイプに使用する短縮/中間/長い表記を編集します（例：Infrared → I / IR / Infrared）。"
-    },
-    "tag_mapping_tooltip_damage": {
-      "ht": "",
-      "at": "各ダメージタイプに使用する短縮/中間/長い表記を編集します（例：Energy → E / EN / Energy）。"
-    },
-    "tag_mapping_tooltip_type": {
-      "ht": "",
-      "at": "各コンポーネントタイプに使用する短縮/中間/長い表記を編集します（例：Shield Generator → SH / SHLD / Shield）。"
-    },
-    "tag_mapping_tooltip_label": {
-      "ht": "",
-      "at": "クラフティングラベルの短縮/中間/長い表記を編集します（例：Crafting → CF / Craft / Crafting）。"
-    },
-    "tag_mapping_tooltip_collection": {
-      "ht": "",
-      "at": "コレクションラベルの短縮/中間/長い表記を編集します（例：Collection → Col / Collect / Collection）。"
-    },
-    "tag_mapping_tooltip_default": {
-      "ht": "",
-      "at": "各クラスに使用する短縮/中間/長い表記を編集します（例：Military → M / MIL / Military）。"
     },
     "mission_detail_fields_heading": {
       "ht": "",
@@ -1168,6 +982,10 @@
       "ht": "",
       "at": "エースパイロット"
     },
+    "mission_field_resource_signatures": {
+      "ht": "",
+      "at": "リソースシグネチャ"
+    },
     "mission_detail_fields_note": {
       "ht": "",
       "at": "チェックを外したフィールドは任務説明から除外されます。次回の「拡張を生成」時に反映されます。"
@@ -1179,6 +997,10 @@
     "standardize_ship_names_cb": {
       "ht": "",
       "at": "入手可能な船名を統一表記にする"
+    },
+    "rs_ore_name_annotations_cb": {
+      "ht": "",
+      "at": "鉱石名の横にリソースシグネチャ（RS）を表示"
     },
     "mission_labels_group": {
       "ht": "",
@@ -1339,18 +1161,6 @@
     "tag_preview_no_tag": {
       "ht": "",
       "at": "プレビュー：  {name}   （タグなし — すべての要素が空か無効です）"
-    },
-    "mission_field_resource_signatures": {
-      "ht": "",
-      "at": "リソースシグネチャ"
-    },
-    "rs_ore_name_annotations_cb": {
-      "ht": "",
-      "at": "鉱石名の横にリソースシグネチャ（RS）を表示"
-    },
-    "rs_ore_name_annotations_tooltip": {
-      "ht": "",
-      "at": "採掘可能な各鉱石の基本リソースシグネチャをその表示名に付加します（例：「Aluminium (RS 4285)」）。これにより、ミッショントラッカーを含め、ゲームがその名前を表示するすべての場所に表示されます。ミッション詳細フィールドのリソースシグネチャとは独立しています。次回の「拡張機能を生成」時に反映されます。"
     }
   },
   "blueprint_tracker": {
@@ -1389,10 +1199,6 @@
     "apply_owned_tag_tooltip": {
       "ht": "",
       "at": "文字列テーブルのブループリント名の [Owned] タグを、現在の所有リストに合わせて更新します。"
-    },
-    "apply_owned_tag_tooltip_disabled": {
-      "ht": "",
-      "at": "すでに最新です — 前回の適用以降、所有リストは変更されていません。"
     },
     "owned_tags_refreshed": {
       "ht": "",
@@ -1444,7 +1250,7 @@
     },
     "export_failed_body": {
       "ht": "",
-      "at": "ファイルを書き込めませんでした。\n\n{error_type}: {error}"
+      "at": "ファイルを書き込めませんでした。\n\n{error}"
     },
     "export_done_title": {
       "ht": "",
@@ -1489,22 +1295,6 @@
     "import_skipped_note": {
       "ht": "",
       "at": "ファイル内の他の {skipped} 件は現在 SCXtool で追跡されていないため、スキップされました。"
-    },
-    "show_skipped_btn": {
-      "ht": "",
-      "at": "スキップされたブループリントを表示"
-    },
-    "hide_skipped_btn": {
-      "ht": "",
-      "at": "スキップされたブループリントを非表示"
-    },
-    "show_added_btn": {
-      "ht": "",
-      "at": "追加されたブループリントを表示"
-    },
-    "hide_added_btn": {
-      "ht": "",
-      "at": "追加されたブループリントを非表示"
     }
   },
   "log": {
@@ -1558,10 +1348,6 @@
       "ht": "",
       "at": "インポートの競合"
     },
-    "conflicts_group": {
-      "ht": "",
-      "at": "競合（{count} キー）"
-    },
     "keep_all_btn": {
       "ht": "",
       "at": "すべて現在の値を保持"
@@ -1570,10 +1356,6 @@
       "ht": "",
       "at": "すべてインポート"
     },
-    "col_key": {
-      "ht": "",
-      "at": "キー"
-    },
     "col_current_value": {
       "ht": "",
       "at": "現在の値"
@@ -1581,10 +1363,6 @@
     "col_imported_value": {
       "ht": "",
       "at": "インポートされた値"
-    },
-    "col_resolution": {
-      "ht": "",
-      "at": "解決方法"
     },
     "resolution_keep": {
       "ht": "",
@@ -1601,34 +1379,6 @@
     "resolution_prepend": {
       "ht": "",
       "at": "インポート値を先頭に追加"
-    },
-    "resolution_custom": {
-      "ht": "",
-      "at": "カスタム..."
-    },
-    "custom_value_title": {
-      "ht": "",
-      "at": "カスタム値"
-    },
-    "custom_value_prompt": {
-      "ht": "",
-      "at": "キーのカスタム値を入力してください：\n{loc_key}"
-    },
-    "auto_add_summary": {
-      "ht": "",
-      "at": "{count} 個のキーが自動的に追加されます。"
-    },
-    "excluded_summary": {
-      "ht": "",
-      "at": "{count} 個のキーが除外されました（base.ini に存在しません）。"
-    },
-    "keep_all_tooltip": {
-      "ht": "",
-      "at": "すべての競合を、既存の値を保持しインポートされた値を破棄する形で解決します。"
-    },
-    "import_all_tooltip": {
-      "ht": "",
-      "at": "すべての競合を、インポートされた値を採用し既存の値を上書きする形で解決します。"
     }
   },
   "coach": {
@@ -1703,14 +1453,6 @@
     "no_game_path": {
       "ht": "",
       "at": "Config タブでゲームのインストールパスを設定してください"
-    },
-    "missing_sources_title": {
-      "ht": "",
-      "at": "ソースがありません"
-    },
-    "missing_sources_body": {
-      "ht": "",
-      "at": "以下の有効なソースを読み込めませんでした：\n\n  {names}\n\nそれらのカスタマイズは、適用されるファイルに含まれません。\n\nこのまま適用しますか？"
     },
     "apply_status": {
       "ht": "",
@@ -1892,14 +1634,6 @@
       "ht": "",
       "at": "user.ini をリセットできませんでした：\n\n{error}\n\nファイルはそのまま残っています。ファイルを開いている可能性のある他のアプリケーション（テキストエディター、同期クライアント）を閉じて、もう一度お試しください。"
     },
-    "no_sources_body": {
-      "ht": "",
-      "at": "ソースが設定されていません。Config タブでデータソースを設定してください。"
-    },
-    "merge_failed": {
-      "ht": "",
-      "at": "マージに失敗しました"
-    },
     "merging_sources": {
       "ht": "",
       "at": "ソースをマージしています..."
@@ -1952,14 +1686,6 @@
       "ht": "",
       "at": "{count} 行をクリップボードにコピーしました。"
     },
-    "copy_error_title": {
-      "ht": "",
-      "at": "コピーエラー"
-    },
-    "copy_error_body": {
-      "ht": "",
-      "at": "クリップボードへのコピーに失敗しました：{error}"
-    },
     "unapplied_changes_title": {
       "ht": "",
       "at": "未適用の変更"
@@ -1976,45 +1702,9 @@
       "ht": "",
       "at": "適用せずに終了"
     },
-    "browse_ini_tooltip": {
-      "ht": "",
-      "at": "インポートするローカルの .ini ファイルを選択します。"
-    },
-    "generate_now_tooltip": {
-      "ht": "",
-      "at": "DataForge 抽出 + 拡張パイプラインを今すぐ実行します。初回は数分かかります。"
-    },
-    "skip_generate_tooltip": {
-      "ht": "",
-      "at": "拡張を生成せずに続行します。後で Enhancements タブから実行できます。"
-    },
-    "crash_error_title": {
-      "ht": "",
-      "at": "SCXtool — エラー"
-    },
-    "show_log_btn": {
-      "ht": "",
-      "at": "ログを表示"
-    },
-    "dismiss_btn": {
-      "ht": "",
-      "at": "閉じる"
-    },
-    "suppressed_errors_suffix": {
-      "ht": "",
-      "at": "\n\n（他 {count} 件のエラーが非表示になっています — 詳細はログタブを参照してください）"
-    },
     "failed_to_delete_global_ini": {
       "ht": "",
       "at": "global.ini の削除に失敗しました：{error}"
-    },
-    "failed_to_merge_sources": {
-      "ht": "",
-      "at": "ソースのマージに失敗しました：{error}"
-    },
-    "failed_to_load_sources": {
-      "ht": "",
-      "at": "ソースの読み込みに失敗しました：{error}"
     },
     "app_title": {
       "ht": "",
@@ -2027,6 +1717,30 @@
     "reset_proportions_body": {
       "ht": "",
       "at": "ウィンドウサイズ、パネルのレイアウト、文字列エディターの列幅を既定値に戻しますか？\n\n保存されたサイズは破棄されます。設定とローカライズデータには影響しません。"
+    },
+    "clear_cache_body": {
+      "ht": "",
+      "at": "次のキャッシュファイルを削除します：\n\n{files}\n\n文字列を読み込む前に、base.ini を Data.p4k から再抽出する必要があります。"
+    },
+    "cache_cleared_body": {
+      "ht": "",
+      "at": "キャッシュから {count} 件を削除しました。"
+    },
+    "cache_clear_failed_suffix": {
+      "ht": "",
+      "at": "\n\n削除できなかったもの：\n{files}"
+    },
+    "dataforge_cache_body": {
+      "ht": "",
+      "at": "DataForge のエンティティキャッシュも削除しますか？\n\n再作成には少し時間がかかります。\n\nDataForge キャッシュには、艦船や武器のステータスの生成に使う抽出済みエンティティデータが入っています。ローカライズ文字列を更新したいだけなら残してください。\n\nDataForge キャッシュを削除しますか？"
+    },
+    "localization_dir_not_found_body": {
+      "ht": "",
+      "at": "ローカライズフォルダーが見つかりません：\n{path}\n\n設定ページでゲームのインストールパスを確認してください。"
+    },
+    "reset_user_ini_body": {
+      "ht": "",
+      "at": "{channel} チャンネルのカスタム文字列の上書きをすべて削除します。\n\nファイル：{path}\nサイズ：{size} KB\n\n元のファイルの隣にタイムスタンプ付きのバックアップ（user.ini.bak-YYYYMMDD-HHMMSS）が保存されます。名前を user.ini に戻せば復元できます。\n\nゲームの global.ini には影響しません。ゲームの表示を元に戻すには、リセット後にもう一度適用するか、「バックアップを復元」を使ってください。\n\n続行しますか？"
     }
   },
   "progress": {
@@ -2038,10 +1752,6 @@
       "ht": "",
       "at": "StringEntry オブジェクトを作成しています..."
     },
-    "computing_sort_keys": {
-      "ht": "",
-      "at": "ソートキーを計算しています..."
-    },
     "ready": {
       "ht": "",
       "at": "準備完了"
@@ -2050,61 +1760,13 @@
       "ht": "",
       "at": "DataForge パッチを適用しています…"
     },
-    "loading_generator": {
-      "ht": "",
-      "at": "拡張ジェネレーターを読み込んでいます..."
-    },
     "generating_enhancements": {
       "ht": "",
       "at": "拡張を生成しています（初回実行時は数分かかることがあります）..."
     },
-    "unp4k_launch": {
-      "ht": "",
-      "at": "unp4k を起動しています — 少し時間がかかることがあります..."
-    },
-    "unp4k_launch_short": {
-      "ht": "",
-      "at": "unp4k を起動しています…"
-    },
-    "copy_global": {
-      "ht": "",
-      "at": "抽出した global.ini をキャッシュにコピーしています..."
-    },
     "copy_global_short": {
       "ht": "",
       "at": "抽出した global.ini をコピーしています…"
-    },
-    "extract_dcb": {
-      "ht": "",
-      "at": "Data.p4k から Game2.dcb を抽出しています…"
-    },
-    "unforge": {
-      "ht": "",
-      "at": "DataForge データベースを変換しています — 数分かかります…"
-    },
-    "unforge_short": {
-      "ht": "",
-      "at": "DataForge データベースを変換しています…"
-    },
-    "caching_entities": {
-      "ht": "",
-      "at": "エンティティファイルをキャッシュしています…"
-    },
-    "snapshot_diff": {
-      "ht": "",
-      "at": "差分用にキャッシュのスナップショットを作成しています…"
-    },
-    "syncing_sources": {
-      "ht": "",
-      "at": "ソースを同期しています..."
-    },
-    "starting_up_title": {
-      "ht": "",
-      "at": "起動中"
-    },
-    "enhancements_label": {
-      "ht": "",
-      "at": "DataForge から拡張ローカライズを生成しています…\n\n初回実行時は数分かかることがあります。"
     },
     "generating_enhancements_title": {
       "ht": "",
@@ -2117,6 +1779,74 @@
     "reloading_after_user_ini_restore": {
       "ht": "",
       "at": "user.ini の復元後、{channel} を再読み込みしています..."
+    },
+    "reloading_after_user_ini_reset": {
+      "ht": "",
+      "at": "user.ini のリセット後に {channel} を再読み込みしています…"
+    },
+    "reading_file": {
+      "ht": "",
+      "at": "{file} を読み込み中"
+    },
+    "converting_dataforge_records": {
+      "ht": "",
+      "at": "DataForge のレコードを変換中"
+    },
+    "converting_vehicles": {
+      "ht": "",
+      "at": "車両定義を変換中"
+    },
+    "replacing_dataforge_cache": {
+      "ht": "",
+      "at": "DataForge キャッシュを置き換え中"
+    },
+    "reading_game_settings": {
+      "ht": "",
+      "at": "ゲーム設定の定義を読み込み中"
+    },
+    "done": {
+      "ht": "",
+      "at": "完了"
+    },
+    "building_game_data": {
+      "ht": "",
+      "at": "ゲームデータを構築中"
+    },
+    "wrote_file": {
+      "ht": "",
+      "at": "{path} を書き込みました"
+    },
+    "loaded_base_ini": {
+      "ht": "",
+      "at": "base.ini を読み込みました（{count} キー）"
+    },
+    "built_ammo_lookups": {
+      "ht": "",
+      "at": "弾薬の参照表を構築しました"
+    },
+    "built_item_lookups": {
+      "ht": "",
+      "at": "アイテムの参照表を構築しました"
+    },
+    "built_ship_lookups": {
+      "ht": "",
+      "at": "艦船コントローラーと装甲の参照表を構築しました"
+    },
+    "built_reputation_lookup": {
+      "ht": "",
+      "at": "評判の参照表を構築しました"
+    },
+    "built_standings_lookups": {
+      "ht": "",
+      "at": "ランクとトラックの参照表を構築しました"
+    },
+    "finished_job": {
+      "ht": "",
+      "at": "{name} が完了しました"
+    },
+    "wrote_output_files": {
+      "ht": "",
+      "at": "すべての出力ファイルを書き込みました"
     }
   },
   "status_bar": {
@@ -2140,33 +1870,13 @@
       "ht": "",
       "at": "確認に失敗しました"
     },
-    "update_indicator_available": {
+    "settings_exported": {
       "ht": "",
-      "at": "v{current}・アップデートあり"
-    },
-    "update_indicator_up_to_date": {
-      "ht": "",
-      "at": "v{current}・最新"
-    },
-    "update_indicator_failed": {
-      "ht": "",
-      "at": "v{current}・確認失敗"
-    },
-    "open_release_page_tooltip": {
-      "ht": "",
-      "at": "v{version} のリリースページを開く"
+      "at": "設定バックアップをエクスポートしました"
     },
     "downloading_ini": {
       "ht": "",
       "at": "INI ファイルをダウンロード中..."
-    },
-    "starting_up": {
-      "ht": "",
-      "at": "起動中 — ソースを同期しています..."
-    },
-    "generating_enhancements_background": {
-      "ht": "",
-      "at": "バックグラウンドで拡張を生成中…"
     },
     "enhancements_generated_applying": {
       "ht": "",
@@ -2192,57 +1902,13 @@
       "ht": "",
       "at": "チャンネル：{channel}"
     },
-    "channel_switched_extracting": {
-      "ht": "",
-      "at": "{channel} に切り替えました — Data.p4k を抽出中…"
-    },
     "channel_switched_reloading": {
       "ht": "",
       "at": "{channel} に切り替えました — ソースを再読み込み中…"
     },
-    "data_folder_changed_extracting": {
-      "ht": "",
-      "at": "データフォルダが {data_dir} に変更されました — Data.p4k を抽出中…"
-    },
-    "data_folder_changed_reloading": {
-      "ht": "",
-      "at": "データフォルダが {data_dir} に変更されました — ソースを再読み込み中…"
-    },
-    "cache_folder_changed": {
-      "ht": "",
-      "at": "DataForge キャッシュフォルダが変更されました — Data.p4k から再抽出中…"
-    },
-    "syncing_source": {
-      "ht": "",
-      "at": "{source_name} を同期中..."
-    },
-    "source_updated": {
-      "ht": "",
-      "at": "更新済み ↑"
-    },
-    "source_offline": {
-      "ht": "",
-      "at": "（オフライン？）"
-    },
     "entry_count": {
       "ht": "",
       "at": "{count} 件"
-    },
-    "override_count_suffix": {
-      "ht": "",
-      "at": " | {count} 件の上書き"
-    },
-    "manifest_missing": {
-      "ht": "",
-      "at": "SC {channel}（マニフェストがありません）"
-    },
-    "settings_exported": {
-      "ht": "",
-      "at": "設定バックアップをエクスポートしました"
-    },
-    "window_proportions_reset": {
-      "ht": "",
-      "at": "ウィンドウの比率を既定値に戻しました。"
     }
   },
   "import_flow": {
@@ -2336,10 +2002,6 @@
       "ht": "",
       "at": "復元するバックアップファイルを選択"
     },
-    "file_filter": {
-      "ht": "",
-      "at": "バックアップファイル (*.bak_*);;INI ファイル (*.ini);;すべてのファイル (*)"
-    },
     "success_body": {
       "ht": "",
       "at": "次のバックアップから復元しました：\n{name}"
@@ -2412,7 +2074,7 @@
     },
     "restore_failed_body": {
       "ht": "",
-      "at": "SCXtool はスナップショットを復元できませんでした：\n\n{error_type}：{error}"
+      "at": "SCXtool はスナップショットを復元できませんでした：\n\n{error}"
     },
     "restored_title": {
       "ht": "",
@@ -2456,42 +2118,6 @@
       "ht": "",
       "at": "拡張を生成"
     },
-    "category_singular": {
-      "ht": "",
-      "at": "つの拡張カテゴリが不足しています。"
-    },
-    "category_plural": {
-      "ht": "",
-      "at": "つの拡張カテゴリが不足しています。"
-    },
-    "missing_categories_body": {
-      "ht": "",
-      "at": "{count}{noun}\n生成するものを選択してください。\nこれは後で拡張タブから変更できます。"
-    },
-    "missing_category_label": {
-      "ht": "",
-      "at": "{label}  （不足）"
-    },
-    "dataforge_auto_extract_note": {
-      "ht": "",
-      "at": "DataForge データはまだキャッシュされていない場合、自動的に抽出されます。\n初回実行には数分かかります。"
-    },
-    "generate_btn": {
-      "ht": "",
-      "at": "生成"
-    },
-    "skip_btn": {
-      "ht": "",
-      "at": "スキップ"
-    },
-    "dataforge_extracting_background": {
-      "ht": "",
-      "at": "バックグラウンドで DataForge を抽出中 — これには数分かかります…"
-    },
-    "dataforge_extracting_label": {
-      "ht": "",
-      "at": "Data.p4k から DataForge を抽出中 — これには数分かかります…"
-    },
     "dataforge_extraction_title": {
       "ht": "",
       "at": "DataForge 抽出"
@@ -2508,14 +2134,6 @@
       "ht": "",
       "at": "DataForge を抽出しました — 拡張を生成中…"
     },
-    "dataforge_extraction_failed": {
-      "ht": "",
-      "at": "DataForge の抽出に失敗しました — 詳細はログタブを参照してください"
-    },
-    "p4k_extracting_label": {
-      "ht": "",
-      "at": "Data.p4k から global.ini を抽出中..."
-    },
     "p4k_extraction_title": {
       "ht": "",
       "at": "P4K 抽出"
@@ -2523,14 +2141,6 @@
     "extraction_error_title": {
       "ht": "",
       "at": "抽出エラー"
-    },
-    "p4k_locked": {
-      "ht": "",
-      "at": "Star Citizen は現在アップデート中のようです。ゲームファイル（Data.p4k）が他のプログラム（通常は更新をダウンロードまたは検証している RSI Launcher）によってロックされています。\n\nRSI Launcher でのすべての更新と検証が完了するまで待ってから、もう一度お試しください。"
-    },
-    "dataforge_timeout": {
-      "ht": "",
-      "at": "ゲームデータベースの変換に30分以上かかったため中止されました。\n\n検出されたデータベース: {dcb} ({size} MB)\n場所: {path}\n\n正常なインストールなら1分もかかりません。多くの場合、SCXtool が誤った Star Citizen フォルダーを読み込んでいることを意味します。ドライブに残った古いインストールは有効に見えても、古いゲームファイルを含んでいます。\n\nRSI Launcher を開き、表示されているインストール先を確認してください。上記のパスと異なる場合は、SCXtool の Config タブで修正してください。同じパスの場合は、代わりに Verify Files を実行してください。"
     }
   },
   "apply": {
@@ -2540,7 +2150,7 @@
     },
     "cannot_save_edits_body": {
       "ht": "",
-      "at": "SCXtool は編集内容を次の場所に書き込めませんでした：\n\n  {path}\n\n{error_type}：{error}\n\nゲームファイルは変更されていません。よくある原因：\n  • アンチウイルスソフトや Windows のコントロールされたフォルダーアクセスがゲームフォルダへの書き込みをブロックしている\n  • user.ini ファイルが別のプログラムで開かれている\n  • ドライブが読み取り専用か、空き容量が不足している\n\n根本的な問題を解決してから、もう一度適用してください。"
+      "at": "SCXtool は編集内容を次の場所に書き込めませんでした：\n\n  {path}\n\n{error}\n\nゲームファイルは変更されていません。よくある原因：\n  • アンチウイルスソフトや Windows のコントロールされたフォルダーアクセスがゲームフォルダへの書き込みをブロックしている\n  • user.ini ファイルが別のプログラムで開かれている\n  • ドライブが読み取り専用か、空き容量が不足している\n\n根本的な問題を解決してから、もう一度適用してください。"
     },
     "applied_body": {
       "ht": "",
@@ -2549,75 +2159,3737 @@
     "failed_body": {
       "ht": "",
       "at": "ゲームへの適用に失敗しました：{error}"
+    },
+    "restore_note_restored": {
+      "ht": "",
+      "at": "\n\n前のファイルをバックアップから復元しました：\n{name}"
+    },
+    "restore_note_none": {
+      "ht": "",
+      "at": "\n\n復元できるバックアップはありませんでした。"
+    },
+    "enhancement_block_none": {
+      "ht": "",
+      "at": "  {app} の拡張：0"
+    },
+    "enhancement_block": {
+      "ht": "",
+      "at": "  {app} の拡張（合計 {total}）：\n{lines}"
     }
   },
-  "test_plan": {
-    "intro": {
+  "settings_backup": {
+    "zip_filter": {
       "ht": "",
-      "at": "このビルドの各項目を確認し、確認できたらチェックを入れてください。進捗は自動的に保存されます。完了したら、「レポートをコピー」または「送信」で見つけた内容を共有してください。"
+      "at": "設定バックアップ (*.zip)"
     },
-    "tester_label": {
+    "no_channels": {
       "ht": "",
-      "at": "テスター："
+      "at": "なし"
     },
-    "tester_placeholder": {
+    "export_dialog_title": {
       "ht": "",
-      "at": "あなたの名前またはハンドルネーム"
+      "at": "設定バックアップをエクスポート"
     },
-    "submit_btn": {
+    "export_done_title": {
       "ht": "",
-      "at": "Discord に送信"
+      "at": "設定をエクスポートしました"
     },
-    "no_webhook_tooltip": {
+    "export_done_body": {
       "ht": "",
-      "at": "Discord の Webhook が設定されていません。送信を有効にするには {env_var} 環境変数（または test_plan/webhook_url 設定）を設定してください。それまでは「レポートをコピー」をご利用ください。"
+      "at": "設定は次の場所に保存されました：\n{path}\n\n含まれる内容：{n_settings} 件の設定、および次のチャンネルのカスタム文字列上書き：{channels}。\n\nこのファイルはサイズが小さいため、どこにでも保管できます。新しい PC で、または新しいポータブルバージョンに移行した後は、「設定をインポート」を使って復元してください。"
     },
-    "copy_report_btn": {
+    "export_failed_title": {
       "ht": "",
-      "at": "レポートをコピー"
+      "at": "エクスポートに失敗しました"
+    },
+    "export_failed_body": {
+      "ht": "",
+      "at": "バックアップ zip を書き込めませんでした。\n\n{error}"
+    },
+    "import_dialog_title": {
+      "ht": "",
+      "at": "設定バックアップをインポート"
+    },
+    "import_invalid_title": {
+      "ht": "",
+      "at": "設定バックアップではありません"
+    },
+    "import_invalid_body": {
+      "ht": "",
+      "at": "このファイルはインポートできませんでした：\n\n{error}"
+    },
+    "import_confirm_title": {
+      "ht": "",
+      "at": "この設定をインポートしますか？"
+    },
+    "import_confirm_body": {
+      "ht": "",
+      "at": "このバックアップは SCXtool v{version} により {when} に作成されました。\n\n{n_settings} 件の設定、および次のチャンネルの文字列上書きが含まれています：{channels}。\n\nインポートすると、これらが現在の設定に重ねて適用され、記載されたチャンネルの user.ini が置き換えられます（現在の user.ini ファイルは先にスナップショットとして保存されるため、「user.ini を復元」で元に戻せます）。続行しますか？"
+    },
+    "import_failed_title": {
+      "ht": "",
+      "at": "インポートに失敗しました"
+    },
+    "import_failed_body": {
+      "ht": "",
+      "at": "インポートした上書き内容を書き込めませんでした。\n\n{error}\n\n設定は変更されていません。"
+    },
+    "import_done_title": {
+      "ht": "",
+      "at": "設定をインポートしました"
+    },
+    "import_done_body_restored": {
+      "ht": "",
+      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nStar Citizen フォルダはバックアップから復元されました：\n{root}\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。再起動後、拡張機能の再生成と適用を提案します。"
+    },
+    "import_done_body_detected": {
+      "ht": "",
+      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nバックアップの Star Citizen フォルダはこの PC に存在しないため、自動検出されました：\n{root}\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。再起動後、拡張機能の再生成と適用を提案します。"
+    },
+    "import_done_body_no_install": {
+      "ht": "",
+      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nこの PC に Star Citizen のインストールが見つかりませんでした。再起動後に「設定」タブで設定してください。\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。"
+    }
+  },
+  "scx": {
+    "yes": {
+      "ht": "",
+      "at": "はい"
+    },
+    "no": {
+      "ht": "",
+      "at": "いいえ"
+    },
+    "ok": {
+      "ht": "",
+      "at": "OK"
+    },
+    "cancel": {
+      "ht": "",
+      "at": "キャンセル"
+    },
+    "cancelling": {
+      "ht": "",
+      "at": "キャンセルしています…"
+    },
+    "later": {
+      "ht": "",
+      "at": "後で"
+    },
+    "applying": {
+      "ht": "",
+      "at": "ゲームに適用しています…"
+    },
+    "channel_label": {
+      "ht": "",
+      "at": "チャンネル："
+    },
+    "not_installed": {
+      "ht": "",
+      "at": "未インストール"
+    },
+    "detecting_install": {
+      "ht": "",
+      "at": "Star Citizen を探しています…"
+    },
+    "no_install_found": {
+      "ht": "",
+      "at": "この PC の通常の場所に Star Citizen のインストールが見つかりませんでした。設定ページで、LIVE または PTU フォルダーを含むフォルダーを選んでください。"
+    },
+    "not_an_install": {
+      "ht": "",
+      "at": "{path} は Star Citizen のインストールではないようです。LIVE、PTU、EPTU、HOTFIX、TECH-PREVIEW のいずれのフォルダーもありません。"
+    },
+    "generate_missing_body": {
+      "ht": "",
+      "at": "このチャンネルと言語で有効な拡張ファイルが {count} 個不足しています。今すぐ Data.p4k から生成しますか？"
+    },
+    "generate_now": {
+      "ht": "",
+      "at": "今すぐ生成"
+    },
+    "reloading_extracted": {
+      "ht": "",
+      "at": "抽出した base.ini で再読み込みしています…"
+    },
+    "footer_counts": {
+      "ht": "",
+      "at": "文字列 {total} · 変更 {modified} · 拡張 {enhanced}"
+    },
+    "tab_explorer": {
+      "ht": "",
+      "at": "P4K エクスプローラー"
+    },
+    "tagline": {
+      "ht": "",
+      "at": "STAR CITIZEN 向けローカライズツールキット"
+    },
+    "no_backups": {
+      "ht": "",
+      "at": "バックアップはまだありません。ゲームに適用するたびに 1 つ作成されます。"
+    },
+    "restore": {
+      "ht": "",
+      "at": "復元"
+    },
+    "close": {
+      "ht": "",
+      "at": "閉じる"
+    },
+    "import_btn": {
+      "ht": "",
+      "at": "インポート"
+    },
+    "open_btn": {
+      "ht": "",
+      "at": "開く"
+    },
+    "detect_btn": {
+      "ht": "",
+      "at": "検出"
+    },
+    "detect_tooltip": {
+      "ht": "",
+      "at": "RSI Launcher が管理している Star Citizen のインストールを、この PC のドライブから探します。"
+    },
+    "p4k_status_fresh": {
+      "ht": "",
+      "at": "Data.p4k あり  |  base.ini は最新です"
+    },
+    "p4k_status_stale": {
+      "ht": "",
+      "at": "Data.p4k あり  |  base.ini がゲームより古いです：再抽出してください"
+    },
+    "data_group": {
+      "ht": "",
+      "at": "アプリデータ"
+    },
+    "data_desc": {
+      "ht": "",
+      "at": "user.ini、文字列キャッシュ、拡張 INI、バックアップを置くフォルダーです。OneDrive と同期している「ドキュメント」には置かないでください。DataForge キャッシュ（約 1.4 GB）は専用のフォルダーに置かれます。"
+    },
+    "dataforge_moved_body": {
+      "ht": "",
+      "at": "DataForge キャッシュのフォルダーが変わりました。今すぐ新しいフォルダーに DataForge を抽出しますか？ それまでは、拡張の生成時に先に抽出されます。"
+    },
+    "favorite_prefix_label": {
+      "ht": "",
+      "at": "お気に入りの接頭辞："
+    },
+    "favorite_prefix_tooltip": {
+      "ht": "",
+      "at": "お気に入りの艦船名の前に付ける文字です。ゲーム内でお気に入りが先頭に並びます。変更するとすべてのお気に入りの接頭辞が付け直されます。"
+    },
+    "import_summary": {
+      "ht": "",
+      "at": "{added} 個の新しいキーが追加され、base.ini にない {excluded} 個のキーはスキップされます。{conflicts} 個のキーは user.ini に別の値があります。それぞれ残す方を選んでください。"
+    },
+    "category_generated": {
+      "ht": "",
+      "at": "このチャンネルと言語向けに生成済み"
+    },
+    "category_missing": {
+      "ht": "",
+      "at": "未生成：「拡張を生成」をクリックしてください"
+    },
+    "tag_cat_components": {
+      "ht": "",
+      "at": "コンポーネント"
+    },
+    "tag_cat_missiles": {
+      "ht": "",
+      "at": "ミサイル"
+    },
+    "tag_cat_ship_weapons": {
+      "ht": "",
+      "at": "艦船武器"
+    },
+    "tag_cat_commodities": {
+      "ht": "",
+      "at": "商品"
+    },
+    "tag_cat_mission_titles": {
+      "ht": "",
+      "at": "ミッション名"
+    },
+    "copy_all": {
+      "ht": "",
+      "at": "すべてコピー"
+    },
+    "browse": {
+      "ht": "",
+      "at": "参照…"
+    },
+    "explorer_title": {
+      "ht": "",
+      "at": "P4K エクスプローラー"
+    },
+    "explorer_open_channel": {
+      "ht": "",
+      "at": "Data.p4k を開く"
+    },
+    "explorer_open_channel_tip": {
+      "ht": "",
+      "at": "選択中のチャンネルのアーカイブを開きます：\n{path}"
+    },
+    "explorer_open_other": {
+      "ht": "",
+      "at": "別のアーカイブを開く…"
+    },
+    "explorer_load_forge": {
+      "ht": "",
+      "at": "DataForge レコードを閲覧"
+    },
+    "explorer_forge_loaded": {
+      "ht": "",
+      "at": "DataForge レコード読み込み済み"
+    },
+    "explorer_load_forge_tip": {
+      "ht": "",
+      "at": "ゲームデータベース（Game2.dcb）を読み込み、各レコードを XML としてその隣の仮想フォルダーに一覧表示します。"
+    },
+    "explorer_export_gamedata": {
+      "ht": "",
+      "at": "ゲームデータをエクスポート…"
+    },
+    "explorer_export_gamedata_tip": {
+      "ht": "",
+      "at": "アーカイブのゲームデータベースから game_data.json（艦船、アイテム、商品など）を書き出します。"
+    },
+    "explorer_not_open": {
+      "ht": "",
+      "at": "開いているアーカイブはありません"
+    },
+    "explorer_empty": {
+      "ht": "",
+      "at": "Data.p4k を開くとファイルを閲覧できます。選択中のチャンネルがインストールされていれば、そのアーカイブが自動で開きます。"
+    },
+    "explorer_no_archive": {
+      "ht": "",
+      "at": "次の場所にアーカイブがありません：\n{path}\n\n設定ページで Star Citizen のフォルダーを設定するか、別のアーカイブを開いてください。"
+    },
+    "explorer_opening": {
+      "ht": "",
+      "at": "アーカイブを開いています"
+    },
+    "explorer_reading_directory": {
+      "ht": "",
+      "at": "アーカイブのファイル一覧を読み込み中…"
+    },
+    "explorer_building_tree": {
+      "ht": "",
+      "at": "フォルダーツリーを構築中…"
+    },
+    "explorer_open_failed": {
+      "ht": "",
+      "at": "アーカイブを開けませんでした"
+    },
+    "explorer_no_dcb": {
+      "ht": "",
+      "at": "このアーカイブには DataForge データベース（Data/Game2.dcb）がありません。"
+    },
+    "explorer_loading_forge": {
+      "ht": "",
+      "at": "DataForge を読み込み中"
+    },
+    "explorer_reading_dcb": {
+      "ht": "",
+      "at": "{name} を読み込み中…"
+    },
+    "explorer_forge_failed": {
+      "ht": "",
+      "at": "DataForge データベースを読み込めませんでした"
+    },
+    "explorer_summary": {
+      "ht": "",
+      "at": "{entries} ファイル · {size}"
+    },
+    "explorer_summary_records": {
+      "ht": "",
+      "at": "{count} レコード"
+    },
+    "explorer_search_placeholder": {
+      "ht": "",
+      "at": "パスを検索（テキスト、または *.dcb や Data/*/global.ini のようなパターン）"
+    },
+    "explorer_clear_search": {
+      "ht": "",
+      "at": "クリア"
+    },
+    "explorer_searching": {
+      "ht": "",
+      "at": "検索中…"
+    },
+    "explorer_results": {
+      "ht": "",
+      "at": "{count} 件一致"
+    },
+    "explorer_results_capped": {
+      "ht": "",
+      "at": "{count} 件一致（最初の {shown} 件を表示）"
+    },
+    "explorer_reveal": {
+      "ht": "",
+      "at": "ツリーで表示"
+    },
+    "explorer_col_name": {
+      "ht": "",
+      "at": "名前"
+    },
+    "explorer_col_size": {
+      "ht": "",
+      "at": "サイズ"
+    },
+    "explorer_col_packed": {
+      "ht": "",
+      "at": "圧縮後"
+    },
+    "explorer_col_method": {
+      "ht": "",
+      "at": "方式"
+    },
+    "explorer_files_count": {
+      "ht": "",
+      "at": "{count} ファイル"
+    },
+    "explorer_record": {
+      "ht": "",
+      "at": "DataForge レコード"
+    },
+    "explorer_encrypted": {
+      "ht": "",
+      "at": "暗号化"
+    },
+    "explorer_info_size": {
+      "ht": "",
+      "at": "{size}（{bytes} バイト）"
+    },
+    "explorer_info_packed": {
+      "ht": "",
+      "at": "圧縮後 {size}"
+    },
+    "explorer_folder_info": {
+      "ht": "",
+      "at": "{files} ファイル · {size}（圧縮後 {packed}）"
+    },
+    "explorer_record_info": {
+      "ht": "",
+      "at": "レコード {name} · {type}"
+    },
+    "explorer_record_empty": {
+      "ht": "",
+      "at": "このレコードには内容がありません。unforge はこのレコードのファイルを書き出しません。"
+    },
+    "explorer_preview_none": {
+      "ht": "",
+      "at": "ファイルを選択するとプレビューできます"
+    },
+    "explorer_preview_loading": {
+      "ht": "",
+      "at": "プレビューを読み込み中…"
+    },
+    "explorer_preview_cryxml": {
+      "ht": "",
+      "at": "CryXML を XML として表示"
+    },
+    "explorer_preview_truncated": {
+      "ht": "",
+      "at": "最初の {count} 文字を表示"
+    },
+    "explorer_preview_hex_partial": {
+      "ht": "",
+      "at": "最初の {shown} を表示"
+    },
+    "explorer_pointer_depth": {
+      "ht": "",
+      "at": "ポインターの深さ："
+    },
+    "explorer_reference_depth": {
+      "ht": "",
+      "at": "参照の深さ："
+    },
+    "explorer_depth_tip": {
+      "ht": "",
+      "at": "レコードが他のレコードへのポインターや参照をどこまでたどるかです。unforge の既定値は 100 と 1 です。"
+    },
+    "explorer_copy_path": {
+      "ht": "",
+      "at": "パスをコピー"
+    },
+    "explorer_extract_selected": {
+      "ht": "",
+      "at": "選択項目を抽出…"
+    },
+    "explorer_extract_title": {
+      "ht": "",
+      "at": "ファイルを抽出"
+    },
+    "explorer_extract_count": {
+      "ht": "",
+      "at": "{count} 項目を選択中（フォルダーには配下のすべてが含まれます）。"
+    },
+    "explorer_extract_output": {
+      "ht": "",
+      "at": "出力先フォルダー："
+    },
+    "explorer_convert_cryxml": {
+      "ht": "",
+      "at": "CryXML を読める XML に変換"
+    },
+    "explorer_convert_cryxml_tip": {
+      "ht": "",
+      "at": "バイナリの CryXML ファイルを、unp4k の unforge と同じようにテキストの XML として書き出します。"
+    },
+    "explorer_skip_existing": {
+      "ht": "",
+      "at": "既存のファイルはスキップ"
+    },
+    "explorer_extract_go": {
+      "ht": "",
+      "at": "抽出"
+    },
+    "explorer_extract_nothing": {
+      "ht": "",
+      "at": "抽出するものがありません。選択範囲にファイルがありません。"
+    },
+    "explorer_extracting_files": {
+      "ht": "",
+      "at": "ファイルを抽出中…"
+    },
+    "explorer_extracting_records": {
+      "ht": "",
+      "at": "レコードを書き込み中…"
+    },
+    "explorer_extract_cancelled": {
+      "ht": "",
+      "at": "抽出をキャンセルしました。"
+    },
+    "explorer_extract_done": {
+      "ht": "",
+      "at": "{count} ファイル（{size}）を次の場所に抽出しました：\n{path}"
+    },
+    "explorer_extract_skipped": {
+      "ht": "",
+      "at": "{count} 件は既に存在したためスキップしました。"
+    },
+    "explorer_extract_failures": {
+      "ht": "",
+      "at": "{count} 件を抽出できませんでした。詳細を確認してください。"
+    },
+    "explorer_gamedata_title": {
+      "ht": "",
+      "at": "ゲームデータをエクスポート"
+    },
+    "explorer_gamedata_desc": {
+      "ht": "",
+      "at": "アーカイブの DataForge データベースから game_data.json を書き出します：艦船、車両、アイテム、商品、ミッションなど。ローカライズファイルで表示名を解決し、以前の game_data.json があればデータベースにない車両の物理値を補えます。"
+    },
+    "explorer_gamedata_channel": {
+      "ht": "",
+      "at": "チャンネル："
+    },
+    "explorer_gamedata_base": {
+      "ht": "",
+      "at": "ローカライズ（global.ini）："
+    },
+    "explorer_gamedata_base_none": {
+      "ht": "",
+      "at": "なし：読みやすい内部名を使う"
+    },
+    "explorer_gamedata_overlay": {
+      "ht": "",
+      "at": "以前の game_data.json："
+    },
+    "explorer_gamedata_overlay_none": {
+      "ht": "",
+      "at": "任意"
+    },
+    "explorer_gamedata_output": {
+      "ht": "",
+      "at": "出力ファイル："
+    },
+    "explorer_gamedata_go": {
+      "ht": "",
+      "at": "エクスポート"
+    },
+    "explorer_gamedata_done": {
+      "ht": "",
+      "at": "ゲームデータを次の場所に書き出しました：\n{path}"
+    },
+    "update_check_disabled": {
+      "ht": "",
+      "at": "このビルドには更新元が設定されていません。新しいバージョンはプロジェクトのリリースページで確認してください。"
+    }
+  },
+  "missions": {
+    "title": {
+      "ht": "",
+      "at": "ミッション"
+    },
+    "desc": {
+      "ht": "",
+      "at": "ゲームファイル内のすべてのミッションと契約です。内容、依頼者、aUEC・評判・ブループリントでの報酬、向かう可能性のある場所を表示します。正確な場所と一部の報酬は、ミッションが提示されたときにゲームが決めます。"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "タイトル、依頼者、説明、場所、ブループリント、勢力を検索..."
+    },
+    "facet_any": {
+      "ht": "",
+      "at": "すべて"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "種類："
+    },
+    "system_label": {
+      "ht": "",
+      "at": "星系："
+    },
+    "payout_label": {
+      "ht": "",
+      "at": "報酬："
+    },
+    "payout_fixed_filter": {
+      "ht": "",
+      "at": "固定額"
+    },
+    "payout_calculated_filter": {
+      "ht": "",
+      "at": "ゲームが決定"
+    },
+    "sort_label": {
+      "ht": "",
+      "at": "並べ替え："
+    },
+    "sort_title": {
+      "ht": "",
+      "at": "タイトル"
+    },
+    "sort_payout_high": {
+      "ht": "",
+      "at": "報酬が高い順"
+    },
+    "sort_payout_low": {
+      "ht": "",
+      "at": "報酬が低い順"
+    },
+    "count": {
+      "ht": "",
+      "at": "{total} 件中 {shown} 件のミッション"
+    },
+    "loading": {
+      "ht": "",
+      "at": "ミッションを読み込み中"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "ミッション一覧は抽出済みのゲームデータから読み込みますが、まだありません。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "ミッション一覧は読み込まれませんでした。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "ミッションを読み込む"
+    },
+    "no_places": {
+      "ht": "",
+      "at": "このゲームデータはミッションの場所が追加される前に抽出されたものです。もう一度抽出すると、ミッションの行き先を確認できます。"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "ゲームデータを抽出"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "条件に一致するミッションはありません。"
+    },
+    "select_hint": {
+      "ht": "",
+      "at": "ミッションを選択すると詳細が表示されます。"
+    },
+    "giver_label": {
+      "ht": "",
+      "at": "依頼者"
+    },
+    "type_label": {
+      "ht": "",
+      "at": "種類"
+    },
+    "systems_label": {
+      "ht": "",
+      "at": "星系"
+    },
+    "buy_in_label": {
+      "ht": "",
+      "at": "参加費"
+    },
+    "difficulty_label": {
+      "ht": "",
+      "at": "難易度"
+    },
+    "payout_amount": {
+      "ht": "",
+      "at": "{amount} {currency}"
+    },
+    "payout_range": {
+      "ht": "",
+      "at": "{min} - {max} {currency}"
+    },
+    "payout_up_to": {
+      "ht": "",
+      "at": "最大 {max} {currency}"
+    },
+    "payout_calculated": {
+      "ht": "",
+      "at": "ゲームが決定"
+    },
+    "payout_calculated_note": {
+      "ht": "",
+      "at": "この報酬は、契約が提示されたときに難易度とルートからゲームが算出します。金額はゲームファイルにはありません。"
+    },
+    "payout_none": {
+      "ht": "",
+      "at": "なし"
+    },
+    "description_label": {
+      "ht": "",
+      "at": "説明"
+    },
+    "variants_note": {
+      "ht": "",
+      "at": "ゲームはこのテキストの {count} 種類のバージョンから 1 つを選びます。"
+    },
+    "locations_label": {
+      "ht": "",
+      "at": "可能性のある場所"
+    },
+    "locations_note": {
+      "ht": "",
+      "at": "このミッションの場所検索で一致しうるすべての場所です。ゲームはミッションを提示するときに 1 つを選び、現在地によって候補を絞ることがあります。"
+    },
+    "no_locations": {
+      "ht": "",
+      "at": "ゲームファイルに場所がありません。"
+    },
+    "slot_heading": {
+      "ht": "",
+      "at": "{label}（{count}）"
+    },
+    "slot_runtime": {
+      "ht": "",
+      "at": "固定の場所はありません。ミッションの提示時に、{tags} のタグが付いた場所をゲームが 1 つ選びます。"
+    },
+    "slot_more": {
+      "ht": "",
+      "at": "...ほか {count} 件"
+    },
+    "source_contract": {
+      "ht": "",
+      "at": "契約"
+    },
+    "source_broker": {
+      "ht": "",
+      "at": "ミッション"
+    },
+    "record_label": {
+      "ht": "",
+      "at": "ゲームレコード：{record}"
+    },
+    "payout_field": {
+      "ht": "",
+      "at": "報酬"
+    },
+    "blueprints_only": {
+      "ht": "",
+      "at": "ブループリント報酬のみ"
+    },
+    "bp_badge": {
+      "ht": "",
+      "at": "BP"
+    },
+    "requires_label": {
+      "ht": "",
+      "at": "必要条件"
+    },
+    "rewards_label": {
+      "ht": "",
+      "at": "報酬"
+    },
+    "rep_success": {
+      "ht": "",
+      "at": "成功時の評判"
+    },
+    "rep_failure": {
+      "ht": "",
+      "at": "失敗・放棄時の評判"
+    },
+    "blueprint_pool": {
+      "ht": "",
+      "at": "ブループリント（{chance}）"
+    },
+    "blueprint_pool_label": {
+      "ht": "",
+      "at": "{label} のブループリント（{chance}）"
+    },
+    "chance": {
+      "ht": "",
+      "at": "{percent}% の確率で 1 つ"
+    },
+    "chance_guaranteed": {
+      "ht": "",
+      "at": "1 つ確定"
+    }
+  },
+  "loadout": {
+    "title": {
+      "ht": "",
+      "at": "艦船ロードアウト"
+    },
+    "desc": {
+      "ht": "",
+      "at": "ゲームデータにある各艦船の標準ロードアウト、その合計値、各スロットに装着できるものを表示します。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "ゲームデータがまだ抽出されていません。抽出すると艦船を確認できます。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "艦船一覧が読み込まれませんでした。"
+    },
+    "no_vehicles": {
+      "ht": "",
+      "at": "このゲームデータは艦船のロードアウトが追加される前に抽出されたものです。もう一度抽出すると艦船のハードポイントを読み込めます。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "艦船を読み込む"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "ゲームデータを抽出"
+    },
+    "loading": {
+      "ht": "",
+      "at": "艦船を読み込み中…"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "艦船を検索…"
     },
     "reset_btn": {
       "ht": "",
+      "at": "標準に戻す"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "艦船の標準ロードアウトに戻します"
+    },
+    "modified": {
+      "ht": "",
+      "at": "変更あり"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "保存したロードアウトはありません"
+    },
+    "load_saved_btn": {
+      "ht": "",
+      "at": "読み込む"
+    },
+    "delete_saved_btn": {
+      "ht": "",
+      "at": "削除"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "ロードアウト名"
+    },
+    "saved_btn": {
+      "ht": "",
+      "at": "保存済み（{count}）"
+    },
+    "grade": {
+      "ht": "",
+      "at": "グレード {grade}"
+    },
+    "tab_ship": {
+      "ht": "",
+      "at": "艦船"
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "保存"
+    },
+    "ground": {
+      "ht": "",
+      "at": "地上車両"
+    },
+    "crew": {
+      "ht": "",
+      "at": "乗員 {n} 名"
+    },
+    "dimensions": {
+      "ht": "",
+      "at": "全長 × 全幅 × 全高"
+    },
+    "hull_mass": {
+      "ht": "",
+      "at": "船体質量"
+    },
+    "loaded_mass": {
+      "ht": "",
+      "at": "アイテム込みの質量"
+    },
+    "hull_hp": {
+      "ht": "",
+      "at": "船体 HP"
+    },
+    "vital_hp": {
+      "ht": "",
+      "at": "船体の急所 HP（{count} セクション）"
+    },
+    "damage": {
+      "ht": "",
+      "at": "ダメージ"
+    },
+    "alpha": {
+      "ht": "",
+      "at": "アルファ"
+    },
+    "sustained_dps": {
+      "ht": "",
+      "at": "持続 DPS"
+    },
+    "burst_dps": {
+      "ht": "",
+      "at": "バースト DPS"
+    },
+    "group_line": {
+      "ht": "",
+      "at": "{group}（{guns} 門）：アルファ · 持続 · バースト"
+    },
+    "group_pilot": {
+      "ht": "",
+      "at": "パイロット"
+    },
+    "group_manned": {
+      "ht": "",
+      "at": "有人タレット"
+    },
+    "group_remote": {
+      "ht": "",
+      "at": "リモートタレット"
+    },
+    "group_pds": {
+      "ht": "",
+      "at": "近接防御"
+    },
+    "missiles": {
+      "ht": "",
+      "at": "ミサイル"
+    },
+    "bombs": {
+      "ht": "",
+      "at": "爆弾"
+    },
+    "burst_by_type": {
+      "ht": "",
+      "at": "種類別バースト DPS"
+    },
+    "defense": {
+      "ht": "",
+      "at": "防御"
+    },
+    "shield_hp": {
+      "ht": "",
+      "at": "シールド HP"
+    },
+    "shield_regen": {
+      "ht": "",
+      "at": "回復 HP/秒"
+    },
+    "armor_hp": {
+      "ht": "",
+      "at": "装甲 HP"
+    },
+    "type_physical": {
+      "ht": "",
+      "at": "物理"
+    },
+    "type_energy": {
+      "ht": "",
+      "at": "エネルギー"
+    },
+    "type_distortion": {
+      "ht": "",
+      "at": "ディストーション"
+    },
+    "shield_resistance": {
+      "ht": "",
+      "at": "シールド耐性"
+    },
+    "shield_absorption": {
+      "ht": "",
+      "at": "シールド吸収"
+    },
+    "armor_deflection": {
+      "ht": "",
+      "at": "装甲の偏向"
+    },
+    "armor_reduction": {
+      "ht": "",
+      "at": "装甲のダメージ軽減"
+    },
+    "signatures": {
+      "ht": "",
+      "at": "装甲シグネチャ"
+    },
+    "countermeasures": {
+      "ht": "",
+      "at": "カウンターメジャー"
+    },
+    "countermeasures_value": {
+      "ht": "",
+      "at": "デコイ {decoys} · ノイズ {noise}"
+    },
+    "power": {
+      "ht": "",
+      "at": "電力"
+    },
+    "scm": {
+      "ht": "",
+      "at": "SCM"
+    },
+    "nav": {
+      "ht": "",
+      "at": "NAV"
+    },
+    "auto_power": {
+      "ht": "",
+      "at": "自動"
+    },
+    "auto_power_tip": {
+      "ht": "",
+      "at": "ゲームの既定と同じように電力を配分します"
+    },
+    "pips_used": {
+      "ht": "",
+      "at": "使用ピップ"
+    },
+    "coolant": {
+      "ht": "",
+      "at": "冷却"
+    },
+    "weapon_power": {
+      "ht": "",
+      "at": "武器電力"
+    },
+    "signature_estimate": {
+      "ht": "",
+      "at": "シグネチャ（推定）"
+    },
+    "power_note": {
+      "ht": "",
+      "at": "各コンポーネントの電力範囲と出力はゲームの値です。合計の組み合わせ方（冷却、シグネチャ）はこのアプリによる推定です。"
+    },
+    "power_weapons": {
+      "ht": "",
+      "at": "武器"
+    },
+    "power_flight": {
+      "ht": "",
+      "at": "エンジン"
+    },
+    "power_shield": {
+      "ht": "",
+      "at": "シールド"
+    },
+    "power_quantum": {
+      "ht": "",
+      "at": "量子ドライブ"
+    },
+    "power_radar": {
+      "ht": "",
+      "at": "レーダー"
+    },
+    "power_lifesupport": {
+      "ht": "",
+      "at": "生命維持"
+    },
+    "power_cooler": {
+      "ht": "",
+      "at": "クーラー"
+    },
+    "power_utility": {
+      "ht": "",
+      "at": "ユーティリティ"
+    },
+    "flight": {
+      "ht": "",
+      "at": "飛行"
+    },
+    "scm_speed": {
+      "ht": "",
+      "at": "SCM 速度"
+    },
+    "boost_speed": {
+      "ht": "",
+      "at": "ブースト 前進 / 後退"
+    },
+    "max_speed": {
+      "ht": "",
+      "at": "最高速度"
+    },
+    "pitch": {
+      "ht": "",
+      "at": "ピッチ °/秒（ブースト時）"
+    },
+    "yaw": {
+      "ht": "",
+      "at": "ヨー °/秒（ブースト時）"
+    },
+    "roll": {
+      "ht": "",
+      "at": "ロール °/秒（ブースト時）"
+    },
+    "boost_tank_label": {
+      "ht": "",
+      "at": "ブースト"
+    },
+    "boost_tank": {
+      "ht": "",
+      "at": "{delay} 後、{time} で満タン"
+    },
+    "main_thrust": {
+      "ht": "",
+      "at": "メイン推力"
+    },
+    "retro_thrust": {
+      "ht": "",
+      "at": "逆噴射推力"
+    },
+    "maneuver_thrust": {
+      "ht": "",
+      "at": "姿勢制御推力"
+    },
+    "acceleration": {
+      "ht": "",
+      "at": "前進加速度"
+    },
+    "hydrogen": {
+      "ht": "",
+      "at": "水素燃料"
+    },
+    "quantum_fuel": {
+      "ht": "",
+      "at": "量子燃料"
+    },
+    "quantum": {
+      "ht": "",
+      "at": "量子ドライブ"
+    },
+    "qt_speed": {
+      "ht": "",
+      "at": "速度"
+    },
+    "qt_spline": {
+      "ht": "",
+      "at": "スプラインジャンプ速度"
+    },
+    "qt_spool": {
+      "ht": "",
+      "at": "スプール"
+    },
+    "qt_cooldown": {
+      "ht": "",
+      "at": "クールダウン"
+    },
+    "qt_accel": {
+      "ht": "",
+      "at": "加速度 段階 1 / 2"
+    },
+    "qt_fuel": {
+      "ht": "",
+      "at": "燃料消費"
+    },
+    "qt_range": {
+      "ht": "",
+      "at": "満タン時の航続距離"
+    },
+    "simulations": {
+      "ht": "",
+      "at": "シミュレーション"
+    },
+    "travel_label": {
+      "ht": "",
+      "at": "量子航行の距離"
+    },
+    "versus_label": {
+      "ht": "",
+      "at": "対戦相手"
+    },
+    "versus_pick": {
+      "ht": "",
+      "at": "艦船を選択（標準ロードアウト）"
+    },
+    "versus_shields": {
+      "ht": "",
+      "at": "相手のシールドが落ちるまで"
+    },
+    "versus_kill": {
+      "ht": "",
+      "at": "相手の船体急所が尽きるまで"
+    },
+    "versus_deflected": {
+      "ht": "",
+      "at": "相手の装甲に偏向される武器"
+    },
+    "simulation_note": {
+      "ht": "",
+      "at": "推定値：常に命中する持続射撃で、シールドの吸収と耐性、装甲の偏向と軽減を適用し、シールド回復はなしとしています。量子航行時間にはスプールを含みます。"
+    },
+    "section_armament": {
+      "ht": "",
+      "at": "武装"
+    },
+    "section_ordnance": {
+      "ht": "",
+      "at": "兵装"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "ユーティリティ"
+    },
+    "section_shields": {
+      "ht": "",
+      "at": "シールド"
+    },
+    "section_power": {
+      "ht": "",
+      "at": "パワープラント"
+    },
+    "section_coolers": {
+      "ht": "",
+      "at": "クーラー"
+    },
+    "section_quantum": {
+      "ht": "",
+      "at": "量子ドライブ"
+    },
+    "section_lifesupport": {
+      "ht": "",
+      "at": "生命維持"
+    },
+    "section_radar": {
+      "ht": "",
+      "at": "レーダー"
+    },
+    "section_countermeasures": {
+      "ht": "",
+      "at": "カウンターメジャー"
+    },
+    "section_modules": {
+      "ht": "",
+      "at": "モジュール"
+    },
+    "section_paint": {
+      "ht": "",
+      "at": "ペイント"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "空き"
+    },
+    "picker_title": {
+      "ht": "",
+      "at": "{slot} に装着"
+    },
+    "picker_search": {
+      "ht": "",
+      "at": "名前、メーカー、クラスで絞り込み…"
+    },
+    "picker_none": {
+      "ht": "",
+      "at": "このスロットに装着できる他のものはありません。"
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "アルファ"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "連射速度"
+    },
+    "stat_burst": {
+      "ht": "",
+      "at": "バースト DPS"
+    },
+    "stat_sustained": {
+      "ht": "",
+      "at": "持続 DPS"
+    },
+    "stat_capacitor": {
+      "ht": "",
+      "at": "キャパシター"
+    },
+    "stat_ammo": {
+      "ht": "",
+      "at": "弾薬"
+    },
+    "stat_speed": {
+      "ht": "",
+      "at": "速度"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "射程"
+    },
+    "stat_penetration": {
+      "ht": "",
+      "at": "貫通"
+    },
+    "stat_overheat": {
+      "ht": "",
+      "at": "過熱までの時間 / 回復時間"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "ダメージ"
+    },
+    "stat_tracking": {
+      "ht": "",
+      "at": "追尾"
+    },
+    "stat_lock": {
+      "ht": "",
+      "at": "ロック"
+    },
+    "stat_lock_range": {
+      "ht": "",
+      "at": "ロック距離"
+    },
+    "stat_shield_hp": {
+      "ht": "",
+      "at": "HP"
+    },
+    "stat_regen": {
+      "ht": "",
+      "at": "回復"
+    },
+    "stat_delays": {
+      "ht": "",
+      "at": "遅延 損傷時 / ダウン時"
+    },
+    "stat_power_output": {
+      "ht": "",
+      "at": "電力出力"
+    },
+    "stat_coolant": {
+      "ht": "",
+      "at": "冷却"
+    },
+    "stat_spool": {
+      "ht": "",
+      "at": "スプール"
+    },
+    "stat_cooldown": {
+      "ht": "",
+      "at": "クールダウン"
+    },
+    "stat_qfuel": {
+      "ht": "",
+      "at": "燃料"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "ノイズ"
+    },
+    "stat_decoys": {
+      "ht": "",
+      "at": "デコイ"
+    },
+    "stat_power": {
+      "ht": "",
+      "at": "電力"
+    },
+    "stat_em": {
+      "ht": "",
+      "at": "EM"
+    },
+    "stat_ir": {
+      "ht": "",
+      "at": "IR"
+    },
+    "picker_item": {
+      "ht": "",
+      "at": "アイテム"
+    },
+    "picker_sort_hint": {
+      "ht": "",
+      "at": "列をクリックすると、その列で高い順に並べ替えます。もう一度クリックすると低い順になります。"
+    }
+  },
+  "game_settings": {
+    "title": {
+      "ht": "",
+      "at": "ゲーム設定"
+    },
+    "desc": {
+      "ht": "",
+      "at": "選択中のチャンネルの Star Citizen のすべてのオプション：ゲームプレイ、グラフィック、オーディオ、操作、キー割り当て、通信、VR、ヘッドトラッキング。変更は保存するまでここに保持され、保存時には先にゲームのファイルがバックアップされます。ゲームは終了時にこれらのファイルを書き換えるため、保存する前にゲームを閉じてください。"
+    },
+    "loading": {
+      "ht": "",
+      "at": "ゲーム設定を読み込み中"
+    },
+    "extracting": {
+      "ht": "",
+      "at": "Data.p4k からゲーム設定の定義を読み込み中"
+    },
+    "no_install": {
+      "ht": "",
+      "at": "このチャンネルには Star Citizen のインストールが設定されていません。設定タブでインストールフォルダーを選んでください。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "ゲーム設定の定義はまだ Data.p4k から読み込まれていません。"
+    },
+    "load_error": {
+      "ht": "",
+      "at": "ゲーム設定を読み込めませんでした：{message}"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "Data.p4k から読み込む"
+    },
+    "reload_btn": {
+      "ht": "",
+      "at": "再読み込み"
+    },
+    "running_banner": {
+      "ht": "",
+      "at": "Star Citizen が実行中です。変更はできますが、ゲームは終了時に設定ファイルを上書きするため、保存できるのはゲームを閉じた後です。"
+    },
+    "running_title": {
+      "ht": "",
+      "at": "先に Star Citizen を閉じてください"
+    },
+    "running_body": {
+      "ht": "",
+      "at": "Star Citizen が実行中です。ゲームは終了時に設定ファイルを書き換えるため、これらの変更が元に戻ってしまいます。ゲームを閉じてから、もう一度保存してください。"
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "ゲームに保存"
+    },
+    "save_count_btn": {
+      "ht": "",
+      "at": "ゲームに保存（{count}）"
+    },
+    "save_tip": {
+      "ht": "",
+      "at": "現在のファイルをバックアップしてから、このチャンネルの attributes.xml と actionmaps.xml を書き込みます。"
+    },
+    "discard_btn": {
+      "ht": "",
+      "at": "変更を破棄"
+    },
+    "reset_tab_btn": {
+      "ht": "",
+      "at": "タブを既定値に戻す"
+    },
+    "reset_tab_tip": {
+      "ht": "",
+      "at": "このタブのすべての設定をゲームの既定値に戻します。保存するまで何も書き込まれません。"
+    },
+    "reset_device_btn": {
+      "ht": "",
+      "at": "デバイスのキー割り当てをリセット"
+    },
+    "reset_device_tip": {
+      "ht": "",
+      "at": "選択中のデバイスのカスタムキー割り当てをすべて削除し、ゲームの既定値を適用します。保存するまで何も書き込まれません。"
+    },
+    "reset_tab_confirm": {
+      "ht": "",
+      "at": "このタブのすべての設定をゲームの既定値に戻しますか？ 保存する前なら変更を破棄できます。"
+    },
+    "reset_device_confirm": {
+      "ht": "",
+      "at": "このデバイスのカスタムキー割り当てをすべて削除しますか？ 保存する前なら変更を破棄できます。"
+    },
+    "reset_confirm_btn": {
+      "ht": "",
       "at": "リセット"
     },
-    "notes_label": {
+    "cancel_btn": {
       "ht": "",
-      "at": "追加のフィードバック（任意）："
+      "at": "キャンセル"
     },
-    "notes_placeholder": {
+    "close_btn": {
       "ht": "",
-      "at": "バグ、想定外の挙動、提案などを記入してください..."
+      "at": "閉じる"
     },
-    "copied_status": {
+    "backups_btn": {
       "ht": "",
-      "at": "レポートをクリップボードにコピーしました。"
+      "at": "バックアップ"
     },
-    "copy_failed_status": {
+    "backups_title": {
       "ht": "",
-      "at": "レポートをクリップボードにコピーできませんでした。"
+      "at": "ゲーム設定のバックアップ"
     },
-    "reset_status": {
+    "backups_desc": {
       "ht": "",
-      "at": "チェックリストをリセットしました。"
+      "at": "保存と復元のたびに attributes.xml または actionmaps.xml のコピーが作られます。それぞれ最新の 5 つが保持されます。"
     },
-    "no_webhook_status": {
+    "no_backups": {
       "ht": "",
-      "at": "Discord の Webhook が設定されていません。"
+      "at": "バックアップはまだありません。"
     },
-    "sending_status": {
+    "restore_btn": {
       "ht": "",
-      "at": "Discord にレポートを送信中..."
+      "at": "復元"
+    },
+    "restored": {
+      "ht": "",
+      "at": "バックアップからゲーム設定を復元しました。"
+    },
+    "open_folder_btn": {
+      "ht": "",
+      "at": "プロファイルフォルダーを開く"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "設定、キー割り当て、コンソール変数を検索"
+    },
+    "modified_only": {
+      "ht": "",
+      "at": "変更のみ"
+    },
+    "device_label": {
+      "ht": "",
+      "at": "デバイス"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "カテゴリー"
+    },
+    "all_categories": {
+      "ht": "",
+      "at": "すべてのカテゴリー"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "一致するものはありません。"
+    },
+    "on": {
+      "ht": "",
+      "at": "オン"
+    },
+    "off": {
+      "ht": "",
+      "at": "オフ"
+    },
+    "default_value": {
+      "ht": "",
+      "at": "既定値：{value}"
+    },
+    "unknown_value": {
+      "ht": "",
+      "at": "値 {value}"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "ゲームの既定値に戻す"
+    },
+    "pending_tip": {
+      "ht": "",
+      "at": "ここで変更済み、まだゲームに保存されていません"
+    },
+    "modified_tip": {
+      "ht": "",
+      "at": "ゲームの既定値と異なります"
+    },
+    "restart_tip": {
+      "ht": "",
+      "at": "ゲームの再起動後に反映されます。"
+    },
+    "saved": {
+      "ht": "",
+      "at": "ゲーム設定を保存しました。"
+    },
+    "save_failed_title": {
+      "ht": "",
+      "at": "ゲーム設定を保存できませんでした"
+    },
+    "verify_failed": {
+      "ht": "",
+      "at": "{path} を読み戻した内容が書き込んだ内容と一致しませんでした。"
+    },
+    "discarded_title": {
+      "ht": "",
+      "at": "未保存のゲーム設定を破棄しました"
+    },
+    "discarded_body": {
+      "ht": "",
+      "at": "チャンネル、インストール、またはデータフォルダーが変わったため、以前のものに対する未保存のゲーム設定の変更は破棄されました。"
+    },
+    "unbound": {
+      "ht": "",
+      "at": "未割り当て"
+    },
+    "conflict": {
+      "ht": "",
+      "at": "他にも割り当て：{actions}"
+    },
+    "bind_btn": {
+      "ht": "",
+      "at": "割り当て…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "クリア"
+    },
+    "unbind_btn": {
+      "ht": "",
+      "at": "割り当て解除"
+    },
+    "apply_bind_btn": {
+      "ht": "",
+      "at": "適用"
+    },
+    "capture_keyboard": {
+      "ht": "",
+      "at": "キーまたはキーの組み合わせを押してください。修飾キーを加えるには、先に Shift、Ctrl、Alt を押したままにします。"
+    },
+    "capture_mouse": {
+      "ht": "",
+      "at": "枠内でマウスボタンをクリックするか、ホイールを回してください。修飾キーを加えるには Shift、Ctrl、Alt を押したままにします。"
+    },
+    "capture_list": {
+      "ht": "",
+      "at": "入力を選ぶか入力してください。例：button3、x、rotz、hat1_up。"
+    },
+    "capture_waiting": {
+      "ht": "",
+      "at": "入力を待っています…"
+    },
+    "activation_mode": {
+      "ht": "",
+      "at": "作動"
+    },
+    "activation_default": {
+      "ht": "",
+      "at": "アクションの既定"
+    },
+    "taps": {
+      "ht": "",
+      "at": "タップ数"
+    },
+    "invert": {
+      "ht": "",
+      "at": "反転"
+    },
+    "exponent": {
+      "ht": "",
+      "at": "カーブの指数"
+    },
+    "has_curve": {
+      "ht": "",
+      "at": "カスタムカーブ"
+    },
+    "axes_heading": {
+      "ht": "",
+      "at": "軸のデッドゾーン"
+    },
+    "deadzone": {
+      "ht": "",
+      "at": "デッドゾーン"
+    },
+    "saturation": {
+      "ht": "",
+      "at": "サチュレーション"
+    },
+    "input_devices_desc": {
+      "ht": "",
+      "at": "ゲームの操作メニューにある反転と応答カーブで、デバイスごとに actionmaps.xml に保存されます。デッドゾーンは選択中のジョイスティックに適用されます。"
+    },
+    "devices": {
+      "keyboard": {
+        "ht": "",
+        "at": "キーボード"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "マウス"
+      },
+      "gamepad": {
+        "ht": "",
+        "at": "ゲームパッド"
+      },
+      "mouse_keyboard": {
+        "ht": "",
+        "at": "マウスとキーボード"
+      },
+      "joystick": {
+        "ht": "",
+        "at": "ジョイスティック {n}"
+      }
+    },
+    "choices": {
+      "from_preset": {
+        "ht": "",
+        "at": "品質プリセットに従う"
+      }
+    },
+    "sections": {
+      "other": {
+        "ht": "",
+        "at": "その他の設定"
+      },
+      "general": {
+        "ht": "",
+        "at": "一般"
+      },
+      "subtitles": {
+        "ht": "",
+        "at": "字幕"
+      },
+      "on_foot": {
+        "ht": "",
+        "at": "徒歩"
+      },
+      "flight_defaults": {
+        "ht": "",
+        "at": "車両の既定"
+      },
+      "flight_input": {
+        "ht": "",
+        "at": "飛行入力"
+      },
+      "hud": {
+        "ht": "",
+        "at": "車両 HUD"
+      },
+      "weapons": {
+        "ht": "",
+        "at": "車両武器"
+      },
+      "vjoy": {
+        "ht": "",
+        "at": "VJoy"
+      },
+      "esp": {
+        "ht": "",
+        "at": "E.S.P. とタレット"
+      },
+      "tools": {
+        "ht": "",
+        "at": "サルベージとトラクタービーム"
+      },
+      "targeting": {
+        "ht": "",
+        "at": "ターゲティング"
+      },
+      "look_ahead": {
+        "ht": "",
+        "at": "ルックアヘッド"
+      },
+      "camera": {
+        "ht": "",
+        "at": "カメラ"
+      },
+      "social": {
+        "ht": "",
+        "at": "ソーシャル"
+      },
+      "scanning": {
+        "ht": "",
+        "at": "スキャンと放射"
+      },
+      "display": {
+        "ht": "",
+        "at": "ディスプレイ"
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "アップスケーリング"
+      },
+      "hdr": {
+        "ht": "",
+        "at": "HDR"
+      },
+      "quality": {
+        "ht": "",
+        "at": "品質"
+      },
+      "image": {
+        "ht": "",
+        "at": "画像と視野"
+      },
+      "volume": {
+        "ht": "",
+        "at": "音量"
+      },
+      "output": {
+        "ht": "",
+        "at": "出力"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "マウス"
+      },
+      "controller": {
+        "ht": "",
+        "at": "コントローラー"
+      },
+      "input_devices": {
+        "ht": "",
+        "at": "入力デバイス"
+      },
+      "vr": {
+        "ht": "",
+        "at": "VR（実験的）"
+      },
+      "head_tracking": {
+        "ht": "",
+        "at": "ヘッドトラッキング"
+      },
+      "voice": {
+        "ht": "",
+        "at": "音声とマイク"
+      },
+      "foip": {
+        "ht": "",
+        "at": "FOIP と Faceware"
+      },
+      "tobii": {
+        "ht": "",
+        "at": "Tobii"
+      }
+    },
+    "labels": {
+      "width": {
+        "ht": "",
+        "at": "解像度の幅"
+      },
+      "height": {
+        "ht": "",
+        "at": "解像度の高さ"
+      },
+      "controller_sensitivity": {
+        "ht": "",
+        "at": "コントローラー感度"
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "エイムアシスト"
+      },
+      "proximity_assist_landing": {
+        "ht": "",
+        "at": "既定 - 飛行 - 着陸時の近接アシスト オン"
+      },
+      "stability": {
+        "ht": "",
+        "at": "既定 - 飛行 - 安定化アシスト オン"
+      },
+      "ifcs_core": {
+        "ht": "",
+        "at": "既定 - 飛行 - IFCS 基本機能 オン"
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "視野 - ソーシャル"
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "視野 - 戦闘"
+      },
+      "ads_padlock": {
+        "ht": "",
+        "at": "ルックアヘッド - サイトを覗くとパッドロックを有効化"
+      }
+    },
+    "info": {
+      "mode_label": {
+        "ht": "",
+        "at": "詳細"
+      },
+      "mode_popup": {
+        "ht": "",
+        "at": "情報アイコン"
+      },
+      "mode_sidebar": {
+        "ht": "",
+        "at": "サイドパネル"
+      },
+      "mode_tip": {
+        "ht": "",
+        "at": "詳細の表示場所：各項目の横にある (i) アイコンにカーソルを合わせたときのポップアップ、またはリストの横のパネル。"
+      },
+      "empty": {
+        "ht": "",
+        "at": "設定にカーソルを合わせると、ここに詳細が表示されます。"
+      },
+      "no_description": {
+        "ht": "",
+        "at": "ゲームにはこの項目の説明がありません。"
+      },
+      "current": {
+        "ht": "",
+        "at": "現在"
+      },
+      "default": {
+        "ht": "",
+        "at": "既定"
+      },
+      "range": {
+        "ht": "",
+        "at": "範囲"
+      },
+      "range_value": {
+        "ht": "",
+        "at": "{min} ～ {max}"
+      },
+      "options": {
+        "ht": "",
+        "at": "選択肢"
+      },
+      "attribute": {
+        "ht": "",
+        "at": "保存名"
+      },
+      "cvar": {
+        "ht": "",
+        "at": "コンソール変数"
+      },
+      "group": {
+        "ht": "",
+        "at": "オプショングループ"
+      },
+      "invert_cvar": {
+        "ht": "",
+        "at": "反転の変数"
+      },
+      "input": {
+        "ht": "",
+        "at": "入力"
+      },
+      "option_desc": {
+        "ht": "",
+        "at": "反転はこの入力の向きを逆にします。指数は応答の形を決めます。1 より大きいと小さな動きの効果が小さく、可動域の終わりに向かって応答が強まります。1 より小さいと小さな動きの効果が大きくなります。"
+      },
+      "axis_desc": {
+        "ht": "",
+        "at": "デッドゾーンは、ゲームが反応するまでに軸を動かす必要がある量です。サチュレーションは、軸が可動域のどこで最大出力に達するかです。"
+      },
+      "has_curve": {
+        "ht": "",
+        "at": "ゲーム内で設定したカスタム応答カーブがあります。"
+      }
+    },
+    "descriptions": {
+      "enable_cinematic_camera": {
+        "ht": "",
+        "at": "特定の場面で、ゲームが一時的にシネマティックなカメラアングルに切り替わります。"
+      },
+      "control_hints_enabled": {
+        "ht": "",
+        "at": "今使える操作の一覧を画面の隅に表示します。行動に応じて内容が変わります。"
+      },
+      "vibration": {
+        "ht": "",
+        "at": "ゲームパッドなどのコントローラーを振動させます。"
+      },
+      "camera_spring_movement": {
+        "ht": "",
+        "at": "カメラが固定されたままではなく、動きに少し遅れて追従し、ばねのように戻ります。"
+      },
+      "show_hints": {
+        "ht": "",
+        "at": "ゲームの機能に初めて触れたときに、説明のヒントをポップアップで表示します。"
+      },
+      "ship_entry_labels_enabled": {
+        "ht": "",
+        "at": "近くにいるとき、ドア、ランプ、はしご、エレベーターなど艦船の出入口にラベルを表示します。"
+      },
+      "report_crime_if_ignoring": {
+        "ht": "",
+        "at": "誰かがあなたに対して犯罪を行うと、ゲームは通報するかどうかを尋ねます。オンにすると、その通知を無視したときに自動で通報されます。"
+      },
+      "text_input_repeat_delay": {
+        "ht": "",
+        "at": "テキストボックスでキーを押し続けてから、連続入力が始まるまでの秒数です。"
+      },
+      "text_input_repeat_rate": {
+        "ht": "",
+        "at": "テキストボックスで押し続けたキーが 1 秒あたりに繰り返される回数です。"
+      },
+      "star_map_zoom_speed": {
+        "ht": "",
+        "at": "スターマップのズームイン・ズームアウトの速さです。"
+      },
+      "subtitles_enabled": {
+        "ht": "",
+        "at": "会話の字幕を表示します。"
+      },
+      "contextual_dialog_subtitles": {
+        "ht": "",
+        "at": "自分が参加している会話だけでなく、NPC の雑談など周囲の会話の字幕も表示します。"
+      },
+      "cockpit_audio_subtitles": {
+        "ht": "",
+        "at": "艦船コンピューターの音声やその他のコックピットのアナウンスの字幕を表示します。"
+      },
+      "sprint_toggle": {
+        "ht": "",
+        "at": "キーを押し続ける代わりに、スプリントを 1 回押すとスプリントの開始・停止が切り替わります。"
+      },
+      "crouch_toggle": {
+        "ht": "",
+        "at": "キーを押し続ける代わりに、しゃがみを 1 回押すとしゃがむ・立つが切り替わります。"
+      },
+      "prone_toggle": {
+        "ht": "",
+        "at": "キーを押し続ける代わりに、伏せを 1 回押すと伏せる・起き上がるが切り替わります。"
+      },
+      "hold_toggle_zoom": {
+        "ht": "",
+        "at": "ボタンを押し続ける代わりに、エイムを 1 回押すとサイトを覗き、もう一度押すと戻ります。"
+      },
+      "interaction_toggle": {
+        "ht": "",
+        "at": "キーを押し続ける代わりに、インタラクションキーを 1 回押すとインタラクションモードの開始・終了が切り替わります。"
+      },
+      "input_prompt_display_input_icon": {
+        "ht": "",
+        "at": "インタラクションの案内の横に、押すキーやボタンを表示します。"
+      },
+      "interaction_highlight_mode": {
+        "ht": "",
+        "at": "インタラクションできる物体を見たときの強調表示の方法です。"
+      },
+      "lean_toggle": {
+        "ht": "",
+        "at": "キーを押し続ける代わりに、リーンを 1 回押すと体を傾け、もう一度押すと元に戻ります。"
+      },
+      "crosshair_mode": {
+        "ht": "",
+        "at": "徒歩時にクロスヘアを表示するタイミングです。"
+      },
+      "crosshair_opacity": {
+        "ht": "",
+        "at": "徒歩時のクロスヘアの見えやすさで、完全に透明から完全に不透明まで設定できます。"
+      },
+      "hitmarker_mode": {
+        "ht": "",
+        "at": "射撃が命中したときにクロスヘアにマーカーを表示します。"
+      },
+      "weapon_mount_use_fpsrotation": {
+        "ht": "",
+        "at": "据え付け銃で、徒歩の武器のようにマウスで直接狙います。オフにすると、マウスでタレットのように銃を動かします。"
+      },
+      "ifcs_setting_auto_precision_mode_enabled": {
+        "ht": "",
+        "at": "自動減速をオンにした状態で飛行を開始します。より細かい操作が必要なときに、艦船が自動で速度を落とします。"
+      },
+      "ifcs_setting_coupled_enabled": {
+        "ht": "",
+        "at": "デカップルモードで飛行を開始します。このモードでは、逆方向に推力をかけるまで艦船は現在の進路を漂い続けます。オフにするとカップルモードで開始し、艦船は向けた方向に飛びます。"
+      },
+      "ifcs_setting_esp_enabled": {
+        "ht": "",
+        "at": "エンハンスド・スティック・プレシジョン（ESP）をオンにした状態で飛行を開始します。ターゲットの近くで照準が遅くなり、細かい修正がしやすくなります。"
+      },
+      "ifcs_setting_gravity_compensation_enabled": {
+        "ht": "",
+        "at": "重力補正をオンにした状態で飛行を開始します。操作しなくてもスラスターが重力に逆らって艦船を支えます。"
+      },
+      "ifcs_setting_wind_compensation_enabled": {
+        "ht": "",
+        "at": "風補正をオンにした状態で飛行を開始します。大気中で風に進路を流されると、艦船が補正します。"
+      },
+      "ifcs_setting_gsafe_enabled": {
+        "ht": "",
+        "at": "G-Safe をオンにした状態で飛行を開始します。G による失神（ブラックアウト・レッドアウト）を防ぐよう機動が制限されます。"
+      },
+      "ifcs_setting_gsafe_disabled_by_boost": {
+        "ht": "",
+        "at": "ブースト中は G-Safe がオフになり、失神のリスクと引き換えに激しい機動ができます。"
+      },
+      "ifcs_setting_sticky_throttle_enabled": {
+        "ht": "",
+        "at": "クルーズモードで飛行を開始します。スロットルから手を離しても、ゼロに戻らず位置を保ちます。"
+      },
+      "ifcs_setting_spacebrake_enables_boost": {
+        "ht": "",
+        "at": "スペースブレーキを使うとブーストもかかり、艦船がより早く停止します。"
+      },
+      "ifcs_setting_speed_limiter_on": {
+        "ht": "",
+        "at": "速度リミッターをオンにした状態で飛行を開始します。最高速度がリミッターの設定値に制限されます。"
+      },
+      "ifcs_setting_proximity_assist_default_enabled": {
+        "ht": "",
+        "at": "近接アシストをオンにした状態で飛行を開始します。近くの物体に突っ込まないよう、艦船が自動で減速します。"
+      },
+      "ifcs_setting_proximity_assist_landing_enabled": {
+        "ht": "",
+        "at": "着陸中に近接アシストをオンにし、降下中に何かにぶつからないよう補助します。"
+      },
+      "ifcs_setting_stability_enabled": {
+        "ht": "",
+        "at": "安定化アシストをオンにした状態で飛行を開始します。艦船を安定させやすくなります。"
+      },
+      "ifcs_setting_command_behaviour_enabled": {
+        "ht": "",
+        "at": "飛行制御システム（IFCS）のコマンド動作をオンにした状態で飛行を開始します。"
+      },
+      "ifcs_setting_core_functionality_enabled": {
+        "ht": "",
+        "at": "飛行制御システム（IFCS）の基本機能をオンにした状態で飛行を開始します。オフにすると、入力がより直接スラスターを動かし、補助は大幅に減ります。"
+      },
+      "engineering_automatic_power_distribution_enabled": {
+        "ht": "",
+        "at": "コンポーネントに電力プールの空き以上の電力を割り当てると、不足分が他の電力プールから自動的に回されます。"
+      },
+      "light_group_controller_setting_lights_enabled": {
+        "ht": "",
+        "at": "艦船で飛行を始めると、ライトが自動で点灯します。"
+      },
+      "flight_thrust_invert_toggle": {
+        "ht": "",
+        "at": "HOTAS で、推力反転ボタンを押すたびに前進と後退が切り替わります。押している間だけ反転するのではありません。"
+      },
+      "flight_relative_throttle_trap_time": {
+        "ht": "",
+        "at": "相対スロットルで、軸が中央を通過したときにスロットルがゼロに留まる秒数です。そのまま後退に入らないようにします。"
+      },
+      "flight_relative_throttle_trap_threshold": {
+        "ht": "",
+        "at": "相対スロットルで、スロットルがゼロから離れるまでに軸を中央からどれだけ動かす必要があるかです。"
+      },
+      "flight_core_disabled_sensitivity_rotation": {
+        "ht": "",
+        "at": "飛行制御システムの基本機能がオフのときの回転入力の倍率です。高いほど同じ入力で艦船が大きく回ります。"
+      },
+      "flight_core_disabled_sensitivity_translation": {
+        "ht": "",
+        "at": "飛行制御システムの基本機能がオフのときの平行移動入力の倍率です。高いほど同じ入力で強く推力がかかります。"
+      },
+      "flight_controller_setting_advanced_hud_scm_enabled": {
+        "ht": "",
+        "at": "SCM モードで、追加の飛行データを表示する高度な HUD を既定で表示します。"
+      },
+      "flight_controller_setting_advanced_hud_nav_enabled": {
+        "ht": "",
+        "at": "NAV モードで、追加の飛行データを表示する高度な HUD を既定で表示します。"
+      },
+      "flight_controller_setting_advanced_hud_labels_enabled": {
+        "ht": "",
+        "at": "高度な HUD で、アイコンの代わりにテキストラベルを表示します。"
+      },
+      "flight_controller_setting_course_prediction_enabled": {
+        "ht": "",
+        "at": "艦船の予測進路を HUD に表示します。"
+      },
+      "flight_controller_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "暗視のように、パイロット席から見た暗い場面を明るくします。"
+      },
+      "turret_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "暗視のように、タレット席から見た暗い場面を明るくします。"
+      },
+      "velocity_indicator_display_type": {
+        "ht": "",
+        "at": "艦船が実際に動いている方向を示す速度インジケーターの HUD 上での表示方法です。"
+      },
+      "weapon_setting_fallback_convergence_distance": {
+        "ht": "",
+        "at": "ターゲットが選択されていないときに、銃の弾が交わる距離（メートル）です。"
+      },
+      "weapon_setting_gimbals_locked_pilot": {
+        "ht": "",
+        "at": "操縦時にジンバルをロックした状態で開始します。銃は照準を追わず真っすぐ前に撃ちます。"
+      },
+      "weapon_setting_gimbals_locked_gunner": {
+        "ht": "",
+        "at": "砲手のときにジンバルをロックした状態で開始します。銃は照準を追わず真っすぐ前に撃ちます。"
+      },
+      "weapon_setting_gimbals_locked_driver": {
+        "ht": "",
+        "at": "地上車両の運転時にジンバルをロックした状態で開始します。車両の銃は照準を追わず真っすぐ前に撃ちます。"
+      },
+      "weapon_setting_magnified_ui": {
+        "ht": "",
+        "at": "武器の拡大表示をオンにした状態で開始します。"
+      },
+      "weapon_setting_precision_lines": {
+        "ht": "",
+        "at": "精密ラインをオンにした状態で開始します。照準とターゲットの見越しマーカーの間にガイドラインを描きます。"
+      },
+      "weapon_setting_staggered_firing": {
+        "ht": "",
+        "at": "交互射撃をオンにした状態で開始します。グループ内の銃が一斉ではなく順番に撃ちます。"
+      },
+      "weapon_setting_lag_pips": {
+        "ht": "",
+        "at": "ラグ PIP をオンにした状態で開始します。狙う位置ではなく、弾がターゲットに対してどこを通過するかを示します。"
+      },
+      "weapon_setting_single_pips": {
+        "ht": "",
+        "at": "結合した 1 つのマーカーではなく、武器ごとに個別の PIP（照準マーカー）を表示します。"
+      },
+      "weapon_setting_fading_pips": {
+        "ht": "",
+        "at": "フェード PIP をオンにした状態で開始します。ターゲットが射程内かどうかに応じて照準マーカーをフェードイン・アウトさせます。"
+      },
+      "manual_gimbal_mode_ships_default": {
+        "ht": "",
+        "at": "艦船を操縦しているときに、手動照準のジンバル銃が追従する対象です。"
+      },
+      "manual_gimbal_mode_ships_free_look": {
+        "ht": "",
+        "at": "艦船でフリールックを使っているときに、手動照準のジンバル銃が追従する対象です。"
+      },
+      "manual_gimbal_mode_mgv_default": {
+        "ht": "",
+        "at": "地上車両を運転しているときに、手動照準のジンバル銃が追従する対象です。"
+      },
+      "manual_gimbal_mode_mgv_free_look": {
+        "ht": "",
+        "at": "地上車両でフリールックを使っているときに、手動照準のジンバル銃が追従する対象です。"
+      },
+      "manual_gimbal_mode_turrets_default": {
+        "ht": "",
+        "at": "手動照準のタレット銃が追従する対象です。"
+      },
+      "manual_gimbal_mode_turrets_free_look": {
+        "ht": "",
+        "at": "フリールックを使っているときに、手動照準のタレット銃が追従する対象です。"
+      },
+      "missiles_increase_count_loop": {
+        "ht": "",
+        "at": "発射準備するミサイルの数を最大より増やすと、1 に戻ります。"
+      },
+      "bombs_desired_impact_point_direction": {
+        "ht": "",
+        "at": "爆弾の目標着弾点の配置方法です。"
+      },
+      "vjoy_angle_pilots": {
+        "ht": "",
+        "at": "マウスで飛行するときの仮想ジョイスティックの範囲（度）です。カーソルが端にあると最大旋回速度になるため、範囲が小さいほど少ないマウス移動で大きく旋回します。"
+      },
+      "vjoy_use_raw_input": {
+        "ht": "",
+        "at": "パイロットの仮想ジョイスティックに、フィルターなしのマウス移動を渡します。"
+      },
+      "vjoy_combined_dead_zone": {
+        "ht": "",
+        "at": "マウスで飛行するとき、艦船が旋回を始めるまでにカーソルを中央からどれだけ動かす必要があるかを、仮想ジョイスティックの範囲に対する割合で指定します。"
+      },
+      "vjoy_visibility": {
+        "ht": "",
+        "at": "仮想ジョイスティックを画面に表示するタイミングです。"
+      },
+      "vjoy_show_deadzone": {
+        "ht": "",
+        "at": "仮想ジョイスティックの中央にデッドゾーンを表示します。"
+      },
+      "vjoy_mgv_angle": {
+        "ht": "",
+        "at": "マウスで運転するときの仮想ジョイスティックの範囲（度）です。範囲が小さいほど少ないマウス移動で大きく曲がります。"
+      },
+      "vjoy_mgv_combined_dead_zone": {
+        "ht": "",
+        "at": "マウスで運転するとき、車両が反応するまでにカーソルを中央からどれだけ動かす必要があるかを、仮想ジョイスティックの範囲に対する割合で指定します。"
+      },
+      "vjoy_turret_angle": {
+        "ht": "",
+        "at": "マウスでタレットを照準するときの仮想ジョイスティックの範囲（度）です。範囲が小さいほど少ないマウス移動でタレットが速く回ります。"
+      },
+      "vjoy_turret_combined_dead_zone": {
+        "ht": "",
+        "at": "マウスでタレットを照準するとき、タレットが反応するまでにカーソルを中央からどれだけ動かす必要があるかを、仮想ジョイスティックの範囲に対する割合で指定します。"
+      },
+      "pilot_esp_strength": {
+        "ht": "",
+        "at": "エンハンスド・スティック・プレシジョン（ESP）がターゲット付近で照準を遅くする強さです。1 がゲームの既定値です。"
+      },
+      "pilot_esp_dampening_amount": {
+        "ht": "",
+        "at": "ESP がターゲット付近で回転入力を減衰させる量です。"
+      },
+      "pilot_esp_dampening_include_roll": {
+        "ht": "",
+        "at": "ESP がピッチとヨーだけでなくロールも減衰させます。"
+      },
+      "turrets_esp_default_on": {
+        "ht": "",
+        "at": "タレットでエンハンスド・スティック・プレシジョン（ESP）を既定でオンにします。"
+      },
+      "turrets_esp_strength": {
+        "ht": "",
+        "at": "ESP がターゲット付近でタレットの照準を遅くする強さです。1 がゲームの既定値です。"
+      },
+      "turrets_esp_dampening": {
+        "ht": "",
+        "at": "タレットでの ESP の減衰カーブの形です。"
+      },
+      "turret_default_mouse_mode": {
+        "ht": "",
+        "at": "マウスでタレットを動かす既定の方法です。"
+      },
+      "turret_relative_mouse_mode_adaptive_zoom_sensitivity": {
+        "ht": "",
+        "at": "ズームインするとタレットのマウス感度を下げ、照準を安定させます。仮想ジョイスティックで照準するときは適用されません。"
+      },
+      "salvage_free_gimbal_locks_rotation": {
+        "ht": "",
+        "at": "フリージンバルのサルベージモードでは、マウスはサルベージヘッドだけを動かし、艦船は回転しなくなります。"
+      },
+      "salvage_aim_nudge_sensitivity": {
+        "ht": "",
+        "at": "サルベージの照準を微調整したときに動く量です。"
+      },
+      "tractor_beam_rotation_mode": {
+        "ht": "",
+        "at": "トラクタービームで物体を回転させると、視点を中心にではなく、物体自身の軸を中心に回転します。"
+      },
+      "targeting_show_heading": {
+        "ht": "",
+        "at": "ロックしたターゲットが向かっている方向を矢印で表示します。"
+      },
+      "targeting_show_distance": {
+        "ht": "",
+        "at": "ロックしたターゲットまでの距離を表示します。"
+      },
+      "targeting_show_name": {
+        "ht": "",
+        "at": "ロックしたターゲットの名前を表示します。"
+      },
+      "targeting_show_trail": {
+        "ht": "",
+        "at": "ロックしたターゲットの後ろに軌跡を表示します。"
+      },
+      "show_selected_target_reticle": {
+        "ht": "",
+        "at": "選択したターゲットの周りにレティクルを表示します。"
+      },
+      "target_selection_direction_source": {
+        "ht": "",
+        "at": "見ているターゲットを選ぶためにゲームが使う方向です。艦船の機首や視点などがあります。"
+      },
+      "targeting_pinned_overflow_behaviour": {
+        "ht": "",
+        "at": "すべてのピン枠が埋まっているときにターゲットをピン留めした場合の動作です。オーバーフローを有効にすると新しいターゲットが最も古いピンと入れ替わり、無効にすると何もピン留めされません。"
+      },
+      "auto_zoom_on_selected_target": {
+        "ht": "",
+        "at": "ロックしたターゲットに自動で視点をズームします。"
+      },
+      "auto_zoom_on_selected_target_strength": {
+        "ht": "",
+        "at": "ロックしたターゲットへの自動ズームの量です。"
+      },
+      "targeting_arrow_display_mode": {
+        "ht": "",
+        "at": "画面外のターゲットを指す矢印の表示方法です。"
+      },
+      "look_ahead_enabled_spaceship": {
+        "ht": "",
+        "at": "ルックアヘッドは、旋回時やターゲットに向かうときなど、艦船の進む方向にパイロットの視点を自動で向けます。"
+      },
+      "look_ahead_strength_forward": {
+        "ht": "",
+        "at": "ルックアヘッドが視点を艦船の機首方向に保つ強さです。"
+      },
+      "look_ahead_strength_velocity_vector": {
+        "ht": "",
+        "at": "ルックアヘッドが視点を艦船の実際の移動方向に向ける強さです。"
+      },
+      "look_ahead_strength_yaw_pitch": {
+        "ht": "",
+        "at": "旋回時に視点が旋回方向をのぞき込む量です。"
+      },
+      "look_ahead_strength_roll": {
+        "ht": "",
+        "at": "ロール時に視点が傾く量です。"
+      },
+      "look_ahead_strength_jump_point_spline": {
+        "ht": "",
+        "at": "ジャンプポイントを通過中に、視点がトンネルを追う強さです。"
+      },
+      "look_ahead_strength_vjoy": {
+        "ht": "",
+        "at": "マウスで飛行するときに、視点が仮想ジョイスティックのカーソルを追う強さです。"
+      },
+      "look_ahead_strength_horizon_look_at": {
+        "ht": "",
+        "at": "惑星の近くを飛行するときに、視点が地平線に引き寄せられる強さです。"
+      },
+      "look_ahead_strength_horizon_alignment": {
+        "ht": "",
+        "at": "地平線と水平を保つために頭が傾く強さです。"
+      },
+      "look_ahead_strength_target_soft": {
+        "ht": "",
+        "at": "視点がターゲットに引き寄せられる強さです。"
+      },
+      "look_ahead_auto_target_padlock_enabled": {
+        "ht": "",
+        "at": "ターゲットをロックすると自動でターゲットパッドロックをオンにし、視点がターゲットを追います。操縦時、運転時、タレットで適用されます。"
+      },
+      "look_ahead_strength_quantum_boost_target": {
+        "ht": "",
+        "at": "視点が量子ブーストの目的地に向く強さです。"
+      },
+      "look_ahead_dampening_zone": {
+        "ht": "",
+        "at": "視点の中央付近で、ルックアヘッドが視点をより穏やかに動かす範囲（度）です。"
+      },
+      "look_ahead_ads_enables_padlock": {
+        "ht": "",
+        "at": "サイトを覗くとターゲットパッドロックがオンになり、視点がターゲットを追います。"
+      },
+      "look_ahead_enabled_turret": {
+        "ht": "",
+        "at": "タレット席でのルックアヘッド：視点がタレットの照準方向とターゲットに自動で向きます。"
+      },
+      "look_ahead_strength_turret_forward": {
+        "ht": "",
+        "at": "ルックアヘッドが視点をタレットの向いている方向に保つ強さです。"
+      },
+      "look_ahead_strength_turret_target_soft": {
+        "ht": "",
+        "at": "タレットで視点がターゲットを追う強さです。"
+      },
+      "look_ahead_strength_turret_vjoy": {
+        "ht": "",
+        "at": "タレットで視点が仮想ジョイスティックのカーソルを追う強さです。"
+      },
+      "look_ahead_strength_turret_pitch_yaw": {
+        "ht": "",
+        "at": "タレットの旋回時に視点が旋回方向をのぞき込む量です。"
+      },
+      "look_ahead_enabled_mgv": {
+        "ht": "",
+        "at": "運転者向けのルックアヘッド：視点が地上車両の進む方向とターゲットに自動で向きます。"
+      },
+      "look_ahead_strength_mgv_forward": {
+        "ht": "",
+        "at": "ルックアヘッドが視点を車両の前方に保つ強さです。"
+      },
+      "look_ahead_strength_mgv_target_soft": {
+        "ht": "",
+        "at": "運転中に視点がターゲットを追う強さです。"
+      },
+      "look_ahead_strength_mgv_vjoy": {
+        "ht": "",
+        "at": "運転中に視点が仮想ジョイスティックのカーソルを追う強さです。"
+      },
+      "look_ahead_strength_mgv_pitch_yaw": {
+        "ht": "",
+        "at": "運転中に視点がカーブの方向をのぞき込む量です。"
+      },
+      "look_ahead_strength_mgv_horizon_alignment": {
+        "ht": "",
+        "at": "運転中に地平線と水平を保つために頭が傾く強さです。"
+      },
+      "gforce_head_bob_scale": {
+        "ht": "",
+        "at": "G によってキャラクターの頭と視点が動く量です。1 がゲームの既定値で、0 でオフになります。"
+      },
+      "gforce_boost_zoom_scale": {
+        "ht": "",
+        "at": "ブースト時のズーム効果の強さです。1 がゲームの既定値で、0 でオフになります。"
+      },
+      "shake_scale": {
+        "ht": "",
+        "at": "カメラの揺れ全体の量です。1 がゲームの既定値で、0 でカメラの揺れがオフになります。"
+      },
+      "vehicle_weapon_recoil_scale": {
+        "ht": "",
+        "at": "車両武器の射撃で視点が揺れる量です。1 がゲームの既定値で、0 でオフになります。"
+      },
+      "vehicle_seat_exit_needs_hold": {
+        "ht": "",
+        "at": "パイロット席やタレット席などの戦闘用座席から降りるには、降車ボタンを 0.25 秒押し続ける必要があります。誤って降りるのを防ぎます。"
+      },
+      "show_party_nameplate": {
+        "ht": "",
+        "at": "パーティーメンバーの頭上に名前を表示します。"
+      },
+      "party_nameplate_distance": {
+        "ht": "",
+        "at": "パーティーメンバーの名前が表示される距離（メートル）です。"
+      },
+      "show_contact_friendly_nameplate": {
+        "ht": "",
+        "at": "友好的なコンタクトの頭上に常に名前を表示します。"
+      },
+      "show_contact_neutral_hostile_nameplate": {
+        "ht": "",
+        "at": "中立・敵対的なコンタクトの頭上に常に名前を表示します。"
+      },
+      "show_contact_distance": {
+        "ht": "",
+        "at": "コンタクトの名前の横に距離を表示します。"
+      },
+      "friend_requests": {
+        "ht": "",
+        "at": "他のプレイヤーがあなたにフレンド申請を送れるようにします。"
+      },
+      "friend_requests_notifications": {
+        "ht": "",
+        "at": "フレンド申請を受け取ったときに通知します。"
+      },
+      "restrict_party_invites_notifications": {
+        "ht": "",
+        "at": "パーティー招待の通知を受ける相手：全員、またはフレンドのみ。"
+      },
+      "restrict_currency_transfer_notifications": {
+        "ht": "",
+        "at": "送金の通知を受ける相手：全員、またはフレンドのみ。"
+      },
+      "restrict_comms_calls_notifications": {
+        "ht": "",
+        "at": "通信の呼び出しの通知を受ける相手：全員、またはフレンドのみ。"
+      },
+      "show_emissions_text": {
+        "ht": "",
+        "at": "艦船のシグネチャ値を、放射表示でバーだけでなく数値でも表示します。"
+      },
+      "lock_vehicle_ping_to_scan_mode": {
+        "ht": "",
+        "at": "ピンの操作はスキャンモードでのみ有効になり、誤ってピンを打つのを防ぎます。"
+      },
+      "show_scan_wave_highlights_vehicle": {
+        "ht": "",
+        "at": "ピンのスキャン波が通過した車両を強調表示します。"
+      },
+      "show_scan_wave_highlights_fps": {
+        "ht": "",
+        "at": "ピンのスキャン波が通過した徒歩の人物を強調表示します。"
+      },
+      "width": {
+        "ht": "",
+        "at": "ゲームの解像度の幅（ピクセル）です。"
+      },
+      "height": {
+        "ht": "",
+        "at": "ゲームの解像度の高さ（ピクセル）です。"
+      },
+      "window_mode": {
+        "ht": "",
+        "at": "ゲームをウィンドウ、フルスクリーン、ボーダーレスウィンドウのどれで実行するかです。"
+      },
+      "vsync": {
+        "ht": "",
+        "at": "フレームレートをモニターのリフレッシュレートに合わせて画面のティアリングを防ぎます。代わりに多少の入力遅延が生じます。"
+      },
+      "aspect_modifier": {
+        "ht": "",
+        "at": "ウルトラワイドモニターなど、画面に合わせてヘルメットのバイザーやレンズの表示の形を調整します。"
+      },
+      "qrcode": {
+        "ht": "",
+        "at": "セッションの詳細を含む QR コードを画面に表示し、CIG がバグ報告とゲームセッションを照合しやすくします。"
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "低い解像度でゲームを描画して画面にアップスケールし、フレームレートを上げます。パーセンテージは描画解像度です。ネイティブ AA はフル解像度で描画し、アンチエイリアスのみを適用します。"
+      },
+      "upscaling_technique": {
+        "ht": "",
+        "at": "使用するアップスケーラー：CIG 独自のテンポラルアップスケーラー（TSR）、または NVIDIA RTX グラフィックカードでの NVIDIA DLSS/DLAA。"
+      },
+      "upscaling_model": {
+        "ht": "",
+        "at": "DLSS が使う AI モデルです。Transformer モデルは一般により鮮明で安定した画像になりますが、パフォーマンスの負荷が大きくなります。"
+      },
+      "hdr": {
+        "ht": "",
+        "at": "HDR 対応ディスプレイにハイダイナミックレンジの画像を出力します。"
+      },
+      "hdrref_white": {
+        "ht": "",
+        "at": "UI など通常の白が HDR でどれだけ明るく見えるか（nit）です。ゲームが暗く見える場合は上げてください。"
+      },
+      "hdrmax_brightness": {
+        "ht": "",
+        "at": "HDR ディスプレイが表示できる最大の明るさ（nit）です。ディスプレイのピーク輝度に合わせてください。"
+      },
+      "sys_spec": {
+        "ht": "",
+        "at": "以下の品質設定をまとめて設定します。「品質プリセットに従う」のままの設定はこれに従います。"
+      },
+      "global_illumination": {
+        "ht": "",
+        "at": "表面間で跳ね返る光を再現するグローバルイルミネーションの品質です。"
+      },
+      "sys_spec_object_detail": {
+        "ht": "",
+        "at": "特に遠くにある物体やモデルの詳細度です。"
+      },
+      "sys_spec_object_view_distance": {
+        "ht": "",
+        "at": "物体が描画される距離です。"
+      },
+      "sys_spec_texture_quality": {
+        "ht": "",
+        "at": "テクスチャの解像度です。高い設定ほどビデオメモリを多く使います。"
+      },
+      "sys_spec_texture_detail": {
+        "ht": "",
+        "at": "近くで見える表面の細部を表すディテールテクスチャの品質です。"
+      },
+      "sys_spec_texture_ground": {
+        "ht": "",
+        "at": "惑星や衛星の地面テクスチャの品質です。"
+      },
+      "sys_spec_texture_filtering": {
+        "ht": "",
+        "at": "目の前の地面のように、斜めから見たテクスチャの鮮明さです。"
+      },
+      "sys_spec_shadow_maps": {
+        "ht": "",
+        "at": "影の品質と描画距離です。"
+      },
+      "sys_spec_shadow_screen_space": {
+        "ht": "",
+        "at": "細部に奥行きを加える小さな接触影、スクリーンスペースシャドウの品質です。"
+      },
+      "sys_spec_planet_terrain_virtual_textures": {
+        "ht": "",
+        "at": "惑星や衛星の地形のテクスチャの品質です。"
+      },
+      "sys_spec_planet_volumetric_clouds": {
+        "ht": "",
+        "at": "惑星の大気中の雲の品質です。"
+      },
+      "sys_spec_gas_cloud": {
+        "ht": "",
+        "at": "宇宙空間のガス雲の品質です。"
+      },
+      "sys_spec_fog": {
+        "ht": "",
+        "at": "霧と大気のもやの品質です。"
+      },
+      "sys_spec_water_caustics": {
+        "ht": "",
+        "at": "水が表面に映す揺らめく光の模様、コースティクスの品質です。"
+      },
+      "sys_spec_water_sim": {
+        "ht": "",
+        "at": "波やさざ波など、水面のシミュレーションの品質です。"
+      },
+      "sys_spec_particles": {
+        "ht": "",
+        "at": "煙、火花、爆発などのパーティクルエフェクトの品質です。"
+      },
+      "sys_spec_shading": {
+        "ht": "",
+        "at": "表面が光にどう反応するかを制御するシェーダーの品質です。"
+      },
+      "sys_spec_post_processing": {
+        "ht": "",
+        "at": "ブルーム、被写界深度、レンズ効果などのポストエフェクトの品質です。"
+      },
+      "sys_spec_video_comms": {
+        "ht": "",
+        "at": "通話中のプレイヤーや NPC の映像、ビデオ通信の品質です。"
+      },
+      "gamma": {
+        "ht": "",
+        "at": "中間調の明るさを調整します。高いほど、明るい部分はあまり変えずに暗い部分を明るくします。"
+      },
+      "brightness": {
+        "ht": "",
+        "at": "画像全体の明るさです。"
+      },
+      "contrast": {
+        "ht": "",
+        "at": "明るい部分と暗い部分の差です。"
+      },
+      "fov": {
+        "ht": "",
+        "at": "視野（度）：シーンのどれだけを見るかです。高いほど周囲が多く見え、低いほどズームしたように見えます。"
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "会話などのソーシャルな場面での視野（度）です。"
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "戦闘時の視野（度）です。"
+      },
+      "motion_blur": {
+        "ht": "",
+        "at": "画面上の速い動きをぼかします。"
+      },
+      "sharpening": {
+        "ht": "",
+        "at": "画像をシャープにする量です。0 でシャープ化をオフにします。"
+      },
+      "chromatic_aberration": {
+        "ht": "",
+        "at": "カメラのレンズのように、画像の端に向かって色にじみを加えます。"
+      },
+      "film_grain": {
+        "ht": "",
+        "at": "画像に細かいフィルムグレインのノイズを加えます。"
+      },
+      "ignore_window_focus": {
+        "ht": "",
+        "at": "ウィンドウがフォーカスされていないときもゲームの音を鳴らし続けます。"
+      },
+      "enable_combat_music": {
+        "ht": "",
+        "at": "戦闘中に音楽を流します。"
+      },
+      "audio_master_volume": {
+        "ht": "",
+        "at": "ゲーム全体の音量です。"
+      },
+      "audio_sfx_volume": {
+        "ht": "",
+        "at": "効果音の音量です。"
+      },
+      "audio_music_volume": {
+        "ht": "",
+        "at": "音楽の音量です。"
+      },
+      "audio_speech_volume": {
+        "ht": "",
+        "at": "キャラクターの音声の音量です。"
+      },
+      "audio_ship_computer_speech_volume": {
+        "ht": "",
+        "at": "艦船コンピューターの音声の音量です。"
+      },
+      "audio_simulation_announcer_volume": {
+        "ht": "",
+        "at": "アリーナコマンダーやその他のシミュレーションでのアナウンサーの音量です。"
+      },
+      "video_volume": {
+        "ht": "",
+        "at": "ゲームのメニューや画面で再生される動画の音量です。"
+      },
+      "enable_race_commentary": {
+        "ht": "",
+        "at": "レース中にアナウンサーの実況を流します。"
+      },
+      "audio_dynamic_range_preset": {
+        "ht": "",
+        "at": "小さな音と大きな音の音量差です。範囲を狭くすると小さな音が聞き取りやすく大きな音が抑えられるため、ヘッドホンや深夜のプレイに向いています。"
+      },
+      "audio_panning_rule": {
+        "ht": "",
+        "at": "スピーカー用またはヘッドホン用に音を最適化します。"
+      },
+      "audio_ship_computer_verbosity_preset": {
+        "ht": "",
+        "at": "艦船コンピューターが話す頻度で、オフからすべてのアナウンスまで選べます。"
+      },
+      "audio_shake_strength": {
+        "ht": "",
+        "at": "爆発やエンジンなどの大きな音でカメラが揺れる量です。"
+      },
+      "mouse_sensitivity": {
+        "ht": "",
+        "at": "一定のマウス移動に対して視点が動く量です。"
+      },
+      "adsmouse_sensitivity": {
+        "ht": "",
+        "at": "サイトを覗いているときのマウス感度で、通常の感度に対する倍率です。1 で通常と同じです。"
+      },
+      "zoom_sensitivity_multiplier_toggle": {
+        "ht": "",
+        "at": "倍率の高いサイトほどマウス感度をさらに下げ、どのズーム倍率でも同じ感覚で狙えるようにします。"
+      },
+      "zoom_sensitivity_multiplier": {
+        "ht": "",
+        "at": "サイトを覗いているときに、ズーム倍率に応じてマウス感度を下げる量です。"
+      },
+      "invert_ymouse": {
+        "ht": "",
+        "at": "マウスを前に動かすと、上ではなく下を向きます。"
+      },
+      "mouse_acceleration": {
+        "ht": "",
+        "at": "速いマウス操作ほど視点が大きく動くようにします。0 で加速をオフにします。"
+      },
+      "mouse_smoothing": {
+        "ht": "",
+        "at": "マウスの動きを滑らかにします。代わりに多少の遅延が生じます。0 でスムージングをオフにします。"
+      },
+      "sensitivity": {
+        "ht": "",
+        "at": "ゲームパッドのスティックで視点が動く速さです。"
+      },
+      "invert_ycontroller": {
+        "ht": "",
+        "at": "ゲームパッドのスティックを上に倒すと、上ではなく下を向きます。"
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "ゲームパッドでプレイするときに、照準がターゲットから外れにくくなるよう補助します。"
+      },
+      "hmd_vr": {
+        "ht": "",
+        "at": "接続したヘッドセットで VR をオンにします。VR 対応は実験的です。"
+      },
+      "hmd_theater_mode": {
+        "ht": "",
+        "at": "ゲームの世界に入り込む代わりに、ヘッドセット内の大きな仮想スクリーンにゲームを表示します。"
+      },
+      "hmd_theater_mode_scale": {
+        "ht": "",
+        "at": "シアターモードのスクリーンの大きさです。"
+      },
+      "hmd_theater_mode_distance": {
+        "ht": "",
+        "at": "シアターモードのスクリーンまでの距離です。"
+      },
+      "hmd_theater_mode_curvature": {
+        "ht": "",
+        "at": "シアターモードのスクリーンが周囲に湾曲する度合いです。"
+      },
+      "hmd_automatic_switching": {
+        "ht": "",
+        "at": "メニューなどで、フル VR とシアターモードを自動で切り替えます。"
+      },
+      "hmd_ipdscale": {
+        "ht": "",
+        "at": "VR での両眼の間隔を調整し、世界の見た目の大きさを変えます。1 で実物大です。"
+      },
+      "hmd_infinity_projection_distance": {
+        "ht": "",
+        "at": "VR で車両 HUD の要素が浮かんで見える距離です。"
+      },
+      "hmd_monitor_mirror_mode": {
+        "ht": "",
+        "at": "VR でプレイ中にモニターに表示する内容です。"
+      },
+      "hmd_monitor_mirror_mode_smoothing": {
+        "ht": "",
+        "at": "モニターに映すミラー表示を滑らかにし、見ている人にとって頭の動きによる揺れを抑えます。"
+      },
+      "hmd_actor_control_mode": {
+        "ht": "",
+        "at": "VR で、ヘッドセットの動きが徒歩のキャラクターをどう操作するかです。"
+      },
+      "hmd_actor_control_mode_ads_direct_offset": {
+        "ht": "",
+        "at": "VR でサイトを覗くと、照準が頭の動きに直接追従します。"
+      },
+      "hmd_reset_on_fps_ads": {
+        "ht": "",
+        "at": "徒歩でサイトを覗いたときに VR の視点を中央に戻します。"
+      },
+      "hmd_fps_ads_dominant_eye": {
+        "ht": "",
+        "at": "VR でサイトを覗いたときに、サイトに合わせる目です。"
+      },
+      "hmd_visor_aspect_modifier": {
+        "ht": "",
+        "at": "VR でのヘルメットのバイザーやレンズの表示の形を調整します。"
+      },
+      "hmd_visor_distance": {
+        "ht": "",
+        "at": "VR でバイザーやレンズの表示が目からどれだけ離れて見えるかです。"
+      },
+      "hmd_visor_height": {
+        "ht": "",
+        "at": "VR でバイザーやレンズの表示が見える高さです。"
+      },
+      "hmd_visor_scale": {
+        "ht": "",
+        "at": "VR でのバイザーやレンズの表示の大きさです。"
+      },
+      "hmd_visor_enabled": {
+        "ht": "",
+        "at": "VR でヘルメットのバイザーやレンズの表示を表示します。"
+      },
+      "hmd_uiscale": {
+        "ht": "",
+        "at": "VR でのメニューやその他の UI の大きさです。"
+      },
+      "hmd_uidistance": {
+        "ht": "",
+        "at": "VR でメニューやその他の UI が見える距離です。"
+      },
+      "hmd_uiheight": {
+        "ht": "",
+        "at": "VR でメニューやその他の UI が見える高さです。"
+      },
+      "hmd_cursor_size": {
+        "ht": "",
+        "at": "VR での 3D カーソルの大きさです。"
+      },
+      "hmd_cursor_sensitivity": {
+        "ht": "",
+        "at": "VR で 3D カーソルが動く速さです。"
+      },
+      "hmd_cursor_follows_head": {
+        "ht": "",
+        "at": "VR で 3D カーソルが頭の向きに追従します。"
+      },
+      "hmd_cursor_use_eye_tracking": {
+        "ht": "",
+        "at": "対応するヘッドセットで、アイトラッキングにより 3D カーソルを動かします。"
+      },
+      "hmd_mobiglas_distance": {
+        "ht": "",
+        "at": "VR で mobiGlas が表示される距離です。"
+      },
+      "hmd_depth_of_field": {
+        "ht": "",
+        "at": "VR で被写界深度のぼかしを適用します。"
+      },
+      "hmd_gameplay_zoom_strength": {
+        "ht": "",
+        "at": "ゲームプレイでズームを使ったときに、VR で視点がズームする量です。"
+      },
+      "headtracking_toggle": {
+        "ht": "",
+        "at": "ヘッドトラッキングをオンにし、視点が実際の頭の動きを追うようにします。"
+      },
+      "headtracking_enable_seat_position_offset": {
+        "ht": "",
+        "at": "コックピットで、ヘッドトラッキングが頭を回すだけでなく、左右・上下・前後にも動かせるようにします。"
+      },
+      "headtracking_third_person_camera_toggle": {
+        "ht": "",
+        "at": "ヘッドトラッキングで外部（三人称）カメラも動かします。"
+      },
+      "headtracking_third_person_disable_during_inventory": {
+        "ht": "",
+        "at": "インベントリを開いている間、外部カメラのヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_seat": {
+        "ht": "",
+        "at": "着席中はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_walking": {
+        "ht": "",
+        "at": "徒歩中はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_ads": {
+        "ht": "",
+        "at": "サイトを覗いている間はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_mobi_glas": {
+        "ht": "",
+        "at": "mobiGlas を開いている間はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_im": {
+        "ht": "",
+        "at": "インタラクションモード中はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_disable_during_vehicle_ads": {
+        "ht": "",
+        "at": "車両で精密照準を使っている間はヘッドトラッキングをオフにします。"
+      },
+      "headtracking_toggle_auto_calibrate": {
+        "ht": "",
+        "at": "ヘッドトラッキングをオンにしたときに自動で中央に戻します。"
+      },
+      "headtracking_source": {
+        "ht": "",
+        "at": "使用するヘッドトラッキングのデバイスまたはソフトウェアです。"
+      },
+      "headtracking_enable_roll_seat": {
+        "ht": "",
+        "at": "着席中、頭に合わせて視点を傾けられるようにします。"
+      },
+      "headtracking_enable_roll_fps": {
+        "ht": "",
+        "at": "徒歩中、頭に合わせて視点を傾けられるようにします。"
+      },
+      "headtracking_hold_use_raw_during_hold": {
+        "ht": "",
+        "at": "ヘッドトラッキングボタンを押している間、視点は中央補正後の位置ではなくトラッカーの生の位置を追います。"
+      },
+      "headtracking_inactivity_time": {
+        "ht": "",
+        "at": "トラッカーからの入力がこの秒数ない場合、ヘッドトラッキングをオフにします。"
+      },
+      "headtracking_global_smoothing_position": {
+        "ht": "",
+        "at": "ヘッドトラッキングの位置を滑らかにします。0 でスムージングをオフにします。"
+      },
+      "headtracking_global_smoothing_rotation": {
+        "ht": "",
+        "at": "ヘッドトラッキングの回転を滑らかにします。0 でスムージングをオフにします。"
+      },
+      "preferred_audio_input_device_hash": {
+        "ht": "",
+        "at": "ゲームがボイスチャットに使うマイクです。"
+      },
+      "mute_microphone_vo_ip": {
+        "ht": "",
+        "at": "ボイスチャットでマイクをミュートします。"
+      },
+      "microphone_volume": {
+        "ht": "",
+        "at": "他のプレイヤーに聞こえるマイクの音量（パーセント）です。"
+      },
+      "audio_voipvolume": {
+        "ht": "",
+        "at": "他のプレイヤーの声の音量です。"
+      },
+      "enable_level_activated_voice_transmission": {
+        "ht": "",
+        "at": "プッシュトゥトークを押している間だけでなく、十分な声量で話すと自動で音声を送信します。"
+      },
+      "voice_level_on_threshold": {
+        "ht": "",
+        "at": "音声アクティベーションが送信を始めるのに必要な声の大きさ（デシベル）です。0 に近いほど大きな声が必要です。"
+      },
+      "fo_ipcamera_selection": {
+        "ht": "",
+        "at": "顔のトラッキングに使うウェブカメラです。"
+      },
+      "fo_ipcamera_rotation": {
+        "ht": "",
+        "at": "横向きや逆さに取り付けたカメラ向けに、顔のトラッキング用のウェブカメラ映像を回転させます。"
+      },
+      "head_tracking_faceware_pitch_multiplier": {
+        "ht": "",
+        "at": "ウェブカメラで頭をトラッキングするとき、頭の動きに対して視点が上下に傾く量です。"
+      },
+      "head_tracking_faceware_yaw_multiplier": {
+        "ht": "",
+        "at": "ウェブカメラで頭をトラッキングするとき、頭の動きに対して視点が左右に回る量です。"
+      },
+      "head_tracking_faceware_roll_multiplier": {
+        "ht": "",
+        "at": "ウェブカメラで頭をトラッキングするとき、頭の傾きに対して視点がロールする量です。"
+      },
+      "head_tracking_face_ware_deadzone_offset": {
+        "ht": "",
+        "at": "ウェブカメラのヘッドトラッキングが反応するまでに頭を動かす必要がある角度（度）です。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_yaw": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点を回すまでに、中央から頭を左右に回せる角度（度）です。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_pitch": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点を傾けるまでに、中央から頭を上下に傾けられる角度（度）です。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_roll": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点をロールさせるまでに、中央から頭を横に傾けられる角度（度）です。"
+      },
+      "head_tracking_face_ware_smoothing": {
+        "ht": "",
+        "at": "ウェブカメラのヘッドトラッキングが動きを追う速さです。低い値ほど滑らかですが遅くなります。"
+      },
+      "head_tracking_face_ware_position_scale": {
+        "ht": "",
+        "at": "ウェブカメラで頭の位置をトラッキングするとき、頭の動きに対して視点が動く量です。"
+      },
+      "head_tracking_face_ware_position_dead_zone_left_right": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点を動かすまでに、頭を左右に動かせる量です。"
+      },
+      "head_tracking_face_ware_position_dead_zone_up_down": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点を動かすまでに、頭を上下に動かせる量です。"
+      },
+      "head_tracking_face_ware_position_dead_zone_forward_back": {
+        "ht": "",
+        "at": "ウェブカメラのトラッキングが視点を動かすまでに、頭を前後に動かせる量です。"
+      },
+      "head_tracking_face_ware_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "ウェブカメラで頭をトラッキングするとき、実際の頭の動きのように、頭を回すと視点の位置もずらします。"
+      },
+      "tobii_enabled": {
+        "ht": "",
+        "at": "Tobii の拡張ビューをオンにし、視点が目と頭を追うようにします。"
+      },
+      "tobii_head_position_scale": {
+        "ht": "",
+        "at": "Tobii で、頭の動きに対して視点が動く量です。"
+      },
+      "tobii_head_position_dead_zone_x": {
+        "ht": "",
+        "at": "Tobii が視点を動かすまでに、頭を左右に動かせる量です。"
+      },
+      "tobii_head_position_dead_zone_y": {
+        "ht": "",
+        "at": "Tobii が視点を動かすまでに、頭を前後に動かせる量です。"
+      },
+      "tobii_head_position_dead_zone_z": {
+        "ht": "",
+        "at": "Tobii が視点を動かすまでに、頭を上下に動かせる量です。"
+      },
+      "tobii_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "Tobii で、実際の頭の動きのように、頭を回すと視点の位置もずらします。"
+      },
+      "tobii_gaze_based_target_selection": {
+        "ht": "",
+        "at": "見るだけでターゲットを選択します。"
+      },
+      "tobii_gaze_based_missile_lock": {
+        "ht": "",
+        "at": "見ているものにミサイルをロックします。"
+      },
+      "tobii_gaze_based_bomb_desired_impact_point": {
+        "ht": "",
+        "at": "場所を見ることで、爆弾の着弾点を設定します。"
+      },
+      "tobii_gaze_input_method_profile0": {
+        "ht": "",
+        "at": "着席中に視線で視点を動かす方法です。"
+      },
+      "tobii_camera_boost_value_profile0": {
+        "ht": "",
+        "at": "着席中、画面の端を見たときに視点がさらに回る量です。"
+      },
+      "tobii_camera_boost_gaze_deadzone_profile0": {
+        "ht": "",
+        "at": "着席中、カメラブーストが始まるまでに画面中央からどれだけ離れた所を見る必要があるかです。"
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile0": {
+        "ht": "",
+        "at": "着席中、視点が頭よりも目をどれだけ追うかで、0（目のみ）から 1（頭のみ）まで設定できます。"
+      },
+      "tobii_input_mix_gaze_responsiveness_profile0": {
+        "ht": "",
+        "at": "着席中、見ている場所に視点が反応する速さです。"
+      },
+      "tobii_head_sensitivity_yaw_profile0": {
+        "ht": "",
+        "at": "着席中、頭の動きに対して視点が左右に回る量です。"
+      },
+      "tobii_head_sensitivity_pitch_profile0": {
+        "ht": "",
+        "at": "着席中、頭の動きに対して視点が上下に傾く量です。"
+      },
+      "tobii_head_sensitivity_roll_profile0": {
+        "ht": "",
+        "at": "着席中、頭の傾きに対して視点がロールする量です。"
+      },
+      "tobii_head_center_stabilization_profile0": {
+        "ht": "",
+        "at": "着席中、画面中央付近を見ているときに視点を安定させます。"
+      },
+      "tobii_head_view_auto_center_profile0": {
+        "ht": "",
+        "at": "着席中、画面中央に視線を戻すと視点を自動で中央に戻します。"
+      },
+      "tobii_gaze_input_method_profile1": {
+        "ht": "",
+        "at": "徒歩中に視線で視点を動かす方法です。"
+      },
+      "tobii_camera_boost_value_profile1": {
+        "ht": "",
+        "at": "徒歩中、画面の端を見たときに視点がさらに回る量です。"
+      },
+      "tobii_camera_boost_gaze_deadzone_profile1": {
+        "ht": "",
+        "at": "徒歩中、カメラブーストが始まるまでに画面中央からどれだけ離れた所を見る必要があるかです。"
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile1": {
+        "ht": "",
+        "at": "徒歩中、視点が頭よりも目をどれだけ追うかで、0（目のみ）から 1（頭のみ）まで設定できます。"
+      },
+      "tobii_input_mix_gaze_responsiveness_profile1": {
+        "ht": "",
+        "at": "徒歩中、見ている場所に視点が反応する速さです。"
+      },
+      "tobii_head_sensitivity_yaw_profile1": {
+        "ht": "",
+        "at": "徒歩中、頭の動きに対して視点が左右に回る量です。"
+      },
+      "tobii_head_sensitivity_pitch_profile1": {
+        "ht": "",
+        "at": "徒歩中、頭の動きに対して視点が上下に傾く量です。"
+      },
+      "tobii_head_sensitivity_roll_profile1": {
+        "ht": "",
+        "at": "徒歩中、頭の傾きに対して視点がロールする量です。"
+      },
+      "tobii_head_center_stabilization_profile1": {
+        "ht": "",
+        "at": "徒歩中、画面中央付近を見ているときに視点を安定させます。"
+      },
+      "tobii_head_view_auto_center_profile1": {
+        "ht": "",
+        "at": "徒歩中、画面中央に視線を戻すと視点を自動で中央に戻します。"
+      }
+    },
+    "section_count": {
+      "ht": "",
+      "at": "{count} 項目の設定"
+    },
+    "section_count_one": {
+      "ht": "",
+      "at": "1 項目の設定"
+    }
+  },
+  "fps": {
+    "title": {
+      "ht": "",
+      "at": "FPS ロードアウト"
+    },
+    "desc": {
+      "ht": "",
+      "at": "ゲームデータから徒歩用の装備を組み立てます：重さ、防御性能、距離ごとの武器の性能を確認できます。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "ゲームデータがまだ抽出されていません。抽出すると防具と武器を確認できます。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "防具と武器の一覧が読み込まれませんでした。"
+    },
+    "no_armor_data": {
+      "ht": "",
+      "at": "このゲームデータは FPS ロードアウトタブが追加される前に抽出されたため、防具の防御性能と体力がありません。もう一度抽出すると読み込めます。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "装備を読み込む"
+    },
+    "loading": {
+      "ht": "",
+      "at": "防具と武器を読み込み中…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "装備をクリア"
+    },
+    "clear_tip": {
+      "ht": "",
+      "at": "すべて外します"
+    },
+    "fill_btn": {
+      "ht": "",
+      "at": "マガジンを補充"
+    },
+    "fill_tip": {
+      "ht": "",
+      "at": "空のマガジンポーチに、携行している武器用のマガジンを補充します"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "保存した装備はありません"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "装備名"
+    },
+    "armor_class": {
+      "ht": "",
+      "at": "アーマー"
+    },
+    "weapon_dps": {
+      "ht": "",
+      "at": "{weapon} の DPS"
+    },
+    "tab_weight": {
+      "ht": "",
+      "at": "重量"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "（空き）"
+    },
+    "fits_weapon": {
+      "ht": "",
+      "at": "あなたの武器に対応"
+    },
+    "section_armor": {
+      "ht": "",
+      "at": "防具"
+    },
+    "section_weapons": {
+      "ht": "",
+      "at": "武器"
+    },
+    "section_ammo": {
+      "ht": "",
+      "at": "予備マガジン"
+    },
+    "section_throwables": {
+      "ht": "",
+      "at": "投擲物"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "ユーティリティ"
+    },
+    "section_medical": {
+      "ht": "",
+      "at": "医療"
+    },
+    "slot_undersuit": {
+      "ht": "",
+      "at": "アンダースーツ"
+    },
+    "slot_helmet": {
+      "ht": "",
+      "at": "ヘルメット"
+    },
+    "slot_core": {
+      "ht": "",
+      "at": "胴体"
+    },
+    "slot_arms": {
+      "ht": "",
+      "at": "腕"
+    },
+    "slot_legs": {
+      "ht": "",
+      "at": "脚"
+    },
+    "slot_backpack": {
+      "ht": "",
+      "at": "バックパック"
+    },
+    "attach_optics": {
+      "ht": "",
+      "at": "光学機器"
+    },
+    "attach_barrel": {
+      "ht": "",
+      "at": "バレル"
+    },
+    "attach_underbarrel": {
+      "ht": "",
+      "at": "アンダーバレル"
+    },
+    "attach_magazine": {
+      "ht": "",
+      "at": "マガジン"
+    },
+    "carried": {
+      "ht": "",
+      "at": "携行"
+    },
+    "speed": {
+      "ht": "",
+      "at": "移動速度"
+    },
+    "storage": {
+      "ht": "",
+      "at": "収納"
+    },
+    "mass_armor": {
+      "ht": "",
+      "at": "防具"
+    },
+    "mass_weapons": {
+      "ht": "",
+      "at": "武器とアタッチメント"
+    },
+    "mass_ammo": {
+      "ht": "",
+      "at": "マガジン"
+    },
+    "mass_gear": {
+      "ht": "",
+      "at": "投擲物と装備品"
+    },
+    "mass_cargo": {
+      "ht": "",
+      "at": "追加の積荷"
+    },
+    "cargo_label": {
+      "ht": "",
+      "at": "バックパック内の追加の積荷"
+    },
+    "carrying": {
+      "ht": "",
+      "at": "携行品"
+    },
+    "carry_value": {
+      "ht": "",
+      "at": "予備マガジン {magazines} · 投擲物 {throwables} · ペン {consumables}"
+    },
+    "weight_note": {
+      "ht": "",
+      "at": "移動速度はゲームの重量制限表に基づき、着用・携行しているものすべてを含みます。推定値です。ゲームデータには、表がどの重量を基準にしているかが正確には記されていません。"
+    },
+    "protection": {
+      "ht": "",
+      "at": "防御"
+    },
+    "col_part": {
+      "ht": "",
+      "at": "被弾部位"
+    },
+    "col_armor": {
+      "ht": "",
+      "at": "防具"
+    },
+    "col_body": {
+      "ht": "",
+      "at": "身体"
+    },
+    "col_ehp": {
+      "ht": "",
+      "at": "実効 HP"
+    },
+    "uncovered": {
+      "ht": "",
+      "at": "なし"
+    },
+    "part_head": {
+      "ht": "",
+      "at": "頭"
+    },
+    "part_torso": {
+      "ht": "",
+      "at": "胴体"
+    },
+    "part_arms": {
+      "ht": "",
+      "at": "腕"
+    },
+    "part_legs": {
+      "ht": "",
+      "at": "脚"
+    },
+    "temperature": {
+      "ht": "",
+      "at": "耐温範囲"
+    },
+    "temperature_value": {
+      "ht": "",
+      "at": "{min} ～ {max} °C"
+    },
+    "exposed": {
+      "ht": "",
+      "at": "覆われていない"
+    },
+    "radiation": {
+      "ht": "",
+      "at": "放射線容量"
+    },
+    "radiation_value": {
+      "ht": "",
+      "at": "{capacity}（毎秒 {rate} 除去）"
+    },
+    "protection_note": {
+      "ht": "",
+      "at": "防具は、その部位を覆うすべての装備による物理ダメージの変化です。身体は、その部位に被弾したときのゲームのダメージ倍率で、何も覆っていないと高くなります。実効 HP は、その部位だけに被弾した場合に {pool} HP の体力を 0 にする素の物理ダメージ量です。"
+    },
+    "firepower": {
+      "ht": "",
+      "at": "火力"
+    },
+    "no_weapons": {
+      "ht": "",
+      "at": "武器スロットに武器を入れると性能を確認できます。"
+    },
+    "no_damage": {
+      "ht": "",
+      "at": "この武器はダメージを与えません。"
+    },
+    "alpha": {
+      "ht": "",
+      "at": "1 発あたりのダメージ"
+    },
+    "dps": {
+      "ht": "",
+      "at": "毎秒ダメージ"
+    },
+    "rpm": {
+      "ht": "",
+      "at": "毎分発射数"
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "ダメージ"
+    },
+    "stat_per_shot": {
+      "ht": "",
+      "at": "1 発あたり"
+    },
+    "stat_per_round": {
+      "ht": "",
+      "at": "1 弾あたり"
+    },
+    "stat_pellets": {
+      "ht": "",
+      "at": "ペレット"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "連射速度"
+    },
+    "stat_fire_rate": {
+      "ht": "",
+      "at": "発射速度"
+    },
+    "stat_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "stat_velocity": {
+      "ht": "",
+      "at": "弾速"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "最大射程"
+    },
+    "stat_drop": {
+      "ht": "",
+      "at": "弾道落下"
+    },
+    "stat_rounds": {
+      "ht": "",
+      "at": "弾数"
+    },
+    "stat_magazine": {
+      "ht": "",
+      "at": "マガジン"
+    },
+    "stat_mag_dump": {
+      "ht": "",
+      "at": "マガジン全弾"
+    },
+    "stat_battery": {
+      "ht": "",
+      "at": "バッテリー"
+    },
+    "stat_beam_range": {
+      "ht": "",
+      "at": "最大 / ゼロダメージの距離"
+    },
+    "stat_spread": {
+      "ht": "",
+      "at": "拡散"
+    },
+    "stat_recoil": {
+      "ht": "",
+      "at": "反動"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "騒音"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "ダメージ"
+    },
+    "stat_damage_taken": {
+      "ht": "",
+      "at": "被ダメージ"
+    },
+    "stat_zoom": {
+      "ht": "",
+      "at": "ズーム"
+    },
+    "stat_zeroing": {
+      "ht": "",
+      "at": "ゼロイン距離"
+    },
+    "stat_ads": {
+      "ht": "",
+      "at": "エイム時間"
+    },
+    "stat_mass": {
+      "ht": "",
+      "at": "重量"
+    },
+    "stat_storage": {
+      "ht": "",
+      "at": "収納"
+    },
+    "stat_temp_min": {
+      "ht": "",
+      "at": "最低温度"
+    },
+    "stat_temp_max": {
+      "ht": "",
+      "at": "最高温度"
+    },
+    "stat_blast": {
+      "ht": "",
+      "at": "爆発"
+    },
+    "stat_radius": {
+      "ht": "",
+      "at": "半径"
+    },
+    "type_thermal": {
+      "ht": "",
+      "at": "熱"
+    },
+    "type_biochemical": {
+      "ht": "",
+      "at": "生化学"
+    },
+    "type_stun": {
+      "ht": "",
+      "at": "スタン"
+    },
+    "rate_burst": {
+      "ht": "",
+      "at": "{rate} rpm、{shots} 発バースト、間隔 {cooldown}"
+    },
+    "rate_charge": {
+      "ht": "",
+      "at": "チャージ {time}、クールダウン {cooldown}"
+    },
+    "magazine_value": {
+      "ht": "",
+      "at": "{rounds} 発（{name}）"
+    },
+    "mag_dump_value": {
+      "ht": "",
+      "at": "{time} で {damage} ダメージ"
+    },
+    "battery_value": {
+      "ht": "",
+      "at": "{rounds}（射撃 {time}）"
+    },
+    "no_magazine": {
+      "ht": "",
+      "at": "装着なし"
+    },
+    "no_drop": {
+      "ht": "",
+      "at": "なし（エネルギー弾）"
+    },
+    "ballistics": {
+      "ht": "",
+      "at": "弾道"
+    },
+    "gravity": {
+      "ht": "",
+      "at": "重力"
+    },
+    "gravity_none": {
+      "ht": "",
+      "at": "なし（宇宙）"
+    },
+    "zero": {
+      "ht": "",
+      "at": "ゼロイン"
+    },
+    "zero_off": {
+      "ht": "",
+      "at": "オフ"
+    },
+    "col_range": {
+      "ht": "",
+      "at": "距離"
+    },
+    "col_damage": {
+      "ht": "",
+      "at": "ダメージ"
+    },
+    "col_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "col_aim": {
+      "ht": "",
+      "at": "着弾"
+    },
+    "col_flight": {
+      "ht": "",
+      "at": "飛翔"
+    },
+    "col_shots": {
+      "ht": "",
+      "at": "弾数"
+    },
+    "col_time": {
+      "ht": "",
+      "at": "時間"
+    },
+    "col_time_down": {
+      "ht": "",
+      "at": "ダウンまで"
+    },
+    "ballistics_note": {
+      "ht": "",
+      "at": "着弾は、設定どおりにゼロインしたサイトで、照準点に対して弾が上（+）または下（−）のどこに当たるかです。弾数は、下で選んだターゲットをダウンさせるのに必要な胴体への命中数です。"
+    },
+    "no_drop_note": {
+      "ht": "",
+      "at": "この弾は重力で落下しないため、消滅するまで真っすぐ飛びます。"
+    },
+    "beam_note": {
+      "ht": "",
+      "at": "ビームのダメージは毎秒です。最初の距離までは最大で、2 番目の距離でゼロまで減衰します。ダウンまでは胴体に対する値です。"
+    },
+    "time_to_down": {
+      "ht": "",
+      "at": "ダウンまでの時間"
+    },
+    "target": {
+      "ht": "",
+      "at": "ターゲット"
+    },
+    "at_range": {
+      "ht": "",
+      "at": "距離"
+    },
+    "target_none": {
+      "ht": "",
+      "at": "防具なし"
+    },
+    "target_undersuit": {
+      "ht": "",
+      "at": "アンダースーツのみ"
+    },
+    "target_light": {
+      "ht": "",
+      "at": "軽装甲"
+    },
+    "target_medium": {
+      "ht": "",
+      "at": "中装甲"
+    },
+    "target_heavy": {
+      "ht": "",
+      "at": "重装甲"
+    },
+    "target_mine": {
+      "ht": "",
+      "at": "自分の装備と同じ"
+    },
+    "out_of_range": {
+      "ht": "",
+      "at": "この武器の射程外です。"
+    },
+    "reload": {
+      "ht": "",
+      "at": "リロードが必要"
+    },
+    "ttk_note": {
+      "ht": "",
+      "at": "この射撃モードで撃ち続け、体力満タンの状態から、すべての弾が選んだ部位に命中するものとします。ディストーションとスタンは体力を減らしません。最初の弾は 0 秒で発射されますが、チャージショットは先にチャージが必要です。"
     }
   },
   "tutorial": {
     "welcome": {
       "title": {
         "ht": "",
-        "at": "SCXtool へようこそ"
+        "at": "{app} へようこそ"
       },
       "description": {
         "ht": "",
-        "at": "このクイックツアーでは、文字列をカスタマイズし、その結果を Star Citizen に適用するという中心的なワークフローを紹介します。これらの手順の多くは自動的に実行されますが、必要に応じて手動でも行えます。いつでもスキップできます。"
+        "at": "この短いツアーでは、文字列のカスタマイズと、その結果を Star Citizen に適用するという基本の流れを紹介します。多くの手順は自動で実行されますが、手動でも実行できます。いつでもスキップできます。"
       }
     },
     "extract": {
@@ -2627,7 +5899,7 @@
       },
       "description": {
         "ht": "",
-        "at": "「抽出」をクリックすると、インストール済みのゲームの標準ローカライズファイルが展開されます。パッチによって現在のファイルが古くなった場合は実行を促されますが、そうでなくてもいつでも手動で実行できます。抽出が完了すると、文字列は自動的にテーブルに再読み込みされます。"
+        "at": "抽出は、インストール済みのゲームの標準ローカライズファイルを展開します。パッチでコピーが古くなると実行を促されますが、ここでいつでも実行できます。抽出が終わると文字列がテーブルに再読み込みされます。"
       }
     },
     "enhancements": {
@@ -2637,7 +5909,7 @@
       },
       "description": {
         "ht": "",
-        "at": "任意ですが推奨されます：Enhancements タブでは、艦船、コンポーネント、武器、ミッションのブループリント／報酬、商品クラフトのステータスオーバーレイを切り替えられます。「拡張を生成」は、抽出したデータからそれらのオーバーレイを作り出すパイプラインを実行します。続く数ステップでは、このタブの各セクションを順に説明します。"
+        "at": "任意ですがおすすめです：拡張ページでは、艦船、コンポーネント、武器、ミッションのブループリントと報酬、商品のクラフトにステータスを追加します。「拡張を生成」でゲームのデータから作成します。次のいくつかの手順でこのページを紹介します。"
       }
     },
     "enh_categories": {
@@ -2647,272 +5919,148 @@
       },
       "description": {
         "ht": "",
-        "at": "「生成」時にどの拡張カテゴリーを実行するかを切り替えます。艦船、コンポーネント、艦船武器、FPS 武器、ミッション、ミッション報酬、商品クラフト、医療消耗品を、それぞれ独立して有効にできます。"
-      }
-    },
-    "enh_favorites": {
-      "title": {
-        "ht": "",
-        "at": "4. 拡張：お気に入り"
-      },
-      "description": {
-        "ht": "",
-        "at": "お気に入りにした艦船名の先頭に付けるプレフィックス文字を選びます。これにより、ゲーム内 ASOP ターミナルの上位に並びます。デフォルトは * です。"
+        "at": "生成時に実行する拡張カテゴリーを切り替えます。艦船、コンポーネント、艦船武器、FPS 武器、ミッション、ミッション報酬、商品クラフト、医療用消耗品をそれぞれ個別に有効にできます。"
       }
     },
     "enh_mission_labels": {
       "title": {
         "ht": "",
-        "at": "5. 拡張：ミッションラベル"
+        "at": "4. 拡張：ミッションラベル"
       },
       "description": {
         "ht": "",
-        "at": "セクションヘッダー（MISSION DETAILS / POTENTIAL BLUEPRINTS / ITEM REWARDS / BLUEPRINT DATA）、特定の評判ランクを持たないミッションに表示される XP ラベル（デフォルトは Rep）、そしてヘッダーの強調タグ（EM3 = 下線、EM4 = 色）をカスタマイズします。"
+        "at": "セクション見出し（MISSION DETAILS / POTENTIAL BLUEPRINTS / ITEM REWARDS / BLUEPRINT DATA）、評判ランクのないミッションに表示する XP ラベル（既定は Rep）、見出しの強調タグ（EM3 = 下線、EM4 = 色）をカスタマイズします。"
       }
     },
     "enh_tag_builder": {
       "title": {
         "ht": "",
-        "at": "6. 拡張：タグビルダー"
+        "at": "5. 拡張：タグビルダー"
       },
       "description": {
         "ht": "",
-        "at": "コンポーネント、ミサイル、艦船武器、商品に追加される角括弧付きの名称タグを組み立てます。▲/▼ で要素を並べ替え、チェックを外して除外し、省略の長さを変更し、区切り文字と括弧を選び、あるいはタグを名前の前ではなく後ろに配置できます。"
+        "at": "コンポーネント、ミサイル、艦船武器、商品の名前に付ける角括弧のタグを作成します。▲/▼ で要素を並べ替え、チェックを外して除外し、略語の長さを変え、区切り文字と括弧を選び、タグを名前の後ろに置くこともできます。プレビューで結果をすぐ確認できます。"
       }
     },
     "blueprint_tracker": {
       "title": {
         "ht": "",
-        "at": "7. ブループリントトラッカー"
+        "at": "6. ブループリントトラッカー"
       },
       "description": {
         "ht": "",
-        "at": "所有しているブループリントをマークします。左のリストを名前やミッションで検索するか、コンポーネントのタイプ、クラス、サイズ、グレードで絞り込み、矢印を使って所有リストにアイテムを移動します。所有済みのブループリントは、ミッションの潜在的な報酬に表示される場所すべてで [Owned] タグが付くため、追う価値のあるものが一目でわかります。"
+        "at": "所有しているブループリントを登録します。名前やミッションで検索したり、種類・クラス・サイズ・グレードで絞り込んだりして、矢印で所有リストに移します。「ログをスキャン」でゲーム内で入手したブループリントを見つけられます。所有済みのブループリントには、ミッションの報酬候補に表示される箇所で [Owned] タグが付きます。"
       }
     },
     "edit": {
       "title": {
         "ht": "",
-        "at": "8. 文字列を編集"
+        "at": "7. 文字列を編集"
       },
       "description": {
         "ht": "",
-        "at": "各行は 1 つのローカライズレコードです。Custom Value 列のセルをダブルクリックして編集します — 変更は自動保存されます。★ 列は艦船をお気に入りとしてマークし、ASOP の上位に並べます。"
+        "at": "各行が 1 つのローカライズ文字列です。「カスタム値」列のセルをダブルクリックすると編集でき、変更は自動で保存されます。★ 列で艦船をお気に入りにすると、ゲーム内の ASOP 端末で上位に表示されます。"
       }
     },
     "filter_row": {
       "title": {
         "ht": "",
-        "at": "9. 列でフィルター"
+        "at": "8. 列で絞り込み"
       },
       "description": {
         "ht": "",
-        "at": "列ヘッダーの下にある検索ボックスの行が、入力に応じてテーブルをフィルタリングします。各ボックスはそれぞれの列（Key、Default Value、Current Value、Custom Value）に対応し、複数の列にまたがるフィルターは AND で結合されます。ボックス内の × をクリックするとクリアできます。"
+        "at": "列見出しの下にある検索ボックスの行で、入力に合わせてテーブルを絞り込みます。各ボックスはそれぞれの列を検索し、複数の列の条件は組み合わされます。上にあるカテゴリー、状態、チェックボックスの絞り込みでさらに絞れます。"
       }
     },
     "editor": {
       "title": {
         "ht": "",
-        "at": "10. エディターペイン"
+        "at": "9. エディターペイン"
       },
       "description": {
         "ht": "",
-        "at": "長い文字列の場合は「エディター」をクリックすると、より広い編集キャンバスがサイドにドッキングします。ペインは選択した行に追従します。選択したテキストを右クリックすると、下線／ハイライトの強調ができます。タイトルバーをドラッグすると、ドッキングを解除して独立したウィンドウにできます。"
+        "at": "長い文字列は「エディター」をクリックすると、広いサイドパネルで編集できます。選択した行に追従し、「下線」と「ハイライト」ボタンで選択テキストを強調タグで囲めます。"
       }
     },
     "preview": {
       "title": {
         "ht": "",
-        "at": "11. プレビューペイン"
+        "at": "10. プレビューペイン"
       },
       "description": {
         "ht": "",
-        "at": "行を選択するたびに、右側のこのペインにその現在の値のレンダリング済みテキストが表示されます。"
+        "at": "行を選択すると、このペインに現在の値がゲームでの表示どおりに描画されます。"
       }
     },
     "apply": {
       "title": {
         "ht": "",
-        "at": "12. 拡張を適用"
+        "at": "11. 拡張を適用"
       },
       "description": {
         "ht": "",
-        "at": "「適用」はマージされた結果をゲームの global.ini に書き込みます。最初に現在の global.ini のタイムスタンプ付きバックアップが作成されます（最大 5 個まで保持され、「バックアップを復元」から復元できます）。"
+        "at": "適用すると、マージした結果をゲームの global.ini に書き込みます。先に現在の global.ini のタイムスタンプ付きバックアップが作られます（最新の 5 つが保持され、「バックアップを復元」で戻せます）。"
       }
     },
     "cfg_appearance": {
       "title": {
         "ht": "",
-        "at": "13. Config：外観"
+        "at": "13. 設定：外観"
       },
       "description": {
         "ht": "",
-        "at": "アプリのテーマ（Default / Light / Dark / ODW）を選び、任意で新バージョン時の自動ツアーを無効にできます。"
+        "at": "アプリのテーマ、艦船名のお気に入り接頭辞、アップデート後にこのツアーを自動で実行するかどうかを選びます。"
       }
     },
     "cfg_sc_install": {
       "title": {
         "ht": "",
-        "at": "14. Config：Star Citizen のインストール"
+        "at": "14. 設定：Star Citizen のインストール"
       },
       "description": {
         "ht": "",
-        "at": "Star Citizen のインストールルート（LIVE、PTU、EPTU などを含むディレクトリ）へのパスです。インストール時に自動検出されます。ゲームが別の場所にある場合はここで編集してください。「チャンネル」ドロップダウンでアプリが読み書きするチャンネルを選び、「言語」ドロップダウンでアプリの UI とゲーム文字列の両方を切り替えます。"
+        "at": "LIVE、PTU、EPTU などを含むフォルダーです。自動で検出されますが、ゲームが別の場所にある場合はここで変更します。上部のチャンネルメニューで、アプリが読み書きするチャンネルを選びます。"
       }
     },
     "cfg_data_folder": {
       "title": {
         "ht": "",
-        "at": "15. Config：SCXtool データ"
+        "at": "15. 設定：データフォルダー"
       },
       "description": {
         "ht": "",
-        "at": "user.ini、キャッシュ、DataForge 抽出、生成された拡張 INI、バックアップが保存される場所です。デフォルトは Documents\\SCXtool です。抽出やキャッシュのクリーンアップが遅い場合は OneDrive の外に移動してください。"
-      }
-    },
-    "cfg_p4k_extraction": {
-      "title": {
-        "ht": "",
-        "at": "16. Config：ベースローカライズ"
-      },
-      "description": {
-        "ht": "",
-        "at": "「Data.p4k から抽出」ボタンはここにあります。これはベース文字列と拡張データの唯一のソースです — ゲームのパッチ後に再実行して更新してください。"
+        "at": "user.ini、キャッシュ、生成した拡張ファイル、バックアップの保存場所です。抽出や整理が遅い場合は OneDrive の外に移してください。"
       }
     },
     "cfg_tools": {
       "title": {
         "ht": "",
-        "at": "17. Config：ツール"
+        "at": "16. 設定：ツール"
       },
       "description": {
         "ht": "",
-        "at": "競合解決ダイアログを介して外部 INI をオーバーライドにインポートするか、アクティブなチャンネルの user.ini をリセットできます（クリア前に自動的にバックアップされます）。"
+        "at": "外部 INI を上書きにインポートする（競合の確認あり）か、アクティブなチャンネルの user.ini をリセットします（先にバックアップされます）。下の「設定のバックアップ」で、すべての設定を別の PC に移せます。"
       }
     },
     "help": {
       "title": {
         "ht": "",
-        "at": "18. ヘルプとフィードバック"
+        "at": "17. ヘルプ"
       },
       "description": {
         "ht": "",
-        "at": "「ヘルプ」ボタンを押すと、完全なガイド、既知の問題の一覧、SCXtool の Discord チャンネルへのフィードバックリンクを備えたサイドパネルが開きます。始めるのに必要なことはこれで全部です — 幸運を、シチズン。"
+        "at": "「ヘルプ」で完全なガイドのサイドパネルが開き、「チュートリアル」でこのツアーをもう一度見られます。始めるのに必要なことは以上です。幸運を、市民。"
       }
-    }
-  },
-  "settings_backup": {
-    "export_dialog_title": {
-      "ht": "",
-      "at": "設定バックアップをエクスポート"
     },
-    "export_done_body": {
-      "ht": "",
-      "at": "設定は次の場所に保存されました：\n{path}\n\n含まれる内容：{n_settings} 件の設定、および次のチャンネルのカスタム文字列上書き：{channels}。\n\nこのファイルはサイズが小さいため、どこにでも保管できます。新しい PC で、または新しいポータブルバージョンに移行した後は、「設定をインポート」を使って復元してください。"
-    },
-    "export_done_title": {
-      "ht": "",
-      "at": "設定をエクスポートしました"
-    },
-    "export_failed_body": {
-      "ht": "",
-      "at": "バックアップ zip を書き込めませんでした。\n\n{error_type}：{error}"
-    },
-    "export_failed_title": {
-      "ht": "",
-      "at": "エクスポートに失敗しました"
-    },
-    "import_confirm_body": {
-      "ht": "",
-      "at": "このバックアップは SCXtool v{version} により {when} に作成されました。\n\n{n_settings} 件の設定、および次のチャンネルの文字列上書きが含まれています：{channels}。\n\nインポートすると、これらが現在の設定に重ねて適用され、記載されたチャンネルの user.ini が置き換えられます（現在の user.ini ファイルは先にスナップショットとして保存されるため、「user.ini を復元」で元に戻せます）。続行しますか？"
-    },
-    "import_confirm_title": {
-      "ht": "",
-      "at": "この設定をインポートしますか？"
-    },
-    "import_dialog_title": {
-      "ht": "",
-      "at": "設定バックアップをインポート"
-    },
-    "import_done_body_detected": {
-      "ht": "",
-      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nバックアップの Star Citizen フォルダはこの PC に存在しないため、自動検出されました：\n{root}\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。再起動後、拡張機能の再生成と適用を提案します。"
-    },
-    "import_done_body_no_install": {
-      "ht": "",
-      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nこの PC に Star Citizen のインストールが見つかりませんでした。再起動後に「設定」タブで設定してください。\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。"
-    },
-    "import_done_body_restored": {
-      "ht": "",
-      "at": "{applied} 件の設定、および次のチャンネルの文字列上書きをインポートしました：{channels}。\n\nStar Citizen フォルダはバックアップから復元されました：\n{root}\n\nインポートした設定を読み込むには SCXtool の再起動が必要です。再起動後、拡張機能の再生成と適用を提案します。"
-    },
-    "import_done_title": {
-      "ht": "",
-      "at": "設定をインポートしました"
-    },
-    "import_failed_body": {
-      "ht": "",
-      "at": "インポートした上書き内容を書き込めませんでした。\n\n{error_type}：{error}\n\n設定は変更されていません。"
-    },
-    "import_failed_title": {
-      "ht": "",
-      "at": "インポートに失敗しました"
-    },
-    "import_invalid_body": {
-      "ht": "",
-      "at": "このファイルはインポートできませんでした：\n\n{error}"
-    },
-    "import_invalid_title": {
-      "ht": "",
-      "at": "設定バックアップではありません"
-    },
-    "no_channels": {
-      "ht": "",
-      "at": "なし"
-    },
-    "post_import_apply_body": {
-      "ht": "",
-      "at": "設定のインポートが完了しました。最後のステップは、この PC のゲームファイルから拡張機能を作成し、ゲームに書き込むことです。\n\nバックアップには設定のみが保存され、生成されたゲームテキストは含まれないため、この作業は新しい PC ごとに一度行う必要があります。通常は数分で完了しますが、初回はゲームファイルの展開のため少し長くかかります。\n\nこの作業は後で「拡張機能を適用」ボタンから行うこともできます。"
-    },
-    "post_import_apply_later_btn": {
-      "ht": "",
-      "at": "後で"
-    },
-    "post_import_apply_now_btn": {
-      "ht": "",
-      "at": "今すぐ適用"
-    },
-    "post_import_apply_title": {
-      "ht": "",
-      "at": "あと少しです — ゲームに適用しますか？"
-    },
-    "post_import_no_install_body": {
-      "ht": "",
-      "at": "インポートした設定は読み込まれましたが、Star Citizen のインストールがまだ設定されていません。「設定」タブでインストールフォルダを設定してから、「拡張機能を適用」でカスタマイズをゲームに反映してください。"
-    },
-    "post_import_no_install_title": {
-      "ht": "",
-      "at": "Star Citizen フォルダを設定してください"
-    },
-    "relaunch_failed_body": {
-      "ht": "",
-      "at": "SCXtool を自動的に再起動できませんでした。手動で再度起動してください。その際にインポートした設定が読み込まれます。"
-    },
-    "relaunch_failed_title": {
-      "ht": "",
-      "at": "再起動に失敗しました"
-    },
-    "restart_later_btn": {
-      "ht": "",
-      "at": "後で再起動"
-    },
-    "restart_now_btn": {
-      "ht": "",
-      "at": "今すぐ再起動"
-    },
-    "zip_filter": {
-      "ht": "",
-      "at": "設定バックアップ (*.zip)"
+    "explorer": {
+      "title": {
+        "ht": "",
+        "at": "12. P4K エクスプローラー"
+      },
+      "description": {
+        "ht": "",
+        "at": "Data.p4k の中身をすべて閲覧できます：パスの検索、ファイルのプレビュー（バイナリ CryXML は読める XML で表示）、選択項目の抽出、ゲームの DataForge データベースを XML レコードとして閲覧、ゲームデータの JSON エクスポート。"
+      }
     }
   }
 }

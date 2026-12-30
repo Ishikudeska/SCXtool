@@ -1,18 +1,8 @@
 {
-  "branding": {
-    "title": {
-      "ht": "",
-      "at": "智慧公民"
-    },
-    "tagline": {
-      "ht": "",
-      "at": "为星际公民打造更智能的字符串"
-    }
-  },
   "window": {
     "title": {
       "ht": "",
-      "at": "智慧公民 v{version}"
+      "at": "SCXtool v{version}"
     }
   },
   "simple_mode": {
@@ -22,7 +12,7 @@
     },
     "switch_to_advanced_tip": {
       "ht": "",
-      "at": "显示包含所有标签页和选项的完整智慧公民界面。"
+      "at": "显示包含所有标签页和选项的完整 SCXtool 界面。"
     },
     "generate_apply_btn": {
       "ht": "",
@@ -86,17 +76,21 @@
       "ht": "",
       "at": "法律信息"
     },
-    "about_load_failed": {
+    "missions": {
       "ht": "",
-      "at": "无法加载关于信息。"
+      "at": "任务"
     },
-    "faq_load_failed": {
+    "loadout": {
       "ht": "",
-      "at": "无法加载常见问题。"
+      "at": "舰船配装"
     },
-    "legal_load_failed": {
+    "game_settings": {
       "ht": "",
-      "at": "无法加载法律信息。"
+      "at": "游戏设置"
+    },
+    "fps_loadout": {
+      "ht": "",
+      "at": "FPS 配装"
     }
   },
   "toolbar": {
@@ -107,14 +101,6 @@
     "restore_backup_btn": {
       "ht": "",
       "at": "恢复备份"
-    },
-    "clear_btn": {
-      "ht": "",
-      "at": "清除"
-    },
-    "import_export_btn": {
-      "ht": "",
-      "at": "导入 / 导出"
     },
     "open_loc_dir_btn": {
       "ht": "",
@@ -144,17 +130,9 @@
       "ht": "",
       "at": "清除缓存"
     },
-    "menu_import_ini": {
-      "ht": "",
-      "at": "导入 INI…"
-    },
     "menu_export_ini": {
       "ht": "",
       "at": "导出 INI…"
-    },
-    "menu_test_plan": {
-      "ht": "",
-      "at": "测试计划"
     },
     "menu_switch_to_simple": {
       "ht": "",
@@ -174,35 +152,15 @@
     },
     "tutorial_tooltip": {
       "ht": "",
-      "at": "开始智慧公民工作流程的引导教程。首次启动时会自动运行；随时点击此处可重新播放。"
+      "at": "开始 SCXtool 工作流程的引导教程。首次启动时会自动运行；随时点击此处可重新播放。"
     },
     "restore_backup_tooltip": {
       "ht": "",
       "at": "从备份文件夹恢复之前的 global.ini。最多保留 5 个带时间戳的备份；创建新备份时会清除最旧的一个。"
     },
-    "test_plan_tooltip": {
-      "ht": "",
-      "at": "打开测试者的测试计划：本次版本更新内容的检查清单，带进度跟踪，并可提交报告。"
-    },
-    "switch_to_simple_tooltip": {
-      "ht": "",
-      "at": "切换到简化的单按钮视图。"
-    },
-    "reset_window_proportions_tooltip": {
-      "ht": "",
-      "at": "将窗口大小、面板布局和字符串编辑器的列宽恢复为默认值。"
-    },
     "more_tooltip": {
       "ht": "",
       "at": "更多操作：恢复备份、清除本地化或缓存、导入或导出、打开本地化文件夹"
-    },
-    "osiris_github_tooltip": {
-      "ht": "",
-      "at": "打开 Osiris DevWorks 的 GitHub 组织页面"
-    },
-    "feedback_tooltip": {
-      "ht": "",
-      "at": "打开智慧公民 Discord 频道，反馈问题、报告 Bug，并为即将推出的功能投票（需要加入 Osiris DevWorks Discord）。"
     },
     "apply_enabled_tooltip": {
       "ht": "",
@@ -211,18 +169,6 @@
     "apply_disabled_tooltip": {
       "ht": "",
       "at": "已经应用：自上次应用到游戏以来没有任何更改。"
-    },
-    "feedback_fallback_text": {
-      "ht": "",
-      "at": "反馈、错误报告与功能投票"
-    },
-    "paypal_fallback_text": {
-      "ht": "",
-      "at": "通过 PayPal 捐赠"
-    },
-    "venmo_fallback_text": {
-      "ht": "",
-      "at": "Venmo"
     }
   },
   "filters": {
@@ -304,7 +250,7 @@
     },
     "status_tooltip": {
       "ht": "",
-      "at": "按状态筛选。已修改 = 你设置了自定义值；已增强 = 由智慧公民的增强流程生成（飞船数据、任务奖励等）；未修改 = 仅默认文本；新增 = 该键仅存在于增强内容/user.ini 中，不在基础文件里。"
+      "at": "按状态筛选。已修改 = 你设置了自定义值；已增强 = 由 SCXtool 的增强流程生成（飞船数据、任务奖励等）；未修改 = 仅默认文本；新增 = 该键仅存在于增强内容/user.ini 中，不在基础文件里。"
     },
     "hide_unmodified_tooltip": {
       "ht": "",
@@ -380,14 +326,6 @@
       "ht": "",
       "at": "选择一行以预览其渲染后的文本。"
     },
-    "context_underline": {
-      "ht": "",
-      "at": "下划线"
-    },
-    "context_highlight": {
-      "ht": "",
-      "at": "高亮"
-    },
     "editor_underline_tooltip": {
       "ht": "",
       "at": "为所选文本添加下划线（用 <EM3>...</EM3> 包裹）"
@@ -399,10 +337,6 @@
     "column_filter_tooltip": {
       "ht": "",
       "at": "筛选 {column} 列。跨列筛选条件以“与”组合。"
-    },
-    "column_filter_placeholder": {
-      "ht": "",
-      "at": "筛选 {column}…"
     },
     "editor_dock_title": {
       "ht": "",
@@ -460,9 +394,25 @@
       "ht": "",
       "at": "已复制：{loc_key}"
     },
-    "pyperclip_missing": {
+    "star_tooltip_add": {
       "ht": "",
-      "at": "未安装 pyperclip"
+      "at": "点击设为收藏"
+    },
+    "star_tooltip_remove": {
+      "ht": "",
+      "at": "已收藏 — 点击取消"
+    },
+    "order_tooltip": {
+      "ht": "",
+      "at": "排序：双击为 ASOP 排序设置一个编号"
+    },
+    "owned_tooltip_owned": {
+      "ht": "",
+      "at": "已拥有的蓝图 — 在蓝图追踪器页面管理拥有状态"
+    },
+    "owned_tooltip_ownable": {
+      "ht": "",
+      "at": "可获得的蓝图 — 在蓝图追踪器页面将其标记为已拥有"
     }
   },
   "config": {
@@ -498,6 +448,30 @@
       "ht": "",
       "at": "预览应用"
     },
+    "backup_group": {
+      "ht": "",
+      "at": "设置备份"
+    },
+    "backup_desc": {
+      "ht": "",
+      "at": "将你的所有设置——偏好设置、标签配置、《星际公民》目录，以及每个频道的自定义字符串覆盖——保存到一个小型备份文件中。可在新电脑上、重新解压便携版后，或用于撤销错误配置时导入。备份可在不同 SCXtool 版本之间通用。游戏缓存不包含在内，它们会根据你的游戏文件自动重建。"
+    },
+    "export_settings_btn": {
+      "ht": "",
+      "at": "导出设置…"
+    },
+    "export_settings_tooltip": {
+      "ht": "",
+      "at": "将你的偏好设置、《星际公民》目录和自定义字符串覆盖保存为一个小型备份压缩包（几 KB 大小）。可保存在任何地方——云盘、U 盘——之后在任意 SCXtool 版本上导入以恢复你的设置。"
+    },
+    "import_settings_btn": {
+      "ht": "",
+      "at": "导入设置…"
+    },
+    "import_settings_tooltip": {
+      "ht": "",
+      "at": "恢复由任意 SCXtool 版本创建的设置备份压缩包。系统会先为你当前的 user.ini 文件创建快照，然后恢复你的《星际公民》目录（如果备份中的路径在本机不存在，则会自动检测），最后 SCXtool 会以导入的设置重新启动。"
+    },
     "check_updates_btn": {
       "ht": "",
       "at": "检查更新"
@@ -521,10 +495,6 @@
     "star_citizen_group": {
       "ht": "",
       "at": "星际公民"
-    },
-    "installation_label": {
-      "ht": "",
-      "at": "安装位置"
     },
     "installation_desc": {
       "ht": "",
@@ -552,27 +522,11 @@
     },
     "map_language_desc": {
       "ht": "",
-      "at": "为每种语言的 global.ini 设置一个下载地址。切换到该语言时，智慧公民会下载并将其用作基础字符串，而不是使用英文 Data.p4k 提取结果。下载内容按语言缓存，仅在发生变化时才会重新获取。留空则使用内置默认值（如果有）。"
-    },
-    "base_localization_label": {
-      "ht": "",
-      "at": "基础本地化"
-    },
-    "base_localization_desc": {
-      "ht": "",
-      "at": "从你已安装的 Data.p4k 中提取 global.ini，获取与你所安装版本完全匹配的官方游戏字符串。"
+      "at": "为每种语言的 global.ini 设置一个下载地址。切换到该语言时，SCXtool 会下载并将其用作基础字符串，而不是使用英文 Data.p4k 提取结果。下载内容按语言缓存，仅在发生变化时才会重新获取。留空则使用内置默认值（如果有）。"
     },
     "extract_btn": {
       "ht": "",
       "at": "从 Data.p4k 提取"
-    },
-    "data_group": {
-      "ht": "",
-      "at": "智慧公民数据"
-    },
-    "data_desc": {
-      "ht": "",
-      "at": "存放 user.ini、源缓存、增强内容 INI 及备份的文件夹。如果清理缓存失败，请将其移出 OneDrive 同步的“文档”文件夹。DataForge XML 缓存有独立的路径设置见下方——它约 1.4 GB，默认路径会自动让它避开 OneDrive。"
     },
     "app_data_label": {
       "ht": "",
@@ -594,10 +548,6 @@
       "ht": "",
       "at": "从你已安装的 Data.p4k 中提取 global.ini，获取与你所安装版本完全匹配的官方游戏字符串。"
     },
-    "p4k_status_found_with_base": {
-      "ht": "",
-      "at": "已找到 Data.p4k  |  base.ini 上次更新：{date}"
-    },
     "p4k_status_found_no_base": {
       "ht": "",
       "at": "已找到 Data.p4k  |  base.ini 尚未提取"
@@ -616,7 +566,7 @@
     },
     "select_data_folder": {
       "ht": "",
-      "at": "选择智慧公民数据文件夹"
+      "at": "选择 SCXtool 数据文件夹"
     },
     "select_cache_folder": {
       "ht": "",
@@ -628,7 +578,7 @@
     },
     "migrate_data_body": {
       "ht": "",
-      "at": "是否将你现有的智慧公民数据（覆盖项、备份、缓存的字符串）从\n\n{old_dir}\n\n移动到新文件夹\n\n{new_dir}？\n\n新文件夹中已存在的文件将被保留。移动完成后会清理旧文件夹。"
+      "at": "是否将你现有的 SCXtool 数据（覆盖项、备份、缓存的字符串）从\n\n{old_dir}\n\n移动到新文件夹\n\n{new_dir}？\n\n新文件夹中已存在的文件将被保留。移动完成后会清理旧文件夹。"
     },
     "migrate_data_done_title": {
       "ht": "",
@@ -638,45 +588,9 @@
       "ht": "",
       "at": "已将 {count} 个文件移动到新的数据文件夹。"
     },
-    "migrate_data_failed_title": {
-      "ht": "",
-      "at": "迁移失败"
-    },
-    "migrate_data_failed_body": {
-      "ht": "",
-      "at": "无法迁移你的数据：\n{error}"
-    },
-    "channel_not_installed_title": {
-      "ht": "",
-      "at": "该频道未安装"
-    },
-    "channel_not_installed_body": {
-      "ht": "",
-      "at": "当前根目录下未安装 {channel}。请通过 RSI 启动器安装，或选择其他频道。"
-    },
     "invalid_data_folder_title": {
       "ht": "",
       "at": "无效的数据文件夹"
-    },
-    "invalid_cache_folder_title": {
-      "ht": "",
-      "at": "无效的缓存文件夹"
-    },
-    "dataforge_cache_changed_title": {
-      "ht": "",
-      "at": "DataForge 缓存路径已更改"
-    },
-    "dataforge_cache_changed_body": {
-      "ht": "",
-      "at": "更改 DataForge 缓存路径需要重新从 Data.p4k 提取。\n\n重新提取完成后，应如何处理之前的缓存？"
-    },
-    "re_extract_delete_old": {
-      "ht": "",
-      "at": "重新提取并删除旧缓存"
-    },
-    "re_extract_keep_old": {
-      "ht": "",
-      "at": "重新提取并保留旧缓存"
     },
     "preview_title": {
       "ht": "",
@@ -708,7 +622,7 @@
     },
     "restore_user_ini_tooltip": {
       "ht": "",
-      "at": "从自动快照恢复你的自定义字符串覆盖。智慧公民会保留 user.ini 最近的几个状态，方便你回滚错误编辑或在文件被清空后恢复。"
+      "at": "从自动快照恢复你的自定义字符串覆盖。SCXtool 会保留 user.ini 最近的几个状态，方便你回滚错误编辑或在文件被清空后恢复。"
     },
     "preview_apply_tooltip": {
       "ht": "",
@@ -716,7 +630,7 @@
     },
     "check_updates_tooltip": {
       "ht": "",
-      "at": "在 GitHub 上检查是否有更新的智慧公民版本。"
+      "at": "在 GitHub 上检查是否有更新的 SCXtool 版本。"
     },
     "theme_tooltip": {
       "ht": "",
@@ -738,25 +652,21 @@
       "ht": "",
       "at": "读取 Data.p4k 及写入 global.ini 所用的《星际公民》频道。安装根目录下没有 Data.p4k 的频道会被禁用。切换频道会立即针对新频道的数据重新加载字符串。"
     },
-    "channel_not_installed_tooltip": {
-      "ht": "",
-      "at": "{channel} 未安装——在 {path} 未找到 Data.p4k"
-    },
     "language_tooltip": {
       "ht": "",
       "at": "应用到游戏的语言。翻译中缺失的键会自动回退到英文。"
     },
     "map_language_tooltip": {
       "ht": "",
-      "at": "为每种语言的 global.ini 设置一个下载地址。切换到该语言时，智慧公民会下载并将其用作基础字符串，而不是使用英文 Data.p4k 提取结果。"
+      "at": "为每种语言的 global.ini 设置一个下载地址。切换到该语言时，SCXtool 会下载并将其用作基础字符串，而不是使用英文 Data.p4k 提取结果。"
     },
     "data_dir_tooltip": {
       "ht": "",
-      "at": "智慧公民的应用数据根目录。每个频道在此目录下都有自己的子文件夹。留空或点击重置以使用 文档\\SCXtool。"
+      "at": "SCXtool 的应用数据根目录。每个频道在此目录下都有自己的子文件夹。留空或点击重置以使用 文档\\SCXtool。"
     },
     "browse_data_tooltip": {
       "ht": "",
-      "at": "在文件夹浏览器中选择智慧公民数据文件夹。"
+      "at": "在文件夹浏览器中选择 SCXtool 数据文件夹。"
     },
     "reset_data_tooltip": {
       "ht": "",
@@ -798,17 +708,9 @@
       "ht": "",
       "at": "此文件夹位于 OneDrive 中：\n\n{path}\n\nOneDrive 可能会同步甚至清空这些文件，已导致过编辑内容丢失。强烈建议使用 OneDrive 之外的本地文件夹。\n\n仍要使用此 OneDrive 文件夹吗？"
     },
-    "dataforge_cache_old_new": {
-      "ht": "",
-      "at": "旧：{old}\n新：{new}"
-    },
     "channel_not_installed_hint": {
       "ht": "",
       "at": "⚠ 此根目录下未安装 {channel} — 请选择其他频道"
-    },
-    "preview_merge_failed": {
-      "ht": "",
-      "at": "预览合并失败：{error}"
     },
     "game_path_placeholder": {
       "ht": "",
@@ -817,30 +719,6 @@
     "language_source_placeholder": {
       "ht": "",
       "at": "https://…/global.ini"
-    },
-    "backup_desc": {
-      "ht": "",
-      "at": "将你的所有设置——偏好设置、标签配置、《星际公民》目录，以及每个频道的自定义字符串覆盖——保存到一个小型备份文件中。可在新电脑上、重新解压便携版后，或用于撤销错误配置时导入。备份可在不同 SCXtool 版本之间通用。游戏缓存不包含在内，它们会根据你的游戏文件自动重建。"
-    },
-    "backup_group": {
-      "ht": "",
-      "at": "设置备份"
-    },
-    "export_settings_btn": {
-      "ht": "",
-      "at": "导出设置…"
-    },
-    "export_settings_tooltip": {
-      "ht": "",
-      "at": "将你的偏好设置、《星际公民》目录和自定义字符串覆盖保存为一个小型备份压缩包（几 KB 大小）。可保存在任何地方——云盘、U 盘——之后在任意 SCXtool 版本上导入以恢复你的设置。"
-    },
-    "import_settings_btn": {
-      "ht": "",
-      "at": "导入设置…"
-    },
-    "import_settings_tooltip": {
-      "ht": "",
-      "at": "恢复由任意 SCXtool 版本创建的设置备份压缩包。系统会先为你当前的 user.ini 文件创建快照，然后恢复你的《星际公民》目录（如果备份中的路径在本机不存在，则会自动检测），最后 SCXtool 会以导入的设置重新启动。"
     }
   },
   "enhancements": {
@@ -896,18 +774,6 @@
       "ht": "",
       "at": "生成增强内容"
     },
-    "favorites_group": {
-      "ht": "",
-      "at": "收藏"
-    },
-    "favorites_desc": {
-      "ht": "",
-      "at": "生成的飞船列表中，星标飞船名称会加上可自定义的前缀，使其排在游戏内飞船选择列表的最前面。"
-    },
-    "sort_prefix_label": {
-      "ht": "",
-      "at": "排序前缀："
-    },
     "tag_builder_group": {
       "ht": "",
       "at": "标签生成器"
@@ -915,10 +781,6 @@
     "tag_builder_desc": {
       "ht": "",
       "at": "自定义组件、导弹和飞船武器上括号内的名称标签。更改需在点击“保存标签更改”并重新运行“生成增强内容”后生效。"
-    },
-    "preview_label": {
-      "ht": "",
-      "at": "预览："
     },
     "annotate_mission_descs_cb": {
       "ht": "",
@@ -935,10 +797,6 @@
     "edit_mapping_btn": {
       "ht": "",
       "at": "编辑映射…"
-    },
-    "blueprints_group": {
-      "ht": "",
-      "at": "蓝图"
     },
     "blueprints_desc": {
       "ht": "",
@@ -1016,10 +874,6 @@
       "ht": "",
       "at": "正在扫描 {file}…"
     },
-    "bp_scan_finishing": {
-      "ht": "",
-      "at": "正在完成…"
-    },
     "bp_scan_no_path": {
       "ht": "",
       "at": "未配置《星际公民》安装路径，因此没有可扫描的日志。请先在配置标签页设置你的游戏文件夹。"
@@ -1044,6 +898,10 @@
       "ht": "",
       "at": "为高管机库（PYX）和 Wikelo（WIK）飞船变体重命名，加上后缀以区别于标准认购版本（例如“Anvil F8C Lightning PYX”）。将在下次“生成增强内容”时生效。"
     },
+    "rs_ore_name_annotations_tooltip": {
+      "ht": "",
+      "at": "将每种可开采矿石的基础资源信号附加到其显示名称后（例如“Aluminium (RS 4285)”），使其在游戏渲染该名称的所有位置都会显示——包括任务追踪器。与“任务详情字段”下的“资源信号”相互独立。将在下次生成增强内容时生效。"
+    },
     "apply_categories_tooltip": {
       "ht": "",
       "at": "保存分类选择。未勾选的分类将被禁用。"
@@ -1056,10 +914,6 @@
       "ht": "",
       "at": "已是最新——自上次运行以来，影响生成输出的内容（分类、任务字段、统计/名称选项、标签生成器）没有变化。"
     },
-    "favorite_prefix_tooltip": {
-      "ht": "",
-      "at": "添加到收藏飞船名称前的字符，使其排在游戏内飞船列表的最前面。更改后点击“应用前缀”以更新所有现有收藏。"
-    },
     "rep_xp_label_tooltip": {
       "ht": "",
       "at": "没有阵营等级名称的任务所使用的标签（例如“声望：+100 经验”）"
@@ -1067,14 +921,6 @@
     "header_em_tooltip": {
       "ht": "",
       "at": "分区标题的样式：下划线（EM3）或蓝色文字（EM4）"
-    },
-    "prefix_enabled_tooltip": {
-      "ht": "",
-      "at": "保存所选前缀，并更新所有现有收藏以使用它"
-    },
-    "prefix_disabled_tooltip": {
-      "ht": "",
-      "at": "已经应用——所选前缀与你当前的收藏一致。"
     },
     "annotate_mission_descs_tooltip": {
       "ht": "",
@@ -1092,14 +938,6 @@
       "ht": "",
       "at": "已保存——自上次保存以来标签生成器没有更改。"
     },
-    "generating_enhancements_tooltip": {
-      "ht": "",
-      "at": "正在生成增强内容…"
-    },
-    "extracting_dataforge_tooltip": {
-      "ht": "",
-      "at": "正在从 Data.p4k 提取 DataForge…"
-    },
     "tag_move_up_tooltip": {
       "ht": "",
       "at": "上移此元素"
@@ -1115,30 +953,6 @@
     "tag_edit_mapping_row_btn": {
       "ht": "",
       "at": "编辑映射…"
-    },
-    "tag_mapping_tooltip_ordinance": {
-      "ht": "",
-      "at": "编辑每种追踪类型使用的短/中/长文本（例如：Infrared → I / IR / Infrared）。"
-    },
-    "tag_mapping_tooltip_damage": {
-      "ht": "",
-      "at": "编辑每种伤害类型使用的短/中/长文本（例如：Energy → E / EN / Energy）。"
-    },
-    "tag_mapping_tooltip_type": {
-      "ht": "",
-      "at": "编辑每种组件类型使用的短/中/长文本（例如：Shield Generator → SH / SHLD / Shield）。"
-    },
-    "tag_mapping_tooltip_label": {
-      "ht": "",
-      "at": "编辑制造标签的短/中/长文本（例如：Crafting → CF / Craft / Crafting）。"
-    },
-    "tag_mapping_tooltip_collection": {
-      "ht": "",
-      "at": "编辑收藏标签的短/中/长文本（例如：Collection → Col / Collect / Collection）。"
-    },
-    "tag_mapping_tooltip_default": {
-      "ht": "",
-      "at": "编辑每个等级使用的短/中/长文本（例如：Military → M / MIL / Military）。"
     },
     "mission_detail_fields_heading": {
       "ht": "",
@@ -1168,6 +982,10 @@
       "ht": "",
       "at": "王牌飞行员"
     },
+    "mission_field_resource_signatures": {
+      "ht": "",
+      "at": "资源信号"
+    },
     "mission_detail_fields_note": {
       "ht": "",
       "at": "未勾选的字段不会出现在任务描述中。下次生成增强内容时生效。"
@@ -1179,6 +997,10 @@
     "standardize_ship_names_cb": {
       "ht": "",
       "at": "统一可获取飞船的名称"
+    },
+    "rs_ore_name_annotations_cb": {
+      "ht": "",
+      "at": "在矿石名称旁显示资源信号（RS）"
     },
     "mission_labels_group": {
       "ht": "",
@@ -1339,18 +1161,6 @@
     "tag_preview_no_tag": {
       "ht": "",
       "at": "预览：  {name}   （无标签 — 所有元素均为空或已禁用）"
-    },
-    "mission_field_resource_signatures": {
-      "ht": "",
-      "at": "资源信号"
-    },
-    "rs_ore_name_annotations_cb": {
-      "ht": "",
-      "at": "在矿石名称旁显示资源信号（RS）"
-    },
-    "rs_ore_name_annotations_tooltip": {
-      "ht": "",
-      "at": "将每种可开采矿石的基础资源信号附加到其显示名称后（例如“Aluminium (RS 4285)”），使其在游戏渲染该名称的所有位置都会显示——包括任务追踪器。与“任务详情字段”下的“资源信号”相互独立。将在下次生成增强内容时生效。"
     }
   },
   "blueprint_tracker": {
@@ -1389,10 +1199,6 @@
     "apply_owned_tag_tooltip": {
       "ht": "",
       "at": "刷新字符串表中蓝图名称的 [Owned] 标签，使其与你当前的已拥有列表匹配。"
-    },
-    "apply_owned_tag_tooltip_disabled": {
-      "ht": "",
-      "at": "已是最新——自上次应用以来，你的已拥有列表没有变化。"
     },
     "owned_tags_refreshed": {
       "ht": "",
@@ -1444,7 +1250,7 @@
     },
     "export_failed_body": {
       "ht": "",
-      "at": "无法写入文件。\n\n{error_type}：{error}"
+      "at": "无法写入文件。\n\n{error}"
     },
     "export_done_title": {
       "ht": "",
@@ -1489,22 +1295,6 @@
     "import_skipped_note": {
       "ht": "",
       "at": "文件中另有 {skipped} 个目前未被 SCXtool 追踪，已被跳过。"
-    },
-    "show_skipped_btn": {
-      "ht": "",
-      "at": "显示已跳过的蓝图"
-    },
-    "hide_skipped_btn": {
-      "ht": "",
-      "at": "隐藏已跳过的蓝图"
-    },
-    "show_added_btn": {
-      "ht": "",
-      "at": "显示已添加的蓝图"
-    },
-    "hide_added_btn": {
-      "ht": "",
-      "at": "隐藏已添加的蓝图"
     }
   },
   "log": {
@@ -1558,10 +1348,6 @@
       "ht": "",
       "at": "导入冲突"
     },
-    "conflicts_group": {
-      "ht": "",
-      "at": "冲突（{count} 个键）"
-    },
     "keep_all_btn": {
       "ht": "",
       "at": "全部保留当前值"
@@ -1570,10 +1356,6 @@
       "ht": "",
       "at": "全部导入"
     },
-    "col_key": {
-      "ht": "",
-      "at": "键名"
-    },
     "col_current_value": {
       "ht": "",
       "at": "当前值"
@@ -1581,10 +1363,6 @@
     "col_imported_value": {
       "ht": "",
       "at": "导入值"
-    },
-    "col_resolution": {
-      "ht": "",
-      "at": "处理方式"
     },
     "resolution_keep": {
       "ht": "",
@@ -1601,34 +1379,6 @@
     "resolution_prepend": {
       "ht": "",
       "at": "前置导入值"
-    },
-    "resolution_custom": {
-      "ht": "",
-      "at": "自定义…"
-    },
-    "custom_value_title": {
-      "ht": "",
-      "at": "自定义值"
-    },
-    "custom_value_prompt": {
-      "ht": "",
-      "at": "为该键输入自定义值：\n{loc_key}"
-    },
-    "auto_add_summary": {
-      "ht": "",
-      "at": "{count} 个键将被自动添加。"
-    },
-    "excluded_summary": {
-      "ht": "",
-      "at": "{count} 个键被排除（不在 base.ini 中）。"
-    },
-    "keep_all_tooltip": {
-      "ht": "",
-      "at": "通过保留现有值并丢弃导入值来解决所有冲突。"
-    },
-    "import_all_tooltip": {
-      "ht": "",
-      "at": "通过接受导入值并覆盖现有值来解决所有冲突。"
     }
   },
   "coach": {
@@ -1680,7 +1430,7 @@
     },
     "reset_tooltip": {
       "ht": "",
-      "at": "将此映射表中的每个单元格恢复为智慧公民内置的默认值。"
+      "at": "将此映射表中的每个单元格恢复为 SCXtool 内置的默认值。"
     }
   },
   "dialogs": {
@@ -1703,14 +1453,6 @@
     "no_game_path": {
       "ht": "",
       "at": "请在配置标签页中配置游戏安装路径"
-    },
-    "missing_sources_title": {
-      "ht": "",
-      "at": "缺少来源"
-    },
-    "missing_sources_body": {
-      "ht": "",
-      "at": "以下已启用的来源无法加载：\n\n  {names}\n\n它们的自定义内容将不会包含在应用的文件中。\n\n是否仍要应用？"
     },
     "apply_status": {
       "ht": "",
@@ -1810,7 +1552,7 @@
     },
     "update_available_title": {
       "ht": "",
-      "at": "智慧公民 — 有可用更新"
+      "at": "SCXtool — 有可用更新"
     },
     "update_available_body": {
       "ht": "",
@@ -1830,7 +1572,7 @@
     },
     "update_auto_note": {
       "ht": "",
-      "at": "智慧公民将自动关闭、安装更新并重新打开。Windows 会先请求授权。"
+      "at": "SCXtool 将自动关闭、安装更新并重新打开。Windows 会先请求授权。"
     },
     "update_download_title": {
       "ht": "",
@@ -1838,7 +1580,7 @@
     },
     "update_download_label": {
       "ht": "",
-      "at": "正在下载智慧公民 v{latest}…"
+      "at": "正在下载 SCXtool v{latest}…"
     },
     "update_download_failed_title": {
       "ht": "",
@@ -1854,11 +1596,11 @@
     },
     "update_launch_failed_body": {
       "ht": "",
-      "at": "更新安装程序未能启动（Windows 授权被拒绝或启动失败）。\n\n你可以稍后自行运行它：\n{path}\n\n智慧公民目前将继续在当前版本上运行。"
+      "at": "更新安装程序未能启动（Windows 授权被拒绝或启动失败）。\n\n你可以稍后自行运行它：\n{path}\n\nSCXtool 目前将继续在当前版本上运行。"
     },
     "up_to_date_title": {
       "ht": "",
-      "at": "智慧公民 — 已是最新版本"
+      "at": "SCXtool — 已是最新版本"
     },
     "up_to_date_body": {
       "ht": "",
@@ -1866,7 +1608,7 @@
     },
     "update_check_failed_title": {
       "ht": "",
-      "at": "智慧公民 — 更新检查失败"
+      "at": "SCXtool — 更新检查失败"
     },
     "update_check_failed_body": {
       "ht": "",
@@ -1891,14 +1633,6 @@
     "reset_failed_body": {
       "ht": "",
       "at": "无法重置 user.ini：\n\n{error}\n\n文件仍然存在。请关闭其他可能打开该文件的程序（文本编辑器、同步客户端），然后重试。"
-    },
-    "no_sources_body": {
-      "ht": "",
-      "at": "未配置任何来源。请在配置标签页中配置数据来源。"
-    },
-    "merge_failed": {
-      "ht": "",
-      "at": "合并失败"
     },
     "merging_sources": {
       "ht": "",
@@ -1952,14 +1686,6 @@
       "ht": "",
       "at": "已将 {count} 行复制到剪贴板。"
     },
-    "copy_error_title": {
-      "ht": "",
-      "at": "复制错误"
-    },
-    "copy_error_body": {
-      "ht": "",
-      "at": "复制到剪贴板失败：{error}"
-    },
     "unapplied_changes_title": {
       "ht": "",
       "at": "存在未应用的更改"
@@ -1976,45 +1702,9 @@
       "ht": "",
       "at": "不应用直接退出"
     },
-    "browse_ini_tooltip": {
-      "ht": "",
-      "at": "选择要导入的本地 .ini 文件。"
-    },
-    "generate_now_tooltip": {
-      "ht": "",
-      "at": "立即运行 DataForge 提取 + 增强内容流程。首次运行需要几分钟。"
-    },
-    "skip_generate_tooltip": {
-      "ht": "",
-      "at": "跳过生成增强内容，继续操作。你可以之后在增强内容标签页中运行它。"
-    },
-    "crash_error_title": {
-      "ht": "",
-      "at": "SCXtool — 错误"
-    },
-    "show_log_btn": {
-      "ht": "",
-      "at": "显示日志"
-    },
-    "dismiss_btn": {
-      "ht": "",
-      "at": "关闭"
-    },
-    "suppressed_errors_suffix": {
-      "ht": "",
-      "at": "\n\n（另有 {count} 个错误已被隐藏 — 详情请查看日志标签页）"
-    },
     "failed_to_delete_global_ini": {
       "ht": "",
       "at": "删除 global.ini 失败：{error}"
-    },
-    "failed_to_merge_sources": {
-      "ht": "",
-      "at": "合并数据源失败：{error}"
-    },
-    "failed_to_load_sources": {
-      "ht": "",
-      "at": "加载数据源失败：{error}"
     },
     "app_title": {
       "ht": "",
@@ -2027,6 +1717,30 @@
     "reset_proportions_body": {
       "ht": "",
       "at": "是否将窗口大小、面板布局和字符串编辑器的列宽恢复为默认值？\n\n已保存的尺寸将被清除。您的设置和本地化数据不会受到影响。"
+    },
+    "clear_cache_body": {
+      "ht": "",
+      "at": "将删除以下缓存文件：\n\n{files}\n\n加载字符串前，需要重新从 Data.p4k 提取 base.ini。"
+    },
+    "cache_cleared_body": {
+      "ht": "",
+      "at": "已从缓存中删除 {count} 项。"
+    },
+    "cache_clear_failed_suffix": {
+      "ht": "",
+      "at": "\n\n删除失败：\n{files}"
+    },
+    "dataforge_cache_body": {
+      "ht": "",
+      "at": "同时清除 DataForge 实体缓存吗？\n\n重新创建需要一点时间。\n\nDataForge 缓存保存了用于生成舰船和武器数据的已提取实体数据。如果你只想刷新本地化字符串，请保留它。\n\n清除 DataForge 缓存？"
+    },
+    "localization_dir_not_found_body": {
+      "ht": "",
+      "at": "未找到本地化目录：\n{path}\n\n请在配置页面检查游戏安装路径。"
+    },
+    "reset_user_ini_body": {
+      "ht": "",
+      "at": "这将移除 {channel} 频道的所有自定义字符串覆盖。\n\n文件：{path}\n大小：{size} KB\n\n会在原文件旁保存一个带时间戳的备份（user.ini.bak-YYYYMMDD-HHMMSS），将其重命名回 user.ini 即可恢复。\n\n这不会改动游戏的 global.ini：要还原游戏中显示的内容，请在重置后再次应用，或使用“恢复备份”。\n\n继续吗？"
     }
   },
   "progress": {
@@ -2038,10 +1752,6 @@
       "ht": "",
       "at": "正在创建字符串条目对象…"
     },
-    "computing_sort_keys": {
-      "ht": "",
-      "at": "正在计算排序键…"
-    },
     "ready": {
       "ht": "",
       "at": "就绪"
@@ -2050,61 +1760,13 @@
       "ht": "",
       "at": "正在应用 DataForge 补丁…"
     },
-    "loading_generator": {
-      "ht": "",
-      "at": "正在加载增强内容生成器…"
-    },
     "generating_enhancements": {
       "ht": "",
       "at": "正在生成增强内容（首次运行可能需要几分钟）…"
     },
-    "unp4k_launch": {
-      "ht": "",
-      "at": "正在启动 unp4k——这可能需要一分钟…"
-    },
-    "unp4k_launch_short": {
-      "ht": "",
-      "at": "正在启动 unp4k…"
-    },
-    "copy_global": {
-      "ht": "",
-      "at": "正在将提取的 global.ini 复制到缓存…"
-    },
     "copy_global_short": {
       "ht": "",
       "at": "正在复制提取的 global.ini…"
-    },
-    "extract_dcb": {
-      "ht": "",
-      "at": "正在从 Data.p4k 提取 Game2.dcb…"
-    },
-    "unforge": {
-      "ht": "",
-      "at": "正在转换 DataForge 数据库——这需要几分钟…"
-    },
-    "unforge_short": {
-      "ht": "",
-      "at": "正在转换 DataForge 数据库…"
-    },
-    "caching_entities": {
-      "ht": "",
-      "at": "正在缓存实体文件…"
-    },
-    "snapshot_diff": {
-      "ht": "",
-      "at": "正在为差异对比创建缓存快照…"
-    },
-    "syncing_sources": {
-      "ht": "",
-      "at": "正在同步数据源..."
-    },
-    "starting_up_title": {
-      "ht": "",
-      "at": "正在启动"
-    },
-    "enhancements_label": {
-      "ht": "",
-      "at": "正在从 DataForge 生成增强本地化内容…\n\n首次运行可能需要几分钟。"
     },
     "generating_enhancements_title": {
       "ht": "",
@@ -2117,6 +1779,74 @@
     "reloading_after_user_ini_restore": {
       "ht": "",
       "at": "正在恢复 user.ini 后重新加载 {channel}..."
+    },
+    "reloading_after_user_ini_reset": {
+      "ht": "",
+      "at": "正在重置 user.ini 后重新加载 {channel}…"
+    },
+    "reading_file": {
+      "ht": "",
+      "at": "正在读取 {file}"
+    },
+    "converting_dataforge_records": {
+      "ht": "",
+      "at": "正在转换 DataForge 记录"
+    },
+    "converting_vehicles": {
+      "ht": "",
+      "at": "正在转换载具定义"
+    },
+    "replacing_dataforge_cache": {
+      "ht": "",
+      "at": "正在替换 DataForge 缓存"
+    },
+    "reading_game_settings": {
+      "ht": "",
+      "at": "正在读取游戏设置定义"
+    },
+    "done": {
+      "ht": "",
+      "at": "完成"
+    },
+    "building_game_data": {
+      "ht": "",
+      "at": "正在构建游戏数据"
+    },
+    "wrote_file": {
+      "ht": "",
+      "at": "已写入 {path}"
+    },
+    "loaded_base_ini": {
+      "ht": "",
+      "at": "已加载 base.ini（{count} 个键）"
+    },
+    "built_ammo_lookups": {
+      "ht": "",
+      "at": "已构建弹药查找表"
+    },
+    "built_item_lookups": {
+      "ht": "",
+      "at": "已构建物品查找表"
+    },
+    "built_ship_lookups": {
+      "ht": "",
+      "at": "已构建舰船控制器和装甲查找表"
+    },
+    "built_reputation_lookup": {
+      "ht": "",
+      "at": "已构建声望查找表"
+    },
+    "built_standings_lookups": {
+      "ht": "",
+      "at": "已构建等级和路线查找表"
+    },
+    "finished_job": {
+      "ht": "",
+      "at": "{name} 已完成"
+    },
+    "wrote_output_files": {
+      "ht": "",
+      "at": "已写入所有输出文件"
     }
   },
   "status_bar": {
@@ -2140,33 +1870,13 @@
       "ht": "",
       "at": "检查失败"
     },
-    "update_indicator_available": {
+    "settings_exported": {
       "ht": "",
-      "at": "v{current} · 有可用更新"
-    },
-    "update_indicator_up_to_date": {
-      "ht": "",
-      "at": "v{current} · 已是最新"
-    },
-    "update_indicator_failed": {
-      "ht": "",
-      "at": "v{current} · 检查失败"
-    },
-    "open_release_page_tooltip": {
-      "ht": "",
-      "at": "打开 v{version} 的发布页面"
+      "at": "设置备份已导出"
     },
     "downloading_ini": {
       "ht": "",
       "at": "正在下载 INI 文件..."
-    },
-    "starting_up": {
-      "ht": "",
-      "at": "正在启动 — 正在同步数据源..."
-    },
-    "generating_enhancements_background": {
-      "ht": "",
-      "at": "正在后台生成增强内容…"
     },
     "enhancements_generated_applying": {
       "ht": "",
@@ -2192,57 +1902,13 @@
       "ht": "",
       "at": "频道：{channel}"
     },
-    "channel_switched_extracting": {
-      "ht": "",
-      "at": "已切换到 {channel} — 正在提取 Data.p4k…"
-    },
     "channel_switched_reloading": {
       "ht": "",
       "at": "已切换到 {channel} — 正在重新加载数据源…"
     },
-    "data_folder_changed_extracting": {
-      "ht": "",
-      "at": "数据文件夹已更改为 {data_dir} — 正在提取 Data.p4k…"
-    },
-    "data_folder_changed_reloading": {
-      "ht": "",
-      "at": "数据文件夹已更改为 {data_dir} — 正在重新加载数据源…"
-    },
-    "cache_folder_changed": {
-      "ht": "",
-      "at": "DataForge 缓存文件夹已更改 — 正在从 Data.p4k 重新提取…"
-    },
-    "syncing_source": {
-      "ht": "",
-      "at": "正在同步 {source_name}..."
-    },
-    "source_updated": {
-      "ht": "",
-      "at": "已更新 ↑"
-    },
-    "source_offline": {
-      "ht": "",
-      "at": "（离线？）"
-    },
     "entry_count": {
       "ht": "",
       "at": "{count} 个条目"
-    },
-    "override_count_suffix": {
-      "ht": "",
-      "at": " | {count} 项覆盖"
-    },
-    "manifest_missing": {
-      "ht": "",
-      "at": "SC {channel}（缺少清单）"
-    },
-    "settings_exported": {
-      "ht": "",
-      "at": "设置备份已导出"
-    },
-    "window_proportions_reset": {
-      "ht": "",
-      "at": "窗口比例已恢复为默认值。"
     }
   },
   "import_flow": {
@@ -2336,10 +2002,6 @@
       "ht": "",
       "at": "选择要恢复的备份文件"
     },
-    "file_filter": {
-      "ht": "",
-      "at": "备份文件 (*.bak_*);;INI 文件 (*.ini);;所有文件 (*)"
-    },
     "success_body": {
       "ht": "",
       "at": "已从以下位置恢复备份：\n{name}"
@@ -2412,7 +2074,7 @@
     },
     "restore_failed_body": {
       "ht": "",
-      "at": "SCXtool 无法恢复该快照：\n\n{error_type}：{error}"
+      "at": "SCXtool 无法恢复该快照：\n\n{error}"
     },
     "restored_title": {
       "ht": "",
@@ -2456,42 +2118,6 @@
       "ht": "",
       "at": "生成增强内容"
     },
-    "category_singular": {
-      "ht": "",
-      "at": "。"
-    },
-    "category_plural": {
-      "ht": "",
-      "at": "。"
-    },
-    "missing_categories_body": {
-      "ht": "",
-      "at": "缺少 {count} 个增强类别{noun}\n请选择要生成的内容。\n你之后可以在增强内容标签页中更改此设置。"
-    },
-    "missing_category_label": {
-      "ht": "",
-      "at": "{label}  （缺失）"
-    },
-    "dataforge_auto_extract_note": {
-      "ht": "",
-      "at": "如果 DataForge 数据尚未缓存，将会自动提取。\n首次运行需要几分钟。"
-    },
-    "generate_btn": {
-      "ht": "",
-      "at": "生成"
-    },
-    "skip_btn": {
-      "ht": "",
-      "at": "跳过"
-    },
-    "dataforge_extracting_background": {
-      "ht": "",
-      "at": "正在后台提取 DataForge — 这需要几分钟…"
-    },
-    "dataforge_extracting_label": {
-      "ht": "",
-      "at": "正在从 Data.p4k 提取 DataForge — 这需要几分钟…"
-    },
     "dataforge_extraction_title": {
       "ht": "",
       "at": "DataForge 提取"
@@ -2508,14 +2134,6 @@
       "ht": "",
       "at": "DataForge 已提取 — 正在生成增强内容…"
     },
-    "dataforge_extraction_failed": {
-      "ht": "",
-      "at": "DataForge 提取失败 — 详情请查看日志标签页"
-    },
-    "p4k_extracting_label": {
-      "ht": "",
-      "at": "正在从 Data.p4k 提取 global.ini..."
-    },
     "p4k_extraction_title": {
       "ht": "",
       "at": "P4K 提取"
@@ -2523,14 +2141,6 @@
     "extraction_error_title": {
       "ht": "",
       "at": "提取错误"
-    },
-    "p4k_locked": {
-      "ht": "",
-      "at": "《星际公民》目前似乎正在更新。它的游戏文件（Data.p4k）已被其他程序锁定，通常是 RSI 启动器正在下载或校验更新。\n\n请等待 RSI 启动器中的所有更新和校验完成后再试。"
-    },
-    "dataforge_timeout": {
-      "ht": "",
-      "at": "游戏数据库转换超过 30 分钟已被中止。\n\n找到的数据库：{dcb}（{size} MB），位于：\n{path}\n\n正常安装的转换用时远少于一分钟。这通常表示 SCXtool 读取了错误的星际公民文件夹。驱动器上残留的旧安装看起来有效，但包含过时的游戏文件。\n\n请打开 RSI Launcher 查看其显示的安装位置。如果与上面的路径不同，请在 SCXtool 的 Config 标签页中更正。如果路径相同，请改为在启动器中运行 Verify Files。"
     }
   },
   "apply": {
@@ -2540,7 +2150,7 @@
     },
     "cannot_save_edits_body": {
       "ht": "",
-      "at": "SCXtool 无法将你的编辑内容写入：\n\n  {path}\n\n{error_type}：{error}\n\n游戏文件未被修改。常见原因：\n  • 杀毒软件 / Windows 受控文件夹访问阻止了对游戏文件夹的写入\n  • user.ini 文件已在其他程序中打开\n  • 磁盘为只读或空间不足\n\n请解决相关问题后重新应用。"
+      "at": "SCXtool 无法将你的编辑内容写入：\n\n  {path}\n\n{error}\n\n游戏文件未被修改。常见原因：\n  • 杀毒软件 / Windows 受控文件夹访问阻止了对游戏文件夹的写入\n  • user.ini 文件已在其他程序中打开\n  • 磁盘为只读或空间不足\n\n请解决相关问题后重新应用。"
     },
     "applied_body": {
       "ht": "",
@@ -2549,75 +2159,3737 @@
     "failed_body": {
       "ht": "",
       "at": "应用到游戏失败：{error}"
+    },
+    "restore_note_restored": {
+      "ht": "",
+      "at": "\n\n已从备份恢复先前的文件：\n{name}"
+    },
+    "restore_note_none": {
+      "ht": "",
+      "at": "\n\n没有可用于恢复的备份。"
+    },
+    "enhancement_block_none": {
+      "ht": "",
+      "at": "  {app} 增强内容：0"
+    },
+    "enhancement_block": {
+      "ht": "",
+      "at": "  {app} 增强内容（共 {total} 条）：\n{lines}"
     }
   },
-  "test_plan": {
-    "intro": {
+  "settings_backup": {
+    "zip_filter": {
       "ht": "",
-      "at": "逐项检查此构建版本中的每个项目，验证后请打勾。你的进度会自动保存。完成后，点击“复制报告”或“提交”来分享你的发现。"
+      "at": "设置备份 (*.zip)"
     },
-    "tester_label": {
+    "no_channels": {
       "ht": "",
-      "at": "测试者："
+      "at": "无"
     },
-    "tester_placeholder": {
+    "export_dialog_title": {
       "ht": "",
-      "at": "你的名字或昵称"
+      "at": "导出设置备份"
     },
-    "submit_btn": {
+    "export_done_title": {
       "ht": "",
-      "at": "提交到 Discord"
+      "at": "设置已导出"
     },
-    "no_webhook_tooltip": {
+    "export_done_body": {
       "ht": "",
-      "at": "尚未配置 Discord Webhook。请设置 {env_var} 环境变量（或 test_plan/webhook_url 设置项）以启用提交功能。在此之前请使用“复制报告”。"
+      "at": "你的设置已保存至：\n{path}\n\n包含内容：{n_settings} 项设置，以及以下频道的自定义字符串覆盖：{channels}。\n\n此文件可保存在任何地方——体积很小。使用“导入设置”可在新电脑上或迁移到新便携版本后恢复。"
     },
-    "copy_report_btn": {
+    "export_failed_title": {
       "ht": "",
-      "at": "复制报告"
+      "at": "导出失败"
+    },
+    "export_failed_body": {
+      "ht": "",
+      "at": "无法写入备份压缩包。\n\n{error}"
+    },
+    "import_dialog_title": {
+      "ht": "",
+      "at": "导入设置备份"
+    },
+    "import_invalid_title": {
+      "ht": "",
+      "at": "不是设置备份文件"
+    },
+    "import_invalid_body": {
+      "ht": "",
+      "at": "此文件无法导入：\n\n{error}"
+    },
+    "import_confirm_title": {
+      "ht": "",
+      "at": "导入这些设置？"
+    },
+    "import_confirm_body": {
+      "ht": "",
+      "at": "此备份由 SCXtool v{version} 于 {when} 创建。\n\n包含 {n_settings} 项设置及以下频道的字符串覆盖：{channels}。\n\n导入将把这些内容叠加到你当前的设置上，并替换所列频道的 user.ini（系统会先为你当前的 user.ini 文件创建快照，因此可通过“恢复 user.ini”撤销）。是否继续？"
+    },
+    "import_failed_title": {
+      "ht": "",
+      "at": "导入失败"
+    },
+    "import_failed_body": {
+      "ht": "",
+      "at": "无法写入导入的覆盖内容。\n\n{error}\n\n未对任何设置进行更改。"
+    },
+    "import_done_title": {
+      "ht": "",
+      "at": "设置已导入"
+    },
+    "import_done_body_restored": {
+      "ht": "",
+      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n你的《星际公民》目录已从备份中恢复：\n{root}\n\nSCXtool 需要重启以加载你导入的设置。重启后，它将提示你重新生成并应用增强内容。"
+    },
+    "import_done_body_detected": {
+      "ht": "",
+      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n备份中的《星际公民》目录在本机不存在，因此已自动检测为：\n{root}\n\nSCXtool 需要重启以加载你导入的设置。重启后，它将提示你重新生成并应用增强内容。"
+    },
+    "import_done_body_no_install": {
+      "ht": "",
+      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n未在本机找到《星际公民》安装目录——请在重启后于“配置”标签页中设置。\n\nSCXtool 需要重启以加载你导入的设置。"
+    }
+  },
+  "scx": {
+    "yes": {
+      "ht": "",
+      "at": "是"
+    },
+    "no": {
+      "ht": "",
+      "at": "否"
+    },
+    "ok": {
+      "ht": "",
+      "at": "确定"
+    },
+    "cancel": {
+      "ht": "",
+      "at": "取消"
+    },
+    "cancelling": {
+      "ht": "",
+      "at": "正在取消…"
+    },
+    "later": {
+      "ht": "",
+      "at": "稍后"
+    },
+    "applying": {
+      "ht": "",
+      "at": "正在应用到游戏…"
+    },
+    "channel_label": {
+      "ht": "",
+      "at": "频道："
+    },
+    "not_installed": {
+      "ht": "",
+      "at": "未安装"
+    },
+    "detecting_install": {
+      "ht": "",
+      "at": "正在查找 Star Citizen…"
+    },
+    "no_install_found": {
+      "ht": "",
+      "at": "在此电脑的常用位置未找到 Star Citizen 安装。请在配置页面选择包含 LIVE 或 PTU 文件夹的文件夹。"
+    },
+    "not_an_install": {
+      "ht": "",
+      "at": "{path} 看起来不是 Star Citizen 安装：其中没有 LIVE、PTU、EPTU、HOTFIX 或 TECH-PREVIEW 文件夹。"
+    },
+    "generate_missing_body": {
+      "ht": "",
+      "at": "此频道和语言缺少 {count} 个已启用的增强文件。现在从 Data.p4k 生成吗？"
+    },
+    "generate_now": {
+      "ht": "",
+      "at": "立即生成"
+    },
+    "reloading_extracted": {
+      "ht": "",
+      "at": "正在使用提取的 base.ini 重新加载…"
+    },
+    "footer_counts": {
+      "ht": "",
+      "at": "{total} 条字符串 · {modified} 条已修改 · {enhanced} 条已增强"
+    },
+    "tab_explorer": {
+      "ht": "",
+      "at": "P4K 浏览器"
+    },
+    "tagline": {
+      "ht": "",
+      "at": "STAR CITIZEN 本地化工具包"
+    },
+    "no_backups": {
+      "ht": "",
+      "at": "还没有备份：每次应用到游戏时都会创建一个。"
+    },
+    "restore": {
+      "ht": "",
+      "at": "恢复"
+    },
+    "close": {
+      "ht": "",
+      "at": "关闭"
+    },
+    "import_btn": {
+      "ht": "",
+      "at": "导入"
+    },
+    "open_btn": {
+      "ht": "",
+      "at": "打开"
+    },
+    "detect_btn": {
+      "ht": "",
+      "at": "检测"
+    },
+    "detect_tooltip": {
+      "ht": "",
+      "at": "在此电脑的磁盘中查找由 RSI Launcher 维护的 Star Citizen 安装。"
+    },
+    "p4k_status_fresh": {
+      "ht": "",
+      "at": "已找到 Data.p4k  |  base.ini 是最新的"
+    },
+    "p4k_status_stale": {
+      "ht": "",
+      "at": "已找到 Data.p4k  |  base.ini 比游戏旧：请重新提取"
+    },
+    "data_group": {
+      "ht": "",
+      "at": "应用数据"
+    },
+    "data_desc": {
+      "ht": "",
+      "at": "用于存放 user.ini、字符串缓存、增强 INI 和备份的文件夹。请不要放在与 OneDrive 同步的“文档”中。DataForge 缓存（约 1.4 GB）有自己的文件夹。"
+    },
+    "dataforge_moved_body": {
+      "ht": "",
+      "at": "DataForge 缓存文件夹已更改。现在把 DataForge 提取到新文件夹吗？在此之前，生成增强内容时会先提取它。"
+    },
+    "favorite_prefix_label": {
+      "ht": "",
+      "at": "收藏前缀："
+    },
+    "favorite_prefix_tooltip": {
+      "ht": "",
+      "at": "加在收藏舰船名称前的字符，使收藏在游戏中排在最前。更改后会为所有收藏重新加前缀。"
+    },
+    "import_summary": {
+      "ht": "",
+      "at": "将添加 {added} 个新键，并跳过 {excluded} 个不在 base.ini 中的键。{conflicts} 个键在你的 user.ini 中已有不同的值：请逐个选择要保留的内容。"
+    },
+    "category_generated": {
+      "ht": "",
+      "at": "已为此频道和语言生成"
+    },
+    "category_missing": {
+      "ht": "",
+      "at": "尚未生成：点击“生成增强内容”"
+    },
+    "tag_cat_components": {
+      "ht": "",
+      "at": "组件"
+    },
+    "tag_cat_missiles": {
+      "ht": "",
+      "at": "导弹"
+    },
+    "tag_cat_ship_weapons": {
+      "ht": "",
+      "at": "舰船武器"
+    },
+    "tag_cat_commodities": {
+      "ht": "",
+      "at": "商品"
+    },
+    "tag_cat_mission_titles": {
+      "ht": "",
+      "at": "任务标题"
+    },
+    "copy_all": {
+      "ht": "",
+      "at": "全部复制"
+    },
+    "browse": {
+      "ht": "",
+      "at": "浏览…"
+    },
+    "explorer_title": {
+      "ht": "",
+      "at": "P4K 浏览器"
+    },
+    "explorer_open_channel": {
+      "ht": "",
+      "at": "打开 Data.p4k"
+    },
+    "explorer_open_channel_tip": {
+      "ht": "",
+      "at": "打开所选频道的归档：\n{path}"
+    },
+    "explorer_open_other": {
+      "ht": "",
+      "at": "打开其他归档…"
+    },
+    "explorer_load_forge": {
+      "ht": "",
+      "at": "浏览 DataForge 记录"
+    },
+    "explorer_forge_loaded": {
+      "ht": "",
+      "at": "已加载 DataForge 记录"
+    },
+    "explorer_load_forge_tip": {
+      "ht": "",
+      "at": "读取游戏数据库（Game2.dcb），并在其旁边的虚拟文件夹中以 XML 列出每条记录。"
+    },
+    "explorer_export_gamedata": {
+      "ht": "",
+      "at": "导出游戏数据…"
+    },
+    "explorer_export_gamedata_tip": {
+      "ht": "",
+      "at": "根据归档中的游戏数据库写出 game_data.json（舰船、物品、商品等）。"
+    },
+    "explorer_not_open": {
+      "ht": "",
+      "at": "未打开归档"
+    },
+    "explorer_empty": {
+      "ht": "",
+      "at": "打开一个 Data.p4k 以浏览其中的文件。所选频道已安装时，其归档会自动打开。"
+    },
+    "explorer_no_archive": {
+      "ht": "",
+      "at": "在以下位置未找到归档：\n{path}\n\n请在配置页面设置 Star Citizen 文件夹，或打开其他归档。"
+    },
+    "explorer_opening": {
+      "ht": "",
+      "at": "正在打开归档"
+    },
+    "explorer_reading_directory": {
+      "ht": "",
+      "at": "正在读取归档的文件列表…"
+    },
+    "explorer_building_tree": {
+      "ht": "",
+      "at": "正在构建文件夹树…"
+    },
+    "explorer_open_failed": {
+      "ht": "",
+      "at": "无法打开归档"
+    },
+    "explorer_no_dcb": {
+      "ht": "",
+      "at": "此归档中没有 DataForge 数据库（Data/Game2.dcb）。"
+    },
+    "explorer_loading_forge": {
+      "ht": "",
+      "at": "正在加载 DataForge"
+    },
+    "explorer_reading_dcb": {
+      "ht": "",
+      "at": "正在读取 {name}…"
+    },
+    "explorer_forge_failed": {
+      "ht": "",
+      "at": "无法读取 DataForge 数据库"
+    },
+    "explorer_summary": {
+      "ht": "",
+      "at": "{entries} 个文件 · {size}"
+    },
+    "explorer_summary_records": {
+      "ht": "",
+      "at": "{count} 条记录"
+    },
+    "explorer_search_placeholder": {
+      "ht": "",
+      "at": "搜索路径（文本，或 *.dcb、Data/*/global.ini 之类的模式）"
+    },
+    "explorer_clear_search": {
+      "ht": "",
+      "at": "清除"
+    },
+    "explorer_searching": {
+      "ht": "",
+      "at": "正在搜索…"
+    },
+    "explorer_results": {
+      "ht": "",
+      "at": "{count} 个匹配"
+    },
+    "explorer_results_capped": {
+      "ht": "",
+      "at": "{count} 个匹配（显示前 {shown} 个）"
+    },
+    "explorer_reveal": {
+      "ht": "",
+      "at": "在树中显示"
+    },
+    "explorer_col_name": {
+      "ht": "",
+      "at": "名称"
+    },
+    "explorer_col_size": {
+      "ht": "",
+      "at": "大小"
+    },
+    "explorer_col_packed": {
+      "ht": "",
+      "at": "压缩后"
+    },
+    "explorer_col_method": {
+      "ht": "",
+      "at": "方式"
+    },
+    "explorer_files_count": {
+      "ht": "",
+      "at": "{count} 个文件"
+    },
+    "explorer_record": {
+      "ht": "",
+      "at": "DataForge 记录"
+    },
+    "explorer_encrypted": {
+      "ht": "",
+      "at": "已加密"
+    },
+    "explorer_info_size": {
+      "ht": "",
+      "at": "{size}（{bytes} 字节）"
+    },
+    "explorer_info_packed": {
+      "ht": "",
+      "at": "压缩后 {size}"
+    },
+    "explorer_folder_info": {
+      "ht": "",
+      "at": "{files} 个文件 · {size}（压缩后 {packed}）"
+    },
+    "explorer_record_info": {
+      "ht": "",
+      "at": "记录 {name} · {type}"
+    },
+    "explorer_record_empty": {
+      "ht": "",
+      "at": "此记录没有内容；unforge 不会为它写出文件。"
+    },
+    "explorer_preview_none": {
+      "ht": "",
+      "at": "选择一个文件进行预览"
+    },
+    "explorer_preview_loading": {
+      "ht": "",
+      "at": "正在加载预览…"
+    },
+    "explorer_preview_cryxml": {
+      "ht": "",
+      "at": "CryXML 以 XML 显示"
+    },
+    "explorer_preview_truncated": {
+      "ht": "",
+      "at": "显示前 {count} 个字符"
+    },
+    "explorer_preview_hex_partial": {
+      "ht": "",
+      "at": "显示前 {shown}"
+    },
+    "explorer_pointer_depth": {
+      "ht": "",
+      "at": "指针深度："
+    },
+    "explorer_reference_depth": {
+      "ht": "",
+      "at": "引用深度："
+    },
+    "explorer_depth_tip": {
+      "ht": "",
+      "at": "记录沿指针和引用追踪其他记录的深度。unforge 的默认值为 100 和 1。"
+    },
+    "explorer_copy_path": {
+      "ht": "",
+      "at": "复制路径"
+    },
+    "explorer_extract_selected": {
+      "ht": "",
+      "at": "提取所选项…"
+    },
+    "explorer_extract_title": {
+      "ht": "",
+      "at": "提取文件"
+    },
+    "explorer_extract_count": {
+      "ht": "",
+      "at": "已选择 {count} 项（文件夹包括其下的所有内容）。"
+    },
+    "explorer_extract_output": {
+      "ht": "",
+      "at": "输出文件夹："
+    },
+    "explorer_convert_cryxml": {
+      "ht": "",
+      "at": "将 CryXML 转换为可读的 XML"
+    },
+    "explorer_convert_cryxml_tip": {
+      "ht": "",
+      "at": "二进制 CryXML 文件会像 unp4k 的 unforge 一样写成文本 XML。"
+    },
+    "explorer_skip_existing": {
+      "ht": "",
+      "at": "跳过已存在的文件"
+    },
+    "explorer_extract_go": {
+      "ht": "",
+      "at": "提取"
+    },
+    "explorer_extract_nothing": {
+      "ht": "",
+      "at": "没有可提取的内容：所选项中没有文件。"
+    },
+    "explorer_extracting_files": {
+      "ht": "",
+      "at": "正在提取文件…"
+    },
+    "explorer_extracting_records": {
+      "ht": "",
+      "at": "正在写入记录…"
+    },
+    "explorer_extract_cancelled": {
+      "ht": "",
+      "at": "已取消提取。"
+    },
+    "explorer_extract_done": {
+      "ht": "",
+      "at": "已将 {count} 个文件（{size}）提取到：\n{path}"
+    },
+    "explorer_extract_skipped": {
+      "ht": "",
+      "at": "{count} 个已存在，已跳过。"
+    },
+    "explorer_extract_failures": {
+      "ht": "",
+      "at": "{count} 个无法提取；请查看详细信息。"
+    },
+    "explorer_gamedata_title": {
+      "ht": "",
+      "at": "导出游戏数据"
+    },
+    "explorer_gamedata_desc": {
+      "ht": "",
+      "at": "根据归档的 DataForge 数据库写出 game_data.json：舰船、载具、物品、商品、任务等。本地化文件用于解析显示名称；较早的 game_data.json 可以补充数据库中缺少的载具物理数据。"
+    },
+    "explorer_gamedata_channel": {
+      "ht": "",
+      "at": "频道："
+    },
+    "explorer_gamedata_base": {
+      "ht": "",
+      "at": "本地化（global.ini）："
+    },
+    "explorer_gamedata_base_none": {
+      "ht": "",
+      "at": "无：使用可读的内部名称"
+    },
+    "explorer_gamedata_overlay": {
+      "ht": "",
+      "at": "较早的 game_data.json："
+    },
+    "explorer_gamedata_overlay_none": {
+      "ht": "",
+      "at": "可选"
+    },
+    "explorer_gamedata_output": {
+      "ht": "",
+      "at": "输出文件："
+    },
+    "explorer_gamedata_go": {
+      "ht": "",
+      "at": "导出"
+    },
+    "explorer_gamedata_done": {
+      "ht": "",
+      "at": "游戏数据已写入：\n{path}"
+    },
+    "update_check_disabled": {
+      "ht": "",
+      "at": "此版本未配置更新来源。请在项目的发布页面查看新版本。"
+    }
+  },
+  "missions": {
+    "title": {
+      "ht": "",
+      "at": "任务"
+    },
+    "desc": {
+      "ht": "",
+      "at": "游戏文件中的每个任务和合同：内容、发布者、以 aUEC、声望和蓝图计的报酬，以及可能把你派往的地点。游戏在提供任务时才会选定具体地点，并计算部分报酬。"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "搜索标题、发布者、描述、地点、蓝图和派系..."
+    },
+    "facet_any": {
+      "ht": "",
+      "at": "任意"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "类型："
+    },
+    "system_label": {
+      "ht": "",
+      "at": "星系："
+    },
+    "payout_label": {
+      "ht": "",
+      "at": "报酬："
+    },
+    "payout_fixed_filter": {
+      "ht": "",
+      "at": "固定金额"
+    },
+    "payout_calculated_filter": {
+      "ht": "",
+      "at": "由游戏决定"
+    },
+    "sort_label": {
+      "ht": "",
+      "at": "排序："
+    },
+    "sort_title": {
+      "ht": "",
+      "at": "标题"
+    },
+    "sort_payout_high": {
+      "ht": "",
+      "at": "报酬最高"
+    },
+    "sort_payout_low": {
+      "ht": "",
+      "at": "报酬最低"
+    },
+    "count": {
+      "ht": "",
+      "at": "{shown} / {total} 个任务"
+    },
+    "loading": {
+      "ht": "",
+      "at": "正在加载任务"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "任务列表从已提取的游戏数据中读取，但这些数据尚未就绪。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "任务列表未加载。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "加载任务"
+    },
+    "no_places": {
+      "ht": "",
+      "at": "你的游戏数据是在加入任务地点之前提取的。请重新提取，以查看任务可能把你派往何处。"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "提取游戏数据"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "没有符合这些筛选条件的任务。"
+    },
+    "select_hint": {
+      "ht": "",
+      "at": "选择一个任务以查看详细信息。"
+    },
+    "giver_label": {
+      "ht": "",
+      "at": "发布者"
+    },
+    "type_label": {
+      "ht": "",
+      "at": "类型"
+    },
+    "systems_label": {
+      "ht": "",
+      "at": "星系"
+    },
+    "buy_in_label": {
+      "ht": "",
+      "at": "押金"
+    },
+    "difficulty_label": {
+      "ht": "",
+      "at": "难度"
+    },
+    "payout_amount": {
+      "ht": "",
+      "at": "{amount} {currency}"
+    },
+    "payout_range": {
+      "ht": "",
+      "at": "{min} - {max} {currency}"
+    },
+    "payout_up_to": {
+      "ht": "",
+      "at": "最多 {max} {currency}"
+    },
+    "payout_calculated": {
+      "ht": "",
+      "at": "由游戏决定"
+    },
+    "payout_calculated_note": {
+      "ht": "",
+      "at": "游戏在提供合同时，会根据难度和路线计算这笔报酬。金额不在游戏文件中。"
+    },
+    "payout_none": {
+      "ht": "",
+      "at": "无"
+    },
+    "description_label": {
+      "ht": "",
+      "at": "描述"
+    },
+    "variants_note": {
+      "ht": "",
+      "at": "游戏会从这段文本的 {count} 个版本中选择一个。"
+    },
+    "locations_label": {
+      "ht": "",
+      "at": "可能的地点"
+    },
+    "locations_note": {
+      "ht": "",
+      "at": "此任务的地点搜索可能匹配到的所有地点。游戏在提供任务时会选择一个，并可能根据你所在的位置缩小范围。"
+    },
+    "no_locations": {
+      "ht": "",
+      "at": "游戏文件中没有地点。"
+    },
+    "slot_heading": {
+      "ht": "",
+      "at": "{label}（{count}）"
+    },
+    "slot_runtime": {
+      "ht": "",
+      "at": "没有固定地点：游戏在提供任务时会选择一个带有 {tags} 标签的地点。"
+    },
+    "slot_more": {
+      "ht": "",
+      "at": "...以及另外 {count} 个"
+    },
+    "source_contract": {
+      "ht": "",
+      "at": "合同"
+    },
+    "source_broker": {
+      "ht": "",
+      "at": "任务"
+    },
+    "record_label": {
+      "ht": "",
+      "at": "游戏记录：{record}"
+    },
+    "payout_field": {
+      "ht": "",
+      "at": "报酬"
+    },
+    "blueprints_only": {
+      "ht": "",
+      "at": "仅蓝图奖励"
+    },
+    "bp_badge": {
+      "ht": "",
+      "at": "BP"
+    },
+    "requires_label": {
+      "ht": "",
+      "at": "需要"
+    },
+    "rewards_label": {
+      "ht": "",
+      "at": "奖励"
+    },
+    "rep_success": {
+      "ht": "",
+      "at": "成功时的声望"
+    },
+    "rep_failure": {
+      "ht": "",
+      "at": "失败或放弃时的声望"
+    },
+    "blueprint_pool": {
+      "ht": "",
+      "at": "蓝图（{chance}）"
+    },
+    "blueprint_pool_label": {
+      "ht": "",
+      "at": "{label} 蓝图（{chance}）"
+    },
+    "chance": {
+      "ht": "",
+      "at": "{percent}% 几率获得一个"
+    },
+    "chance_guaranteed": {
+      "ht": "",
+      "at": "必得一个"
+    }
+  },
+  "loadout": {
+    "title": {
+      "ht": "",
+      "at": "舰船配装"
+    },
+    "desc": {
+      "ht": "",
+      "at": "根据你的游戏数据列出每艘舰船的出厂配装、各项合计，以及每个槽位可装配的物品。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "游戏数据尚未提取。请提取后查看舰船。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "舰船列表未加载。"
+    },
+    "no_vehicles": {
+      "ht": "",
+      "at": "这些游戏数据是在加入舰船配装之前提取的。请重新提取，以读取舰船的挂点。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "加载舰船"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "提取游戏数据"
+    },
+    "loading": {
+      "ht": "",
+      "at": "正在加载舰船…"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "查找舰船…"
     },
     "reset_btn": {
       "ht": "",
+      "at": "恢复出厂配装"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "恢复舰船的出厂配装"
+    },
+    "modified": {
+      "ht": "",
+      "at": "已修改"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "没有已保存的配装"
+    },
+    "load_saved_btn": {
+      "ht": "",
+      "at": "加载"
+    },
+    "delete_saved_btn": {
+      "ht": "",
+      "at": "删除"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "配装名称"
+    },
+    "saved_btn": {
+      "ht": "",
+      "at": "已保存（{count}）"
+    },
+    "grade": {
+      "ht": "",
+      "at": "{grade} 级"
+    },
+    "tab_ship": {
+      "ht": "",
+      "at": "舰船"
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "保存"
+    },
+    "ground": {
+      "ht": "",
+      "at": "地面载具"
+    },
+    "crew": {
+      "ht": "",
+      "at": "{n} 名乘员"
+    },
+    "dimensions": {
+      "ht": "",
+      "at": "长 × 宽 × 高"
+    },
+    "hull_mass": {
+      "ht": "",
+      "at": "船体质量"
+    },
+    "loaded_mass": {
+      "ht": "",
+      "at": "含物品质量"
+    },
+    "hull_hp": {
+      "ht": "",
+      "at": "船体 HP"
+    },
+    "vital_hp": {
+      "ht": "",
+      "at": "船体要害 HP（{count} 个部位）"
+    },
+    "damage": {
+      "ht": "",
+      "at": "伤害"
+    },
+    "alpha": {
+      "ht": "",
+      "at": "单发"
+    },
+    "sustained_dps": {
+      "ht": "",
+      "at": "持续 DPS"
+    },
+    "burst_dps": {
+      "ht": "",
+      "at": "爆发 DPS"
+    },
+    "group_line": {
+      "ht": "",
+      "at": "{group}（{guns} 门炮）：单发 · 持续 · 爆发"
+    },
+    "group_pilot": {
+      "ht": "",
+      "at": "驾驶员"
+    },
+    "group_manned": {
+      "ht": "",
+      "at": "有人炮塔"
+    },
+    "group_remote": {
+      "ht": "",
+      "at": "遥控炮塔"
+    },
+    "group_pds": {
+      "ht": "",
+      "at": "点防御"
+    },
+    "missiles": {
+      "ht": "",
+      "at": "导弹"
+    },
+    "bombs": {
+      "ht": "",
+      "at": "炸弹"
+    },
+    "burst_by_type": {
+      "ht": "",
+      "at": "按类型的爆发 DPS"
+    },
+    "defense": {
+      "ht": "",
+      "at": "防御"
+    },
+    "shield_hp": {
+      "ht": "",
+      "at": "护盾 HP"
+    },
+    "shield_regen": {
+      "ht": "",
+      "at": "回复 HP/秒"
+    },
+    "armor_hp": {
+      "ht": "",
+      "at": "装甲 HP"
+    },
+    "type_physical": {
+      "ht": "",
+      "at": "物理"
+    },
+    "type_energy": {
+      "ht": "",
+      "at": "能量"
+    },
+    "type_distortion": {
+      "ht": "",
+      "at": "扭曲"
+    },
+    "shield_resistance": {
+      "ht": "",
+      "at": "护盾抗性"
+    },
+    "shield_absorption": {
+      "ht": "",
+      "at": "护盾吸收"
+    },
+    "armor_deflection": {
+      "ht": "",
+      "at": "装甲偏转"
+    },
+    "armor_reduction": {
+      "ht": "",
+      "at": "装甲减伤"
+    },
+    "signatures": {
+      "ht": "",
+      "at": "装甲信号"
+    },
+    "countermeasures": {
+      "ht": "",
+      "at": "反制措施"
+    },
+    "countermeasures_value": {
+      "ht": "",
+      "at": "{decoys} 诱饵 · {noise} 干扰"
+    },
+    "power": {
+      "ht": "",
+      "at": "电力"
+    },
+    "scm": {
+      "ht": "",
+      "at": "SCM"
+    },
+    "nav": {
+      "ht": "",
+      "at": "NAV"
+    },
+    "auto_power": {
+      "ht": "",
+      "at": "自动"
+    },
+    "auto_power_tip": {
+      "ht": "",
+      "at": "按游戏默认方式分配电力"
+    },
+    "pips_used": {
+      "ht": "",
+      "at": "已用能量格"
+    },
+    "coolant": {
+      "ht": "",
+      "at": "冷却"
+    },
+    "weapon_power": {
+      "ht": "",
+      "at": "武器电力"
+    },
+    "signature_estimate": {
+      "ht": "",
+      "at": "信号（估算）"
+    },
+    "power_note": {
+      "ht": "",
+      "at": "每个组件的电力范围和输出来自游戏。总计如何组合（冷却、信号）是本应用的估算。"
+    },
+    "power_weapons": {
+      "ht": "",
+      "at": "武器"
+    },
+    "power_flight": {
+      "ht": "",
+      "at": "引擎"
+    },
+    "power_shield": {
+      "ht": "",
+      "at": "护盾"
+    },
+    "power_quantum": {
+      "ht": "",
+      "at": "量子驱动器"
+    },
+    "power_radar": {
+      "ht": "",
+      "at": "雷达"
+    },
+    "power_lifesupport": {
+      "ht": "",
+      "at": "生命维持"
+    },
+    "power_cooler": {
+      "ht": "",
+      "at": "冷却器"
+    },
+    "power_utility": {
+      "ht": "",
+      "at": "辅助"
+    },
+    "flight": {
+      "ht": "",
+      "at": "飞行"
+    },
+    "scm_speed": {
+      "ht": "",
+      "at": "SCM 速度"
+    },
+    "boost_speed": {
+      "ht": "",
+      "at": "加力 前进 / 后退"
+    },
+    "max_speed": {
+      "ht": "",
+      "at": "最高速度"
+    },
+    "pitch": {
+      "ht": "",
+      "at": "俯仰 °/秒（加力）"
+    },
+    "yaw": {
+      "ht": "",
+      "at": "偏航 °/秒（加力）"
+    },
+    "roll": {
+      "ht": "",
+      "at": "滚转 °/秒（加力）"
+    },
+    "boost_tank_label": {
+      "ht": "",
+      "at": "加力"
+    },
+    "boost_tank": {
+      "ht": "",
+      "at": "{delay} 后 {time} 内充满"
+    },
+    "main_thrust": {
+      "ht": "",
+      "at": "主推力"
+    },
+    "retro_thrust": {
+      "ht": "",
+      "at": "反向推力"
+    },
+    "maneuver_thrust": {
+      "ht": "",
+      "at": "机动推力"
+    },
+    "acceleration": {
+      "ht": "",
+      "at": "前向加速度"
+    },
+    "hydrogen": {
+      "ht": "",
+      "at": "氢燃料"
+    },
+    "quantum_fuel": {
+      "ht": "",
+      "at": "量子燃料"
+    },
+    "quantum": {
+      "ht": "",
+      "at": "量子驱动器"
+    },
+    "qt_speed": {
+      "ht": "",
+      "at": "速度"
+    },
+    "qt_spline": {
+      "ht": "",
+      "at": "样条跳跃速度"
+    },
+    "qt_spool": {
+      "ht": "",
+      "at": "预热"
+    },
+    "qt_cooldown": {
+      "ht": "",
+      "at": "冷却时间"
+    },
+    "qt_accel": {
+      "ht": "",
+      "at": "加速度，阶段 1 / 2"
+    },
+    "qt_fuel": {
+      "ht": "",
+      "at": "燃料消耗"
+    },
+    "qt_range": {
+      "ht": "",
+      "at": "满油航程"
+    },
+    "simulations": {
+      "ht": "",
+      "at": "模拟"
+    },
+    "travel_label": {
+      "ht": "",
+      "at": "量子航行距离"
+    },
+    "versus_label": {
+      "ht": "",
+      "at": "对比"
+    },
+    "versus_pick": {
+      "ht": "",
+      "at": "选择一艘舰船（出厂配装）"
+    },
+    "versus_shields": {
+      "ht": "",
+      "at": "其护盾被击破用时"
+    },
+    "versus_kill": {
+      "ht": "",
+      "at": "其船体要害被摧毁用时"
+    },
+    "versus_deflected": {
+      "ht": "",
+      "at": "被其装甲偏转的武器"
+    },
+    "simulation_note": {
+      "ht": "",
+      "at": "估算：始终命中的持续射击，计入护盾吸收与抗性以及装甲偏转与减伤，不计护盾回复。量子航行时间包括预热。"
+    },
+    "section_armament": {
+      "ht": "",
+      "at": "武装"
+    },
+    "section_ordnance": {
+      "ht": "",
+      "at": "弹药挂载"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "辅助"
+    },
+    "section_shields": {
+      "ht": "",
+      "at": "护盾"
+    },
+    "section_power": {
+      "ht": "",
+      "at": "发电机"
+    },
+    "section_coolers": {
+      "ht": "",
+      "at": "冷却器"
+    },
+    "section_quantum": {
+      "ht": "",
+      "at": "量子驱动器"
+    },
+    "section_lifesupport": {
+      "ht": "",
+      "at": "生命维持"
+    },
+    "section_radar": {
+      "ht": "",
+      "at": "雷达"
+    },
+    "section_countermeasures": {
+      "ht": "",
+      "at": "反制措施"
+    },
+    "section_modules": {
+      "ht": "",
+      "at": "模块"
+    },
+    "section_paint": {
+      "ht": "",
+      "at": "涂装"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "空"
+    },
+    "picker_title": {
+      "ht": "",
+      "at": "装配 {slot}"
+    },
+    "picker_search": {
+      "ht": "",
+      "at": "按名称、制造商或等级筛选…"
+    },
+    "picker_none": {
+      "ht": "",
+      "at": "没有其他物品适合此槽位。"
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "单发"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "射速"
+    },
+    "stat_burst": {
+      "ht": "",
+      "at": "爆发 DPS"
+    },
+    "stat_sustained": {
+      "ht": "",
+      "at": "持续 DPS"
+    },
+    "stat_capacitor": {
+      "ht": "",
+      "at": "电容"
+    },
+    "stat_ammo": {
+      "ht": "",
+      "at": "弹药"
+    },
+    "stat_speed": {
+      "ht": "",
+      "at": "速度"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "射程"
+    },
+    "stat_penetration": {
+      "ht": "",
+      "at": "穿透"
+    },
+    "stat_overheat": {
+      "ht": "",
+      "at": "过热时间 / 恢复时间"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "伤害"
+    },
+    "stat_tracking": {
+      "ht": "",
+      "at": "追踪"
+    },
+    "stat_lock": {
+      "ht": "",
+      "at": "锁定"
+    },
+    "stat_lock_range": {
+      "ht": "",
+      "at": "锁定距离"
+    },
+    "stat_shield_hp": {
+      "ht": "",
+      "at": "HP"
+    },
+    "stat_regen": {
+      "ht": "",
+      "at": "回复"
+    },
+    "stat_delays": {
+      "ht": "",
+      "at": "延迟 受损 / 击破"
+    },
+    "stat_power_output": {
+      "ht": "",
+      "at": "电力输出"
+    },
+    "stat_coolant": {
+      "ht": "",
+      "at": "冷却"
+    },
+    "stat_spool": {
+      "ht": "",
+      "at": "预热"
+    },
+    "stat_cooldown": {
+      "ht": "",
+      "at": "冷却时间"
+    },
+    "stat_qfuel": {
+      "ht": "",
+      "at": "燃料"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "干扰"
+    },
+    "stat_decoys": {
+      "ht": "",
+      "at": "诱饵"
+    },
+    "stat_power": {
+      "ht": "",
+      "at": "电力"
+    },
+    "stat_em": {
+      "ht": "",
+      "at": "EM"
+    },
+    "stat_ir": {
+      "ht": "",
+      "at": "IR"
+    },
+    "picker_item": {
+      "ht": "",
+      "at": "物品"
+    },
+    "picker_sort_hint": {
+      "ht": "",
+      "at": "点击某列以按其排序，从高到低。再次点击则从低到高。"
+    }
+  },
+  "game_settings": {
+    "title": {
+      "ht": "",
+      "at": "游戏设置"
+    },
+    "desc": {
+      "ht": "",
+      "at": "所选频道的所有 Star Citizen 选项：游戏玩法、图形、音频、控制、按键绑定，以及通讯、VR 和头部追踪。更改会保留在这里直到你保存；保存时会先备份游戏的文件。保存前请关闭游戏，因为游戏退出时会重写这些文件。"
+    },
+    "loading": {
+      "ht": "",
+      "at": "正在加载游戏设置"
+    },
+    "extracting": {
+      "ht": "",
+      "at": "正在从 Data.p4k 读取游戏设置定义"
+    },
+    "no_install": {
+      "ht": "",
+      "at": "此频道未设置 Star Citizen 安装。请在配置标签页中选择安装文件夹。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "尚未从 Data.p4k 读取游戏设置定义。"
+    },
+    "load_error": {
+      "ht": "",
+      "at": "无法加载游戏设置：{message}"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "从 Data.p4k 读取"
+    },
+    "reload_btn": {
+      "ht": "",
+      "at": "重新加载"
+    },
+    "running_banner": {
+      "ht": "",
+      "at": "Star Citizen 正在运行。你可以进行更改，但只有在游戏关闭后才能保存，因为游戏退出时会覆盖其设置文件。"
+    },
+    "running_title": {
+      "ht": "",
+      "at": "请先关闭 Star Citizen"
+    },
+    "running_body": {
+      "ht": "",
+      "at": "Star Citizen 正在运行。游戏退出时会重写其设置文件，这会撤销这些更改。请关闭游戏，然后再次保存。"
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "保存到游戏"
+    },
+    "save_count_btn": {
+      "ht": "",
+      "at": "保存到游戏（{count}）"
+    },
+    "save_tip": {
+      "ht": "",
+      "at": "备份当前文件后，为此频道写入 attributes.xml 和 actionmaps.xml。"
+    },
+    "discard_btn": {
+      "ht": "",
+      "at": "放弃更改"
+    },
+    "reset_tab_btn": {
+      "ht": "",
+      "at": "将标签页恢复默认"
+    },
+    "reset_tab_tip": {
+      "ht": "",
+      "at": "将此标签页的每项设置恢复为游戏默认值。保存前不会写入任何内容。"
+    },
+    "reset_device_btn": {
+      "ht": "",
+      "at": "重置设备按键绑定"
+    },
+    "reset_device_tip": {
+      "ht": "",
+      "at": "移除所选设备的所有自定义按键绑定，使游戏默认值生效。保存前不会写入任何内容。"
+    },
+    "reset_tab_confirm": {
+      "ht": "",
+      "at": "将此标签页的每项设置恢复为游戏默认值吗？保存前你仍可放弃此更改。"
+    },
+    "reset_device_confirm": {
+      "ht": "",
+      "at": "移除此设备的所有自定义按键绑定吗？保存前你仍可放弃此更改。"
+    },
+    "reset_confirm_btn": {
+      "ht": "",
       "at": "重置"
     },
-    "notes_label": {
+    "cancel_btn": {
       "ht": "",
-      "at": "补充反馈（可选）："
+      "at": "取消"
     },
-    "notes_placeholder": {
+    "close_btn": {
       "ht": "",
-      "at": "描述任何错误、意外情况或建议..."
+      "at": "关闭"
     },
-    "copied_status": {
+    "backups_btn": {
       "ht": "",
-      "at": "报告已复制到剪贴板。"
+      "at": "备份"
     },
-    "copy_failed_status": {
+    "backups_title": {
       "ht": "",
-      "at": "无法将报告复制到剪贴板。"
+      "at": "游戏设置备份"
     },
-    "reset_status": {
+    "backups_desc": {
       "ht": "",
-      "at": "检查清单已重置。"
+      "at": "每次保存和恢复前都会复制一份 attributes.xml 或 actionmaps.xml。每个文件保留最近 5 份。"
     },
-    "no_webhook_status": {
+    "no_backups": {
       "ht": "",
-      "at": "尚未配置 Discord Webhook。"
+      "at": "还没有备份。"
     },
-    "sending_status": {
+    "restore_btn": {
       "ht": "",
-      "at": "正在将报告发送到 Discord..."
+      "at": "恢复"
+    },
+    "restored": {
+      "ht": "",
+      "at": "已从备份恢复游戏设置。"
+    },
+    "open_folder_btn": {
+      "ht": "",
+      "at": "打开配置文件夹"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "搜索设置、按键绑定和控制台变量"
+    },
+    "modified_only": {
+      "ht": "",
+      "at": "仅已更改"
+    },
+    "device_label": {
+      "ht": "",
+      "at": "设备"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "类别"
+    },
+    "all_categories": {
+      "ht": "",
+      "at": "所有类别"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "没有匹配项。"
+    },
+    "on": {
+      "ht": "",
+      "at": "开"
+    },
+    "off": {
+      "ht": "",
+      "at": "关"
+    },
+    "default_value": {
+      "ht": "",
+      "at": "默认：{value}"
+    },
+    "unknown_value": {
+      "ht": "",
+      "at": "值 {value}"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "恢复为游戏默认值"
+    },
+    "pending_tip": {
+      "ht": "",
+      "at": "已在此处更改，尚未保存到游戏"
+    },
+    "modified_tip": {
+      "ht": "",
+      "at": "与游戏默认值不同"
+    },
+    "restart_tip": {
+      "ht": "",
+      "at": "重启游戏后生效。"
+    },
+    "saved": {
+      "ht": "",
+      "at": "游戏设置已保存。"
+    },
+    "save_failed_title": {
+      "ht": "",
+      "at": "无法保存游戏设置"
+    },
+    "verify_failed": {
+      "ht": "",
+      "at": "{path} 回读的内容与写入的不一致。"
+    },
+    "discarded_title": {
+      "ht": "",
+      "at": "已放弃未保存的游戏设置"
+    },
+    "discarded_body": {
+      "ht": "",
+      "at": "频道、安装或数据文件夹已更改，因此先前未保存的游戏设置更改已被放弃。"
+    },
+    "unbound": {
+      "ht": "",
+      "at": "未绑定"
+    },
+    "conflict": {
+      "ht": "",
+      "at": "也绑定到：{actions}"
+    },
+    "bind_btn": {
+      "ht": "",
+      "at": "绑定…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "清除"
+    },
+    "unbind_btn": {
+      "ht": "",
+      "at": "解除绑定"
+    },
+    "apply_bind_btn": {
+      "ht": "",
+      "at": "应用"
+    },
+    "capture_keyboard": {
+      "ht": "",
+      "at": "按下一个键或组合键。要添加修饰键，请先按住 Shift、Ctrl 或 Alt。"
+    },
+    "capture_mouse": {
+      "ht": "",
+      "at": "在框内点击鼠标按键或滚动滚轮。按住 Shift、Ctrl 或 Alt 可添加修饰键。"
+    },
+    "capture_list": {
+      "ht": "",
+      "at": "选择或输入输入项，例如 button3、x、rotz 或 hat1_up。"
+    },
+    "capture_waiting": {
+      "ht": "",
+      "at": "等待输入…"
+    },
+    "activation_mode": {
+      "ht": "",
+      "at": "激活方式"
+    },
+    "activation_default": {
+      "ht": "",
+      "at": "操作默认"
+    },
+    "taps": {
+      "ht": "",
+      "at": "点按次数"
+    },
+    "invert": {
+      "ht": "",
+      "at": "反转"
+    },
+    "exponent": {
+      "ht": "",
+      "at": "曲线指数"
+    },
+    "has_curve": {
+      "ht": "",
+      "at": "自定义曲线"
+    },
+    "axes_heading": {
+      "ht": "",
+      "at": "轴死区"
+    },
+    "deadzone": {
+      "ht": "",
+      "at": "死区"
+    },
+    "saturation": {
+      "ht": "",
+      "at": "饱和度"
+    },
+    "input_devices_desc": {
+      "ht": "",
+      "at": "来自游戏控制菜单的反转和响应曲线，按设备保存在 actionmaps.xml 中。死区适用于所选摇杆。"
+    },
+    "devices": {
+      "keyboard": {
+        "ht": "",
+        "at": "键盘"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "鼠标"
+      },
+      "gamepad": {
+        "ht": "",
+        "at": "手柄"
+      },
+      "mouse_keyboard": {
+        "ht": "",
+        "at": "鼠标和键盘"
+      },
+      "joystick": {
+        "ht": "",
+        "at": "摇杆 {n}"
+      }
+    },
+    "choices": {
+      "from_preset": {
+        "ht": "",
+        "at": "跟随画质预设"
+      }
+    },
+    "sections": {
+      "other": {
+        "ht": "",
+        "at": "其他设置"
+      },
+      "general": {
+        "ht": "",
+        "at": "常规"
+      },
+      "subtitles": {
+        "ht": "",
+        "at": "字幕"
+      },
+      "on_foot": {
+        "ht": "",
+        "at": "步行"
+      },
+      "flight_defaults": {
+        "ht": "",
+        "at": "载具默认"
+      },
+      "flight_input": {
+        "ht": "",
+        "at": "飞行输入"
+      },
+      "hud": {
+        "ht": "",
+        "at": "载具 HUD"
+      },
+      "weapons": {
+        "ht": "",
+        "at": "载具武器"
+      },
+      "vjoy": {
+        "ht": "",
+        "at": "VJoy"
+      },
+      "esp": {
+        "ht": "",
+        "at": "E.S.P. 与炮塔"
+      },
+      "tools": {
+        "ht": "",
+        "at": "打捞与牵引光束"
+      },
+      "targeting": {
+        "ht": "",
+        "at": "瞄准锁定"
+      },
+      "look_ahead": {
+        "ht": "",
+        "at": "前视"
+      },
+      "camera": {
+        "ht": "",
+        "at": "镜头"
+      },
+      "social": {
+        "ht": "",
+        "at": "社交"
+      },
+      "scanning": {
+        "ht": "",
+        "at": "扫描与辐射"
+      },
+      "display": {
+        "ht": "",
+        "at": "显示"
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "超分辨率"
+      },
+      "hdr": {
+        "ht": "",
+        "at": "HDR"
+      },
+      "quality": {
+        "ht": "",
+        "at": "画质"
+      },
+      "image": {
+        "ht": "",
+        "at": "图像与视野"
+      },
+      "volume": {
+        "ht": "",
+        "at": "音量"
+      },
+      "output": {
+        "ht": "",
+        "at": "输出"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "鼠标"
+      },
+      "controller": {
+        "ht": "",
+        "at": "控制器"
+      },
+      "input_devices": {
+        "ht": "",
+        "at": "输入设备"
+      },
+      "vr": {
+        "ht": "",
+        "at": "VR（实验性）"
+      },
+      "head_tracking": {
+        "ht": "",
+        "at": "头部追踪"
+      },
+      "voice": {
+        "ht": "",
+        "at": "语音与麦克风"
+      },
+      "foip": {
+        "ht": "",
+        "at": "FOIP 与 Faceware"
+      },
+      "tobii": {
+        "ht": "",
+        "at": "Tobii"
+      }
+    },
+    "labels": {
+      "width": {
+        "ht": "",
+        "at": "分辨率宽度"
+      },
+      "height": {
+        "ht": "",
+        "at": "分辨率高度"
+      },
+      "controller_sensitivity": {
+        "ht": "",
+        "at": "控制器灵敏度"
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "瞄准辅助"
+      },
+      "proximity_assist_landing": {
+        "ht": "",
+        "at": "默认 - 飞行 - 降落接近辅助 开"
+      },
+      "stability": {
+        "ht": "",
+        "at": "默认 - 飞行 - 稳定辅助 开"
+      },
+      "ifcs_core": {
+        "ht": "",
+        "at": "默认 - 飞行 - IFCS 核心功能 开"
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "视野 - 社交"
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "视野 - 战斗"
+      },
+      "ads_padlock": {
+        "ht": "",
+        "at": "前视 - 开镜瞄准启用视线锁定"
+      }
+    },
+    "info": {
+      "mode_label": {
+        "ht": "",
+        "at": "详细信息"
+      },
+      "mode_popup": {
+        "ht": "",
+        "at": "信息图标"
+      },
+      "mode_sidebar": {
+        "ht": "",
+        "at": "侧边面板"
+      },
+      "mode_tip": {
+        "ht": "",
+        "at": "详细信息的显示位置：悬停在每项旁边的 (i) 图标上时的弹出窗口，或列表旁的面板。"
+      },
+      "empty": {
+        "ht": "",
+        "at": "将鼠标悬停在某项设置上，即可在此查看其详细信息。"
+      },
+      "no_description": {
+        "ht": "",
+        "at": "游戏没有为此提供说明。"
+      },
+      "current": {
+        "ht": "",
+        "at": "当前"
+      },
+      "default": {
+        "ht": "",
+        "at": "默认"
+      },
+      "range": {
+        "ht": "",
+        "at": "范围"
+      },
+      "range_value": {
+        "ht": "",
+        "at": "{min} 至 {max}"
+      },
+      "options": {
+        "ht": "",
+        "at": "选项"
+      },
+      "attribute": {
+        "ht": "",
+        "at": "保存为"
+      },
+      "cvar": {
+        "ht": "",
+        "at": "控制台变量"
+      },
+      "group": {
+        "ht": "",
+        "at": "选项组"
+      },
+      "invert_cvar": {
+        "ht": "",
+        "at": "反转变量"
+      },
+      "input": {
+        "ht": "",
+        "at": "输入"
+      },
+      "option_desc": {
+        "ht": "",
+        "at": "反转会颠倒此输入的方向。指数决定响应方式：大于 1 时，小幅移动作用较小，响应在行程末端逐渐增强；小于 1 时，小幅移动作用较大。"
+      },
+      "axis_desc": {
+        "ht": "",
+        "at": "死区是轴需要移动多远游戏才开始响应。饱和度是轴在行程的哪个位置达到最大输出。"
+      },
+      "has_curve": {
+        "ht": "",
+        "at": "有在游戏中设置的自定义响应曲线。"
+      }
+    },
+    "descriptions": {
+      "enable_cinematic_camera": {
+        "ht": "",
+        "at": "允许游戏在特定时刻短暂切换到电影化镜头角度。"
+      },
+      "control_hints_enabled": {
+        "ht": "",
+        "at": "在屏幕角落显示你当前可用的操作列表，会随你的动作变化。"
+      },
+      "vibration": {
+        "ht": "",
+        "at": "允许手柄或其他控制器振动。"
+      },
+      "camera_spring_movement": {
+        "ht": "",
+        "at": "让镜头稍微滞后于你的动作并弹回，而不是始终固定。"
+      },
+      "show_hints": {
+        "ht": "",
+        "at": "在你初次接触游戏功能时弹出提示进行说明。"
+      },
+      "ship_entry_labels_enabled": {
+        "ht": "",
+        "at": "靠近舰船时，标注其出入口，如舱门、坡道、梯子和电梯。"
+      },
+      "report_crime_if_ignoring": {
+        "ht": "",
+        "at": "当有人对你犯罪时，游戏会询问是否举报。开启后，忽略该通知会自动举报。"
+      },
+      "text_input_repeat_delay": {
+        "ht": "",
+        "at": "在文本框中按住一个键多久后开始重复输入，单位为秒。"
+      },
+      "text_input_repeat_rate": {
+        "ht": "",
+        "at": "在文本框中按住的键每秒重复的次数。"
+      },
+      "star_map_zoom_speed": {
+        "ht": "",
+        "at": "星图缩放的速度。"
+      },
+      "subtitles_enabled": {
+        "ht": "",
+        "at": "为语音对话显示字幕。"
+      },
+      "contextual_dialog_subtitles": {
+        "ht": "",
+        "at": "不只为你参与的对话，也为周围的随机对话（如 NPC 闲聊）显示字幕。"
+      },
+      "cockpit_audio_subtitles": {
+        "ht": "",
+        "at": "为舰船电脑语音和其他驾驶舱广播显示字幕。"
+      },
+      "sprint_toggle": {
+        "ht": "",
+        "at": "按一次冲刺即可开始或停止冲刺，无需按住按键。"
+      },
+      "crouch_toggle": {
+        "ht": "",
+        "at": "按一次蹲下即可蹲下或站起，无需按住按键。"
+      },
+      "prone_toggle": {
+        "ht": "",
+        "at": "按一次卧倒即可卧倒或起身，无需按住按键。"
+      },
+      "hold_toggle_zoom": {
+        "ht": "",
+        "at": "按一次瞄准即可开镜，再按一次取消，无需按住按键。"
+      },
+      "interaction_toggle": {
+        "ht": "",
+        "at": "按一次交互键即可进入或退出交互模式，无需按住。"
+      },
+      "input_prompt_display_input_icon": {
+        "ht": "",
+        "at": "在交互提示旁显示应按的键或按钮。"
+      },
+      "interaction_highlight_mode": {
+        "ht": "",
+        "at": "注视可交互物体时，物体的高亮方式。"
+      },
+      "lean_toggle": {
+        "ht": "",
+        "at": "按一次侧身即可侧身，再按一次恢复，无需按住按键。"
+      },
+      "crosshair_mode": {
+        "ht": "",
+        "at": "步行时何时显示准星。"
+      },
+      "crosshair_opacity": {
+        "ht": "",
+        "at": "步行准星的可见程度，从完全透明到完全不透明。"
+      },
+      "hitmarker_mode": {
+        "ht": "",
+        "at": "射击命中时在准星上显示标记。"
+      },
+      "weapon_mount_use_fpsrotation": {
+        "ht": "",
+        "at": "使用固定式武器时，鼠标像步行武器一样直接瞄准。关闭时，鼠标像操作炮塔一样操纵武器。"
+      },
+      "ifcs_setting_auto_precision_mode_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启自动减速，当你需要更精细的控制时，舰船会替你降低速度。"
+      },
+      "ifcs_setting_coupled_enabled": {
+        "ht": "",
+        "at": "以解耦模式开始飞行：在你反向施加推力之前，舰船会沿当前航向持续漂移。关闭时以耦合模式开始飞行，舰船会飞向你指向的方向。"
+      },
+      "ifcs_setting_esp_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启增强摇杆精度（ESP），在目标附近减慢你的瞄准速度，便于进行细微修正。"
+      },
+      "ifcs_setting_gravity_compensation_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启重力补偿，推进器会自动托住舰船对抗重力，无需你操作。"
+      },
+      "ifcs_setting_wind_compensation_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启风力补偿，在大气层中被风吹离航向时，舰船会自动修正。"
+      },
+      "ifcs_setting_gsafe_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启 G-Safe，会限制机动，防止驾驶员因过载而黑视或红视。"
+      },
+      "ifcs_setting_gsafe_disabled_by_boost": {
+        "ht": "",
+        "at": "加力期间关闭 G-Safe，让你能进行更剧烈的机动，但有黑视的风险。"
+      },
+      "ifcs_setting_sticky_throttle_enabled": {
+        "ht": "",
+        "at": "以巡航模式开始飞行：松开油门时油门保持在原位置，而不是回到零。"
+      },
+      "ifcs_setting_spacebrake_enables_boost": {
+        "ht": "",
+        "at": "使用太空刹车时也会触发加力，使舰船更快停下。"
+      },
+      "ifcs_setting_speed_limiter_on": {
+        "ht": "",
+        "at": "开始飞行时开启限速器，将你的最高速度限制在限速器的设定值。"
+      },
+      "ifcs_setting_proximity_assist_default_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启接近辅助，自动减速以避免撞上附近的物体。"
+      },
+      "ifcs_setting_proximity_assist_landing_enabled": {
+        "ht": "",
+        "at": "降落时开启接近辅助，帮助你在下降过程中避免撞到东西。"
+      },
+      "ifcs_setting_stability_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启稳定辅助，帮助保持舰船平稳。"
+      },
+      "ifcs_setting_command_behaviour_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启飞行控制系统（IFCS）的指令行为。"
+      },
+      "ifcs_setting_core_functionality_enabled": {
+        "ht": "",
+        "at": "开始飞行时开启飞行控制系统（IFCS）的核心功能。关闭后，你的输入会更直接地驱动推进器，辅助大幅减少。"
+      },
+      "engineering_automatic_power_distribution_enabled": {
+        "ht": "",
+        "at": "当你给某个组件分配的电力超过其电力池的剩余量时，不足部分会自动从其他电力池调取。"
+      },
+      "light_group_controller_setting_lights_enabled": {
+        "ht": "",
+        "at": "开始驾驶舰船时自动打开舰船灯光。"
+      },
+      "flight_thrust_invert_toggle": {
+        "ht": "",
+        "at": "使用 HOTAS 时，推力反向按钮每按一次就在前进和后退之间切换，而不是仅在按住时反向。"
+      },
+      "flight_relative_throttle_trap_time": {
+        "ht": "",
+        "at": "使用相对油门时，轴经过中心时油门在零位停留的秒数，避免直接滑入倒车。"
+      },
+      "flight_relative_throttle_trap_threshold": {
+        "ht": "",
+        "at": "使用相对油门时，需要将轴推过中心多远，油门才会离开零位。"
+      },
+      "flight_core_disabled_sensitivity_rotation": {
+        "ht": "",
+        "at": "飞行控制系统核心功能关闭时，旋转输入的缩放比例。越高，同样的输入舰船转得越多。"
+      },
+      "flight_core_disabled_sensitivity_translation": {
+        "ht": "",
+        "at": "飞行控制系统核心功能关闭时，平移输入的缩放比例。越高，同样的输入推力越大。"
+      },
+      "flight_controller_setting_advanced_hud_scm_enabled": {
+        "ht": "",
+        "at": "在 SCM 模式下默认显示带有额外飞行数据的高级 HUD。"
+      },
+      "flight_controller_setting_advanced_hud_nav_enabled": {
+        "ht": "",
+        "at": "在 NAV 模式下默认显示带有额外飞行数据的高级 HUD。"
+      },
+      "flight_controller_setting_advanced_hud_labels_enabled": {
+        "ht": "",
+        "at": "高级 HUD 显示文字标签，而不是图标。"
+      },
+      "flight_controller_setting_course_prediction_enabled": {
+        "ht": "",
+        "at": "在 HUD 上显示舰船的预测航线。"
+      },
+      "flight_controller_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "像夜视一样，提亮驾驶座视角下的黑暗场景。"
+      },
+      "turret_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "像夜视一样，提亮炮塔座位视角下的黑暗场景。"
+      },
+      "velocity_indicator_display_type": {
+        "ht": "",
+        "at": "速度指示器在 HUD 上的显示方式，它标示舰船实际移动的方向。"
+      },
+      "weapon_setting_fallback_convergence_distance": {
+        "ht": "",
+        "at": "未选中目标时，武器弹道汇聚的距离（米）。"
+      },
+      "weapon_setting_gimbals_locked_pilot": {
+        "ht": "",
+        "at": "驾驶时以锁定万向节开始，武器朝正前方射击，而不是跟随你的瞄准。"
+      },
+      "weapon_setting_gimbals_locked_gunner": {
+        "ht": "",
+        "at": "担任炮手时以锁定万向节开始，武器朝正前方射击，而不是跟随你的瞄准。"
+      },
+      "weapon_setting_gimbals_locked_driver": {
+        "ht": "",
+        "at": "驾驶地面载具时以锁定万向节开始，其武器朝正前方射击，而不是跟随你的瞄准。"
+      },
+      "weapon_setting_magnified_ui": {
+        "ht": "",
+        "at": "开始时开启武器放大显示。"
+      },
+      "weapon_setting_precision_lines": {
+        "ht": "",
+        "at": "开始时开启精确线，在你的瞄准点与目标的提前量标记之间画出引导线。"
+      },
+      "weapon_setting_staggered_firing": {
+        "ht": "",
+        "at": "开始时开启交错射击，组内武器依次开火，而不是同时开火。"
+      },
+      "weapon_setting_lag_pips": {
+        "ht": "",
+        "at": "开始时开启滞后 PIP，标示你的子弹相对目标会经过的位置，而不是应瞄准的位置。"
+      },
+      "weapon_setting_single_pips": {
+        "ht": "",
+        "at": "为每把武器显示单独的 PIP（瞄准标记），而不是一个合并的标记。"
+      },
+      "weapon_setting_fading_pips": {
+        "ht": "",
+        "at": "开始时开启渐隐 PIP，根据目标是否在射程内淡入或淡出瞄准标记。"
+      },
+      "manual_gimbal_mode_ships_default": {
+        "ht": "",
+        "at": "驾驶舰船时，手动瞄准的万向节武器跟随的对象。"
+      },
+      "manual_gimbal_mode_ships_free_look": {
+        "ht": "",
+        "at": "在舰船中使用自由视角时，手动瞄准的万向节武器跟随的对象。"
+      },
+      "manual_gimbal_mode_mgv_default": {
+        "ht": "",
+        "at": "驾驶地面载具时，手动瞄准的万向节武器跟随的对象。"
+      },
+      "manual_gimbal_mode_mgv_free_look": {
+        "ht": "",
+        "at": "在地面载具中使用自由视角时，手动瞄准的万向节武器跟随的对象。"
+      },
+      "manual_gimbal_mode_turrets_default": {
+        "ht": "",
+        "at": "手动瞄准的炮塔武器跟随的对象。"
+      },
+      "manual_gimbal_mode_turrets_free_look": {
+        "ht": "",
+        "at": "使用自由视角时，手动瞄准的炮塔武器跟随的对象。"
+      },
+      "missiles_increase_count_loop": {
+        "ht": "",
+        "at": "将待发导弹数量增加到超过最大值时，会回到一枚。"
+      },
+      "bombs_desired_impact_point_direction": {
+        "ht": "",
+        "at": "炸弹预期落点的放置方式。"
+      },
+      "vjoy_angle_pilots": {
+        "ht": "",
+        "at": "用鼠标飞行时，虚拟摇杆的范围（度）。光标在边缘时达到最大转向速度，因此范围越小，鼠标移动越少舰船转得越多。"
+      },
+      "vjoy_use_raw_input": {
+        "ht": "",
+        "at": "向驾驶员的虚拟摇杆提供未经过滤的鼠标移动。"
+      },
+      "vjoy_combined_dead_zone": {
+        "ht": "",
+        "at": "用鼠标飞行时，光标需要离开中心多远舰船才开始转向，以虚拟摇杆范围的百分比表示。"
+      },
+      "vjoy_visibility": {
+        "ht": "",
+        "at": "何时在屏幕上绘制虚拟摇杆。"
+      },
+      "vjoy_show_deadzone": {
+        "ht": "",
+        "at": "在虚拟摇杆中心绘制死区。"
+      },
+      "vjoy_mgv_angle": {
+        "ht": "",
+        "at": "用鼠标驾驶时，虚拟摇杆的范围（度）。范围越小，鼠标移动越少转向越多。"
+      },
+      "vjoy_mgv_combined_dead_zone": {
+        "ht": "",
+        "at": "用鼠标驾驶时，光标需要离开中心多远载具才开始响应，以虚拟摇杆范围的百分比表示。"
+      },
+      "vjoy_turret_angle": {
+        "ht": "",
+        "at": "用鼠标操控炮塔瞄准时，虚拟摇杆的范围（度）。范围越小，鼠标移动越少炮塔转得越快。"
+      },
+      "vjoy_turret_combined_dead_zone": {
+        "ht": "",
+        "at": "用鼠标操控炮塔瞄准时，光标需要离开中心多远炮塔才开始响应，以虚拟摇杆范围的百分比表示。"
+      },
+      "pilot_esp_strength": {
+        "ht": "",
+        "at": "增强摇杆精度（ESP）在目标附近减慢瞄准的强度。1 为游戏默认值。"
+      },
+      "pilot_esp_dampening_amount": {
+        "ht": "",
+        "at": "ESP 在目标附近对旋转输入的阻尼程度。"
+      },
+      "pilot_esp_dampening_include_roll": {
+        "ht": "",
+        "at": "ESP 也对滚转进行阻尼，而不只是俯仰和偏航。"
+      },
+      "turrets_esp_default_on": {
+        "ht": "",
+        "at": "在炮塔中默认开启增强摇杆精度（ESP）。"
+      },
+      "turrets_esp_strength": {
+        "ht": "",
+        "at": "ESP 在目标附近减慢炮塔瞄准的强度。1 为游戏默认值。"
+      },
+      "turrets_esp_dampening": {
+        "ht": "",
+        "at": "炮塔中 ESP 阻尼曲线的形状。"
+      },
+      "turret_default_mouse_mode": {
+        "ht": "",
+        "at": "鼠标默认移动炮塔的方式。"
+      },
+      "turret_relative_mouse_mode_adaptive_zoom_sensitivity": {
+        "ht": "",
+        "at": "放大时降低炮塔的鼠标灵敏度，使瞄准保持稳定。使用虚拟摇杆瞄准时不适用。"
+      },
+      "salvage_free_gimbal_locks_rotation": {
+        "ht": "",
+        "at": "在自由万向节的打捞模式下，鼠标只移动打捞头，舰船停止旋转。"
+      },
+      "salvage_aim_nudge_sensitivity": {
+        "ht": "",
+        "at": "微调打捞瞄准时，瞄准移动的距离。"
+      },
+      "tractor_beam_rotation_mode": {
+        "ht": "",
+        "at": "用牵引光束旋转物体时，物体围绕自身的轴旋转，而不是围绕你的视点。"
+      },
+      "targeting_show_heading": {
+        "ht": "",
+        "at": "显示一个箭头，指示你锁定的目标的前进方向。"
+      },
+      "targeting_show_distance": {
+        "ht": "",
+        "at": "显示与你锁定的目标之间的距离。"
+      },
+      "targeting_show_name": {
+        "ht": "",
+        "at": "显示你锁定的目标的名称。"
+      },
+      "targeting_show_trail": {
+        "ht": "",
+        "at": "在你锁定的目标后方显示轨迹。"
+      },
+      "show_selected_target_reticle": {
+        "ht": "",
+        "at": "在你选中的目标周围绘制准星框。"
+      },
+      "target_selection_direction_source": {
+        "ht": "",
+        "at": "游戏用来选取你正在看的目标的方向，例如舰船机头或你的视角。"
+      },
+      "targeting_pinned_overflow_behaviour": {
+        "ht": "",
+        "at": "所有钉选槽位已满时钉选目标会发生什么。启用溢出时，新目标会替换最早的钉选；禁用时则不会钉选任何目标。"
+      },
+      "auto_zoom_on_selected_target": {
+        "ht": "",
+        "at": "自动将视角放大到你锁定的目标上。"
+      },
+      "auto_zoom_on_selected_target_strength": {
+        "ht": "",
+        "at": "自动放大锁定目标的程度。"
+      },
+      "targeting_arrow_display_mode": {
+        "ht": "",
+        "at": "指向屏幕外目标的箭头的显示方式。"
+      },
+      "look_ahead_enabled_spaceship": {
+        "ht": "",
+        "at": "前视会自动将驾驶员的视角转向舰船前进的方向，例如转弯时或朝向目标。"
+      },
+      "look_ahead_strength_forward": {
+        "ht": "",
+        "at": "前视让你的视角保持朝向舰船机头的强度。"
+      },
+      "look_ahead_strength_velocity_vector": {
+        "ht": "",
+        "at": "前视将你的视角转向舰船实际移动方向的强度。"
+      },
+      "look_ahead_strength_yaw_pitch": {
+        "ht": "",
+        "at": "转弯时视角向弯内看的程度。"
+      },
+      "look_ahead_strength_roll": {
+        "ht": "",
+        "at": "滚转时视角倾斜的程度。"
+      },
+      "look_ahead_strength_jump_point_spline": {
+        "ht": "",
+        "at": "穿越跳跃点时，视角跟随隧道的强度。"
+      },
+      "look_ahead_strength_vjoy": {
+        "ht": "",
+        "at": "用鼠标飞行时，视角跟随虚拟摇杆光标的强度。"
+      },
+      "look_ahead_strength_horizon_look_at": {
+        "ht": "",
+        "at": "在行星附近飞行时，视角被吸引向地平线的强度。"
+      },
+      "look_ahead_strength_horizon_alignment": {
+        "ht": "",
+        "at": "头部倾斜以与地平线保持水平的强度。"
+      },
+      "look_ahead_strength_target_soft": {
+        "ht": "",
+        "at": "视角被吸引向目标的强度。"
+      },
+      "look_ahead_auto_target_padlock_enabled": {
+        "ht": "",
+        "at": "锁定目标时自动开启目标视线锁定，使你的视角跟随目标。适用于驾驶舰船、驾驶载具和炮塔。"
+      },
+      "look_ahead_strength_quantum_boost_target": {
+        "ht": "",
+        "at": "视角转向量子加力目的地的强度。"
+      },
+      "look_ahead_dampening_zone": {
+        "ht": "",
+        "at": "视角中心周围的区域（度），前视在此区域内更平缓地移动视角。"
+      },
+      "look_ahead_ads_enables_padlock": {
+        "ht": "",
+        "at": "开镜瞄准会开启目标视线锁定，使你的视角跟随目标。"
+      },
+      "look_ahead_enabled_turret": {
+        "ht": "",
+        "at": "炮塔座位中的前视：视角会自动转向炮塔瞄准的方向和你的目标。"
+      },
+      "look_ahead_strength_turret_forward": {
+        "ht": "",
+        "at": "前视让你的视角保持朝向炮塔指向方向的强度。"
+      },
+      "look_ahead_strength_turret_target_soft": {
+        "ht": "",
+        "at": "在炮塔中视角跟随目标的强度。"
+      },
+      "look_ahead_strength_turret_vjoy": {
+        "ht": "",
+        "at": "在炮塔中视角跟随虚拟摇杆光标的强度。"
+      },
+      "look_ahead_strength_turret_pitch_yaw": {
+        "ht": "",
+        "at": "炮塔转动时视角向转动方向看的程度。"
+      },
+      "look_ahead_enabled_mgv": {
+        "ht": "",
+        "at": "驾驶员的前视：视角会自动转向地面载具前进的方向和你的目标。"
+      },
+      "look_ahead_strength_mgv_forward": {
+        "ht": "",
+        "at": "前视让你的视角保持朝向载具前方的强度。"
+      },
+      "look_ahead_strength_mgv_target_soft": {
+        "ht": "",
+        "at": "驾驶时视角跟随目标的强度。"
+      },
+      "look_ahead_strength_mgv_vjoy": {
+        "ht": "",
+        "at": "驾驶时视角跟随虚拟摇杆光标的强度。"
+      },
+      "look_ahead_strength_mgv_pitch_yaw": {
+        "ht": "",
+        "at": "驾驶时视角向弯内看的程度。"
+      },
+      "look_ahead_strength_mgv_horizon_alignment": {
+        "ht": "",
+        "at": "驾驶时头部倾斜以与地平线保持水平的强度。"
+      },
+      "gforce_head_bob_scale": {
+        "ht": "",
+        "at": "过载使角色头部和视角移动的程度。1 为游戏默认值；0 为关闭。"
+      },
+      "gforce_boost_zoom_scale": {
+        "ht": "",
+        "at": "加力时缩放效果的强度。1 为游戏默认值；0 为关闭。"
+      },
+      "shake_scale": {
+        "ht": "",
+        "at": "镜头整体震动的程度。1 为游戏默认值；0 关闭镜头震动。"
+      },
+      "vehicle_weapon_recoil_scale": {
+        "ht": "",
+        "at": "发射载具武器时视角震动的程度。1 为游戏默认值；0 为关闭。"
+      },
+      "vehicle_seat_exit_needs_hold": {
+        "ht": "",
+        "at": "离开战斗座位（如驾驶座或炮塔座）时，需要按住离开按钮四分之一秒，以免误离座。"
+      },
+      "show_party_nameplate": {
+        "ht": "",
+        "at": "在队伍成员头顶显示其名字。"
+      },
+      "party_nameplate_distance": {
+        "ht": "",
+        "at": "队伍成员名字仍会显示的最远距离（米）。"
+      },
+      "show_contact_friendly_nameplate": {
+        "ht": "",
+        "at": "始终在友方联系人头顶显示名字。"
+      },
+      "show_contact_neutral_hostile_nameplate": {
+        "ht": "",
+        "at": "始终在中立和敌对联系人头顶显示名字。"
+      },
+      "show_contact_distance": {
+        "ht": "",
+        "at": "在联系人名字旁显示与其的距离。"
+      },
+      "friend_requests": {
+        "ht": "",
+        "at": "允许其他玩家向你发送好友请求。"
+      },
+      "friend_requests_notifications": {
+        "ht": "",
+        "at": "收到好友请求时通知你。"
+      },
+      "restrict_party_invites_notifications": {
+        "ht": "",
+        "at": "哪些人的队伍邀请会通知你：任何人，或仅好友。"
+      },
+      "restrict_currency_transfer_notifications": {
+        "ht": "",
+        "at": "哪些人的转账会通知你：任何人，或仅好友。"
+      },
+      "restrict_comms_calls_notifications": {
+        "ht": "",
+        "at": "哪些人的通讯呼叫会通知你：任何人，或仅好友。"
+      },
+      "show_emissions_text": {
+        "ht": "",
+        "at": "在辐射显示上以数字显示舰船的信号值，而不只是条形图。"
+      },
+      "lock_vehicle_ping_to_scan_mode": {
+        "ht": "",
+        "at": "探测脉冲控制仅在扫描模式下有效，避免误发脉冲。"
+      },
+      "show_scan_wave_highlights_vehicle": {
+        "ht": "",
+        "at": "高亮显示被你的探测脉冲扫描波扫过的载具。"
+      },
+      "show_scan_wave_highlights_fps": {
+        "ht": "",
+        "at": "高亮显示被你的探测脉冲扫描波扫过的步行人员。"
+      },
+      "width": {
+        "ht": "",
+        "at": "游戏分辨率的宽度（像素）。"
+      },
+      "height": {
+        "ht": "",
+        "at": "游戏分辨率的高度（像素）。"
+      },
+      "window_mode": {
+        "ht": "",
+        "at": "游戏以窗口、全屏还是无边框窗口模式运行。"
+      },
+      "vsync": {
+        "ht": "",
+        "at": "使帧率与显示器刷新率同步以防止画面撕裂，但会增加一些输入延迟。"
+      },
+      "aspect_modifier": {
+        "ht": "",
+        "at": "根据你的屏幕（如超宽显示器）调整头盔面罩和镜片显示的形状。"
+      },
+      "qrcode": {
+        "ht": "",
+        "at": "在屏幕上显示包含会话详细信息的二维码，帮助 CIG 将错误报告与游戏会话对应起来。"
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "以较低分辨率渲染游戏并放大到屏幕，以获得更高帧率。百分比为渲染分辨率。原生 AA 以全分辨率渲染，仅应用抗锯齿。"
+      },
+      "upscaling_technique": {
+        "ht": "",
+        "at": "使用哪种超分辨率技术：CIG 自有的时间性超分辨率（TSR），或 NVIDIA RTX 显卡上的 NVIDIA DLSS/DLAA。"
+      },
+      "upscaling_model": {
+        "ht": "",
+        "at": "DLSS 使用的 AI 模型。Transformer 模型通常画面更清晰、更稳定，但性能开销更大。"
+      },
+      "hdr": {
+        "ht": "",
+        "at": "向支持 HDR 的显示器输出高动态范围图像。"
+      },
+      "hdrref_white": {
+        "ht": "",
+        "at": "普通白色（如界面）在 HDR 下的亮度，单位为尼特。如果游戏看起来偏暗，请调高。"
+      },
+      "hdrmax_brightness": {
+        "ht": "",
+        "at": "你的 HDR 显示器能显示的最高亮度，单位为尼特。请设为显示器的峰值亮度。"
+      },
+      "sys_spec": {
+        "ht": "",
+        "at": "一次性设置下面所有画质选项。保持为“跟随画质预设”的选项会随之变化。"
+      },
+      "global_illumination": {
+        "ht": "",
+        "at": "全局光照的质量，用于模拟光线在表面之间的反弹。"
+      },
+      "sys_spec_object_detail": {
+        "ht": "",
+        "at": "物体和模型的精细程度，尤其是远处的物体。"
+      },
+      "sys_spec_object_view_distance": {
+        "ht": "",
+        "at": "物体仍会被绘制的最远距离。"
+      },
+      "sys_spec_texture_quality": {
+        "ht": "",
+        "at": "纹理的分辨率。设置越高占用的显存越多。"
+      },
+      "sys_spec_texture_detail": {
+        "ht": "",
+        "at": "细节纹理的质量，即近看时可见的表面细节。"
+      },
+      "sys_spec_texture_ground": {
+        "ht": "",
+        "at": "行星和卫星上地面纹理的质量。"
+      },
+      "sys_spec_texture_filtering": {
+        "ht": "",
+        "at": "以斜角观看时纹理的清晰程度，例如你前方的地面。"
+      },
+      "sys_spec_shadow_maps": {
+        "ht": "",
+        "at": "阴影的质量和范围。"
+      },
+      "sys_spec_shadow_screen_space": {
+        "ht": "",
+        "at": "屏幕空间阴影的质量，即为细节增加深度感的小型接触阴影。"
+      },
+      "sys_spec_planet_terrain_virtual_textures": {
+        "ht": "",
+        "at": "行星和卫星地形纹理的质量。"
+      },
+      "sys_spec_planet_volumetric_clouds": {
+        "ht": "",
+        "at": "行星大气中云层的质量。"
+      },
+      "sys_spec_gas_cloud": {
+        "ht": "",
+        "at": "太空中气体云的质量。"
+      },
+      "sys_spec_fog": {
+        "ht": "",
+        "at": "雾和大气薄霾的质量。"
+      },
+      "sys_spec_water_caustics": {
+        "ht": "",
+        "at": "焦散的质量，即水投射在表面上的波动光纹。"
+      },
+      "sys_spec_water_sim": {
+        "ht": "",
+        "at": "水面模拟的质量，如波浪和涟漪。"
+      },
+      "sys_spec_particles": {
+        "ht": "",
+        "at": "粒子效果的质量，如烟雾、火花和爆炸。"
+      },
+      "sys_spec_shading": {
+        "ht": "",
+        "at": "着色器的质量，着色器控制表面对光线的反应。"
+      },
+      "sys_spec_post_processing": {
+        "ht": "",
+        "at": "后期效果的质量，如泛光、景深和镜头效果。"
+      },
+      "sys_spec_video_comms": {
+        "ht": "",
+        "at": "视频通讯的质量，即通话中玩家和 NPC 的视频画面。"
+      },
+      "gamma": {
+        "ht": "",
+        "at": "调整中间调的亮度。越高，暗部越亮，而亮部不会同样变亮。"
+      },
+      "brightness": {
+        "ht": "",
+        "at": "图像的整体亮度。"
+      },
+      "contrast": {
+        "ht": "",
+        "at": "亮部与暗部之间的差异。"
+      },
+      "fov": {
+        "ht": "",
+        "at": "视野（度）：你能看到场景的多少。越高周围看到得越多；越低看起来越像放大。"
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "社交场景（如对话）中的视野（度）。"
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "战斗中的视野（度）。"
+      },
+      "motion_blur": {
+        "ht": "",
+        "at": "使屏幕上的快速移动产生模糊。"
+      },
+      "sharpening": {
+        "ht": "",
+        "at": "图像锐化的程度。0 为关闭锐化。"
+      },
+      "chromatic_aberration": {
+        "ht": "",
+        "at": "像相机镜头一样，在图像边缘添加色散边纹。"
+      },
+      "film_grain": {
+        "ht": "",
+        "at": "为图像添加细微的胶片颗粒噪点。"
+      },
+      "ignore_window_focus": {
+        "ht": "",
+        "at": "游戏窗口失去焦点时仍继续播放声音。"
+      },
+      "enable_combat_music": {
+        "ht": "",
+        "at": "战斗时播放音乐。"
+      },
+      "audio_master_volume": {
+        "ht": "",
+        "at": "游戏总音量。"
+      },
+      "audio_sfx_volume": {
+        "ht": "",
+        "at": "音效音量。"
+      },
+      "audio_music_volume": {
+        "ht": "",
+        "at": "音乐音量。"
+      },
+      "audio_speech_volume": {
+        "ht": "",
+        "at": "角色语音音量。"
+      },
+      "audio_ship_computer_speech_volume": {
+        "ht": "",
+        "at": "舰船电脑语音的音量。"
+      },
+      "audio_simulation_announcer_volume": {
+        "ht": "",
+        "at": "竞技场指挥官和其他模拟中播报员的音量。"
+      },
+      "video_volume": {
+        "ht": "",
+        "at": "游戏菜单和界面中播放的视频的音量。"
+      },
+      "enable_race_commentary": {
+        "ht": "",
+        "at": "比赛期间播放播报员解说。"
+      },
+      "audio_dynamic_range_preset": {
+        "ht": "",
+        "at": "轻声与响声之间的音量差异。范围越窄，轻声越清晰、响声越受控，适合使用耳机或深夜游玩。"
+      },
+      "audio_panning_rule": {
+        "ht": "",
+        "at": "针对扬声器或耳机优化声音。"
+      },
+      "audio_ship_computer_verbosity_preset": {
+        "ht": "",
+        "at": "舰船电脑发言的频率，从关闭到每条播报。"
+      },
+      "audio_shake_strength": {
+        "ht": "",
+        "at": "爆炸和引擎等巨大声响使镜头震动的程度。"
+      },
+      "mouse_sensitivity": {
+        "ht": "",
+        "at": "鼠标移动一定距离时视角移动的幅度。"
+      },
+      "adsmouse_sensitivity": {
+        "ht": "",
+        "at": "开镜瞄准时的鼠标灵敏度，相对于普通灵敏度。1 与普通相同。"
+      },
+      "zoom_sensitivity_multiplier_toggle": {
+        "ht": "",
+        "at": "在放大倍率更高的瞄具上进一步降低鼠标灵敏度，使各缩放级别下的瞄准手感一致。"
+      },
+      "zoom_sensitivity_multiplier": {
+        "ht": "",
+        "at": "开镜瞄准时，缩放比例降低鼠标灵敏度的程度。"
+      },
+      "invert_ymouse": {
+        "ht": "",
+        "at": "向前移动鼠标时视角向下而不是向上。"
+      },
+      "mouse_acceleration": {
+        "ht": "",
+        "at": "使快速移动鼠标时视角移动得比慢速移动更远。0 为关闭加速。"
+      },
+      "mouse_smoothing": {
+        "ht": "",
+        "at": "平滑鼠标移动，但会增加一些延迟。0 为关闭平滑。"
+      },
+      "sensitivity": {
+        "ht": "",
+        "at": "使用手柄摇杆时视角移动的速度。"
+      },
+      "invert_ycontroller": {
+        "ht": "",
+        "at": "向上推手柄摇杆时视角向下而不是向上。"
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "使用手柄游玩时，帮助你的瞄准停留在目标上。"
+      },
+      "hmd_vr": {
+        "ht": "",
+        "at": "为已连接的头显开启虚拟现实。VR 支持为实验性功能。"
+      },
+      "hmd_theater_mode": {
+        "ht": "",
+        "at": "在头显中的大型虚拟屏幕上显示游戏，而不是让你置身于游戏世界中。"
+      },
+      "hmd_theater_mode_scale": {
+        "ht": "",
+        "at": "影院模式屏幕的大小。"
+      },
+      "hmd_theater_mode_distance": {
+        "ht": "",
+        "at": "影院模式屏幕的距离。"
+      },
+      "hmd_theater_mode_curvature": {
+        "ht": "",
+        "at": "影院模式屏幕环绕你的弯曲程度。"
+      },
+      "hmd_automatic_switching": {
+        "ht": "",
+        "at": "在完整 VR 与影院模式之间自动切换，例如在菜单中。"
+      },
+      "hmd_ipdscale": {
+        "ht": "",
+        "at": "缩放 VR 中的双眼间距，从而改变世界看起来的大小。1 为真实比例。"
+      },
+      "hmd_infinity_projection_distance": {
+        "ht": "",
+        "at": "VR 中载具 HUD 元素看起来漂浮的距离。"
+      },
+      "hmd_monitor_mirror_mode": {
+        "ht": "",
+        "at": "你在 VR 中游玩时显示器上显示的内容。"
+      },
+      "hmd_monitor_mirror_mode_smoothing": {
+        "ht": "",
+        "at": "平滑显示器上的镜像画面，让旁观者看到的头部移动不那么晃动。"
+      },
+      "hmd_actor_control_mode": {
+        "ht": "",
+        "at": "VR 中头显的移动如何控制步行角色。"
+      },
+      "hmd_actor_control_mode_ads_direct_offset": {
+        "ht": "",
+        "at": "在 VR 中开镜瞄准时，瞄准直接跟随你的头部。"
+      },
+      "hmd_reset_on_fps_ads": {
+        "ht": "",
+        "at": "步行开镜瞄准时重置 VR 视角中心。"
+      },
+      "hmd_fps_ads_dominant_eye": {
+        "ht": "",
+        "at": "在 VR 中开镜瞄准时与瞄具对齐的眼睛。"
+      },
+      "hmd_visor_aspect_modifier": {
+        "ht": "",
+        "at": "调整 VR 中头盔面罩和镜片显示的形状。"
+      },
+      "hmd_visor_distance": {
+        "ht": "",
+        "at": "VR 中面罩和镜片显示与眼睛的距离。"
+      },
+      "hmd_visor_height": {
+        "ht": "",
+        "at": "VR 中面罩和镜片显示的高度。"
+      },
+      "hmd_visor_scale": {
+        "ht": "",
+        "at": "VR 中面罩和镜片显示的大小。"
+      },
+      "hmd_visor_enabled": {
+        "ht": "",
+        "at": "在 VR 中显示头盔面罩和镜片显示。"
+      },
+      "hmd_uiscale": {
+        "ht": "",
+        "at": "VR 中菜单和其他界面的大小。"
+      },
+      "hmd_uidistance": {
+        "ht": "",
+        "at": "VR 中菜单和其他界面的距离。"
+      },
+      "hmd_uiheight": {
+        "ht": "",
+        "at": "VR 中菜单和其他界面的高度。"
+      },
+      "hmd_cursor_size": {
+        "ht": "",
+        "at": "VR 中 3D 光标的大小。"
+      },
+      "hmd_cursor_sensitivity": {
+        "ht": "",
+        "at": "VR 中 3D 光标移动的速度。"
+      },
+      "hmd_cursor_follows_head": {
+        "ht": "",
+        "at": "在 VR 中，3D 光标跟随你转头的方向。"
+      },
+      "hmd_cursor_use_eye_tracking": {
+        "ht": "",
+        "at": "在支持的头显上，用眼动追踪移动 3D 光标。"
+      },
+      "hmd_mobiglas_distance": {
+        "ht": "",
+        "at": "VR 中 mobiGlas 与你的距离。"
+      },
+      "hmd_depth_of_field": {
+        "ht": "",
+        "at": "在 VR 中应用景深模糊。"
+      },
+      "hmd_gameplay_zoom_strength": {
+        "ht": "",
+        "at": "在游戏中使用缩放时，VR 中视角放大的程度。"
+      },
+      "headtracking_toggle": {
+        "ht": "",
+        "at": "开启头部追踪，使视角跟随你真实的头部动作。"
+      },
+      "headtracking_enable_seat_position_offset": {
+        "ht": "",
+        "at": "在驾驶舱中，让头部追踪不只转动头部，还能左右、上下和前后移动头部。"
+      },
+      "headtracking_third_person_camera_toggle": {
+        "ht": "",
+        "at": "头部追踪也会移动外部（第三人称）镜头。"
+      },
+      "headtracking_third_person_disable_during_inventory": {
+        "ht": "",
+        "at": "打开物品栏时，关闭外部镜头的头部追踪。"
+      },
+      "headtracking_disable_during_seat": {
+        "ht": "",
+        "at": "就座时关闭头部追踪。"
+      },
+      "headtracking_disable_during_walking": {
+        "ht": "",
+        "at": "步行时关闭头部追踪。"
+      },
+      "headtracking_disable_during_ads": {
+        "ht": "",
+        "at": "开镜瞄准时关闭头部追踪。"
+      },
+      "headtracking_disable_during_mobi_glas": {
+        "ht": "",
+        "at": "打开 mobiGlas 时关闭头部追踪。"
+      },
+      "headtracking_disable_during_im": {
+        "ht": "",
+        "at": "处于交互模式时关闭头部追踪。"
+      },
+      "headtracking_disable_during_vehicle_ads": {
+        "ht": "",
+        "at": "在载具中使用精确瞄准时关闭头部追踪。"
+      },
+      "headtracking_toggle_auto_calibrate": {
+        "ht": "",
+        "at": "开启头部追踪时自动重置中心。"
+      },
+      "headtracking_source": {
+        "ht": "",
+        "at": "使用哪种头部追踪设备或软件。"
+      },
+      "headtracking_enable_roll_seat": {
+        "ht": "",
+        "at": "就座时，让视角随头部倾斜。"
+      },
+      "headtracking_enable_roll_fps": {
+        "ht": "",
+        "at": "步行时，让视角随头部倾斜。"
+      },
+      "headtracking_hold_use_raw_during_hold": {
+        "ht": "",
+        "at": "按住头部追踪按钮时，视角跟随追踪器的原始位置，而不是重置中心后的位置。"
+      },
+      "headtracking_inactivity_time": {
+        "ht": "",
+        "at": "追踪器在这么多秒内没有输入时，关闭头部追踪。"
+      },
+      "headtracking_global_smoothing_position": {
+        "ht": "",
+        "at": "平滑头部追踪的位置。0 为关闭平滑。"
+      },
+      "headtracking_global_smoothing_rotation": {
+        "ht": "",
+        "at": "平滑头部追踪的旋转。0 为关闭平滑。"
+      },
+      "preferred_audio_input_device_hash": {
+        "ht": "",
+        "at": "游戏用于语音聊天的麦克风。"
+      },
+      "mute_microphone_vo_ip": {
+        "ht": "",
+        "at": "在语音聊天中将麦克风静音。"
+      },
+      "microphone_volume": {
+        "ht": "",
+        "at": "其他玩家听到的你的麦克风音量（百分比）。"
+      },
+      "audio_voipvolume": {
+        "ht": "",
+        "at": "其他玩家语音的音量。"
+      },
+      "enable_level_activated_voice_transmission": {
+        "ht": "",
+        "at": "当你说话音量足够大时自动发送语音，而不是仅在按住按键通话时发送。"
+      },
+      "voice_level_on_threshold": {
+        "ht": "",
+        "at": "语音激活开始发送前，你需要达到的说话音量（分贝）。越接近 0，需要的音量越大。"
+      },
+      "fo_ipcamera_selection": {
+        "ht": "",
+        "at": "用于面部追踪的摄像头。"
+      },
+      "fo_ipcamera_rotation": {
+        "ht": "",
+        "at": "旋转面部追踪用的摄像头画面，适用于侧装或倒装的摄像头。"
+      },
+      "head_tracking_faceware_pitch_multiplier": {
+        "ht": "",
+        "at": "摄像头追踪头部时，头部移动一定幅度时视角上下倾斜的程度。"
+      },
+      "head_tracking_faceware_yaw_multiplier": {
+        "ht": "",
+        "at": "摄像头追踪头部时，头部移动一定幅度时视角左右转动的程度。"
+      },
+      "head_tracking_faceware_roll_multiplier": {
+        "ht": "",
+        "at": "摄像头追踪头部时，头部倾斜一定幅度时视角滚转的程度。"
+      },
+      "head_tracking_face_ware_deadzone_offset": {
+        "ht": "",
+        "at": "摄像头头部追踪开始响应前，头部需要移动的角度（度）。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_yaw": {
+        "ht": "",
+        "at": "摄像头追踪转动视角前，你可以将头从中心向左或向右转动的角度（度）。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_pitch": {
+        "ht": "",
+        "at": "摄像头追踪倾斜视角前，你可以将头从中心向上或向下倾斜的角度（度）。"
+      },
+      "head_tracking_face_ware_deadzone_rotation_roll": {
+        "ht": "",
+        "at": "摄像头追踪滚转视角前，你可以将头从中心向侧面倾斜的角度（度）。"
+      },
+      "head_tracking_face_ware_smoothing": {
+        "ht": "",
+        "at": "摄像头头部追踪跟随你动作的速度。数值越低越平滑，但越慢。"
+      },
+      "head_tracking_face_ware_position_scale": {
+        "ht": "",
+        "at": "摄像头追踪头部位置时，头部移动一定幅度时视角移动的距离。"
+      },
+      "head_tracking_face_ware_position_dead_zone_left_right": {
+        "ht": "",
+        "at": "摄像头追踪移动视角前，你可以将头向左或向右移动的距离。"
+      },
+      "head_tracking_face_ware_position_dead_zone_up_down": {
+        "ht": "",
+        "at": "摄像头追踪移动视角前，你可以将头向上或向下移动的距离。"
+      },
+      "head_tracking_face_ware_position_dead_zone_forward_back": {
+        "ht": "",
+        "at": "摄像头追踪移动视角前，你可以将头向前或向后移动的距离。"
+      },
+      "head_tracking_face_ware_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "摄像头追踪头部时，转头会像真实头部那样同时移动视角的位置。"
+      },
+      "tobii_enabled": {
+        "ht": "",
+        "at": "开启 Tobii 扩展视角，使视角跟随你的眼睛和头部。"
+      },
+      "tobii_head_position_scale": {
+        "ht": "",
+        "at": "使用 Tobii 时，头部移动一定幅度时视角移动的距离。"
+      },
+      "tobii_head_position_dead_zone_x": {
+        "ht": "",
+        "at": "Tobii 移动视角前，你可以将头向左或向右移动的距离。"
+      },
+      "tobii_head_position_dead_zone_y": {
+        "ht": "",
+        "at": "Tobii 移动视角前，你可以将头向前或向后移动的距离。"
+      },
+      "tobii_head_position_dead_zone_z": {
+        "ht": "",
+        "at": "Tobii 移动视角前，你可以将头向上或向下移动的距离。"
+      },
+      "tobii_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "使用 Tobii 时，转头会像真实头部那样同时移动视角的位置。"
+      },
+      "tobii_gaze_based_target_selection": {
+        "ht": "",
+        "at": "通过注视来选择目标。"
+      },
+      "tobii_gaze_based_missile_lock": {
+        "ht": "",
+        "at": "将导弹锁定到你正在注视的对象上。"
+      },
+      "tobii_gaze_based_bomb_desired_impact_point": {
+        "ht": "",
+        "at": "通过注视某处来设定炸弹的落点。"
+      },
+      "tobii_gaze_input_method_profile0": {
+        "ht": "",
+        "at": "就座时，视线如何移动视角。"
+      },
+      "tobii_camera_boost_value_profile0": {
+        "ht": "",
+        "at": "就座时，注视屏幕边缘时视角额外转动的程度。"
+      },
+      "tobii_camera_boost_gaze_deadzone_profile0": {
+        "ht": "",
+        "at": "就座时，视线需要离开屏幕中心多远，镜头加速才会开始。"
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile0": {
+        "ht": "",
+        "at": "就座时，视角跟随眼睛与跟随头部的比例，从 0（仅眼睛）到 1（仅头部）。"
+      },
+      "tobii_input_mix_gaze_responsiveness_profile0": {
+        "ht": "",
+        "at": "就座时，视角对你注视位置的反应速度。"
+      },
+      "tobii_head_sensitivity_yaw_profile0": {
+        "ht": "",
+        "at": "就座时，头部移动一定幅度时视角左右转动的程度。"
+      },
+      "tobii_head_sensitivity_pitch_profile0": {
+        "ht": "",
+        "at": "就座时，头部移动一定幅度时视角上下倾斜的程度。"
+      },
+      "tobii_head_sensitivity_roll_profile0": {
+        "ht": "",
+        "at": "就座时，头部倾斜一定幅度时视角滚转的程度。"
+      },
+      "tobii_head_center_stabilization_profile0": {
+        "ht": "",
+        "at": "就座时，在你注视屏幕中心附近时稳定视角。"
+      },
+      "tobii_head_view_auto_center_profile0": {
+        "ht": "",
+        "at": "就座时，当你重新注视屏幕中心时自动重置视角。"
+      },
+      "tobii_gaze_input_method_profile1": {
+        "ht": "",
+        "at": "步行时，视线如何移动视角。"
+      },
+      "tobii_camera_boost_value_profile1": {
+        "ht": "",
+        "at": "步行时，注视屏幕边缘时视角额外转动的程度。"
+      },
+      "tobii_camera_boost_gaze_deadzone_profile1": {
+        "ht": "",
+        "at": "步行时，视线需要离开屏幕中心多远，镜头加速才会开始。"
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile1": {
+        "ht": "",
+        "at": "步行时，视角跟随眼睛与跟随头部的比例，从 0（仅眼睛）到 1（仅头部）。"
+      },
+      "tobii_input_mix_gaze_responsiveness_profile1": {
+        "ht": "",
+        "at": "步行时，视角对你注视位置的反应速度。"
+      },
+      "tobii_head_sensitivity_yaw_profile1": {
+        "ht": "",
+        "at": "步行时，头部移动一定幅度时视角左右转动的程度。"
+      },
+      "tobii_head_sensitivity_pitch_profile1": {
+        "ht": "",
+        "at": "步行时，头部移动一定幅度时视角上下倾斜的程度。"
+      },
+      "tobii_head_sensitivity_roll_profile1": {
+        "ht": "",
+        "at": "步行时，头部倾斜一定幅度时视角滚转的程度。"
+      },
+      "tobii_head_center_stabilization_profile1": {
+        "ht": "",
+        "at": "步行时，在你注视屏幕中心附近时稳定视角。"
+      },
+      "tobii_head_view_auto_center_profile1": {
+        "ht": "",
+        "at": "步行时，当你重新注视屏幕中心时自动重置视角。"
+      }
+    },
+    "section_count": {
+      "ht": "",
+      "at": "{count} 项设置"
+    },
+    "section_count_one": {
+      "ht": "",
+      "at": "1 项设置"
+    }
+  },
+  "fps": {
+    "title": {
+      "ht": "",
+      "at": "FPS 配装"
+    },
+    "desc": {
+      "ht": "",
+      "at": "根据你的游戏数据搭配一套步行装备：重量、防护能力，以及武器在不同距离下的表现。"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "游戏数据尚未提取。请提取后查看护甲和武器。"
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "护甲和武器列表未加载。"
+    },
+    "no_armor_data": {
+      "ht": "",
+      "at": "这些游戏数据是在加入 FPS 配装标签页之前提取的，因此没有护甲防护和生命值数据。请重新提取以读取它们。"
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "加载装备"
+    },
+    "loading": {
+      "ht": "",
+      "at": "正在加载护甲和武器…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "清空装备"
+    },
+    "clear_tip": {
+      "ht": "",
+      "at": "卸下所有装备"
+    },
+    "fill_btn": {
+      "ht": "",
+      "at": "补满弹匣"
+    },
+    "fill_tip": {
+      "ht": "",
+      "at": "用携带武器的弹匣填满空的弹匣袋"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "没有已保存的装备"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "装备名称"
+    },
+    "armor_class": {
+      "ht": "",
+      "at": "护甲"
+    },
+    "weapon_dps": {
+      "ht": "",
+      "at": "{weapon} DPS"
+    },
+    "tab_weight": {
+      "ht": "",
+      "at": "重量"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "（空）"
+    },
+    "fits_weapon": {
+      "ht": "",
+      "at": "适用于你的武器"
+    },
+    "section_armor": {
+      "ht": "",
+      "at": "护甲"
+    },
+    "section_weapons": {
+      "ht": "",
+      "at": "武器"
+    },
+    "section_ammo": {
+      "ht": "",
+      "at": "备用弹匣"
+    },
+    "section_throwables": {
+      "ht": "",
+      "at": "投掷物"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "辅助"
+    },
+    "section_medical": {
+      "ht": "",
+      "at": "医疗"
+    },
+    "slot_undersuit": {
+      "ht": "",
+      "at": "内衬服"
+    },
+    "slot_helmet": {
+      "ht": "",
+      "at": "头盔"
+    },
+    "slot_core": {
+      "ht": "",
+      "at": "躯干"
+    },
+    "slot_arms": {
+      "ht": "",
+      "at": "手臂"
+    },
+    "slot_legs": {
+      "ht": "",
+      "at": "腿部"
+    },
+    "slot_backpack": {
+      "ht": "",
+      "at": "背包"
+    },
+    "attach_optics": {
+      "ht": "",
+      "at": "瞄具"
+    },
+    "attach_barrel": {
+      "ht": "",
+      "at": "枪管"
+    },
+    "attach_underbarrel": {
+      "ht": "",
+      "at": "下挂"
+    },
+    "attach_magazine": {
+      "ht": "",
+      "at": "弹匣"
+    },
+    "carried": {
+      "ht": "",
+      "at": "携带"
+    },
+    "speed": {
+      "ht": "",
+      "at": "移动速度"
+    },
+    "storage": {
+      "ht": "",
+      "at": "存储"
+    },
+    "mass_armor": {
+      "ht": "",
+      "at": "护甲"
+    },
+    "mass_weapons": {
+      "ht": "",
+      "at": "武器和配件"
+    },
+    "mass_ammo": {
+      "ht": "",
+      "at": "弹匣"
+    },
+    "mass_gear": {
+      "ht": "",
+      "at": "投掷物和装备"
+    },
+    "mass_cargo": {
+      "ht": "",
+      "at": "额外货物"
+    },
+    "cargo_label": {
+      "ht": "",
+      "at": "背包中的额外货物"
+    },
+    "carrying": {
+      "ht": "",
+      "at": "携带物品"
+    },
+    "carry_value": {
+      "ht": "",
+      "at": "{magazines} 个备用弹匣 · {throwables} 个投掷物 · {consumables} 支注射笔"
+    },
+    "weight_note": {
+      "ht": "",
+      "at": "移动速度来自游戏的负重表，计入你穿戴和携带的所有物品。这是估算值：游戏数据没有明确说明负重表以哪种重量为基准。"
+    },
+    "protection": {
+      "ht": "",
+      "at": "防护"
+    },
+    "col_part": {
+      "ht": "",
+      "at": "命中部位"
+    },
+    "col_armor": {
+      "ht": "",
+      "at": "护甲"
+    },
+    "col_body": {
+      "ht": "",
+      "at": "身体"
+    },
+    "col_ehp": {
+      "ht": "",
+      "at": "有效 HP"
+    },
+    "uncovered": {
+      "ht": "",
+      "at": "无"
+    },
+    "part_head": {
+      "ht": "",
+      "at": "头部"
+    },
+    "part_torso": {
+      "ht": "",
+      "at": "躯干"
+    },
+    "part_arms": {
+      "ht": "",
+      "at": "手臂"
+    },
+    "part_legs": {
+      "ht": "",
+      "at": "腿部"
+    },
+    "temperature": {
+      "ht": "",
+      "at": "温度耐受范围"
+    },
+    "temperature_value": {
+      "ht": "",
+      "at": "{min} 至 {max} °C"
+    },
+    "exposed": {
+      "ht": "",
+      "at": "未覆盖"
+    },
+    "radiation": {
+      "ht": "",
+      "at": "辐射容量"
+    },
+    "radiation_value": {
+      "ht": "",
+      "at": "{capacity}（每秒清除 {rate}）"
+    },
+    "protection_note": {
+      "ht": "",
+      "at": "护甲是覆盖该部位的所有护甲部件对物理伤害的改变。身体是游戏对该部位命中的伤害倍率，没有护甲覆盖时更高。有效 HP 是只命中该部位时，使你 {pool} HP 的生命值归零所需的原始物理伤害。"
+    },
+    "firepower": {
+      "ht": "",
+      "at": "火力"
+    },
+    "no_weapons": {
+      "ht": "",
+      "at": "在武器槽中放入武器以查看其表现。"
+    },
+    "no_damage": {
+      "ht": "",
+      "at": "此武器不造成伤害。"
+    },
+    "alpha": {
+      "ht": "",
+      "at": "每发伤害"
+    },
+    "dps": {
+      "ht": "",
+      "at": "每秒伤害"
+    },
+    "rpm": {
+      "ht": "",
+      "at": "每分钟发射数"
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "伤害"
+    },
+    "stat_per_shot": {
+      "ht": "",
+      "at": "每次射击"
+    },
+    "stat_per_round": {
+      "ht": "",
+      "at": "每发子弹"
+    },
+    "stat_pellets": {
+      "ht": "",
+      "at": "弹丸"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "射速"
+    },
+    "stat_fire_rate": {
+      "ht": "",
+      "at": "射击速度"
+    },
+    "stat_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "stat_velocity": {
+      "ht": "",
+      "at": "初速"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "最大射程"
+    },
+    "stat_drop": {
+      "ht": "",
+      "at": "弹道下坠"
+    },
+    "stat_rounds": {
+      "ht": "",
+      "at": "弹药"
+    },
+    "stat_magazine": {
+      "ht": "",
+      "at": "弹匣"
+    },
+    "stat_mag_dump": {
+      "ht": "",
+      "at": "整个弹匣"
+    },
+    "stat_battery": {
+      "ht": "",
+      "at": "电池"
+    },
+    "stat_beam_range": {
+      "ht": "",
+      "at": "满伤害 / 无伤害距离"
+    },
+    "stat_spread": {
+      "ht": "",
+      "at": "散布"
+    },
+    "stat_recoil": {
+      "ht": "",
+      "at": "后坐力"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "噪音"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "伤害"
+    },
+    "stat_damage_taken": {
+      "ht": "",
+      "at": "承受伤害"
+    },
+    "stat_zoom": {
+      "ht": "",
+      "at": "缩放"
+    },
+    "stat_zeroing": {
+      "ht": "",
+      "at": "归零距离"
+    },
+    "stat_ads": {
+      "ht": "",
+      "at": "瞄准时间"
+    },
+    "stat_mass": {
+      "ht": "",
+      "at": "重量"
+    },
+    "stat_storage": {
+      "ht": "",
+      "at": "存储"
+    },
+    "stat_temp_min": {
+      "ht": "",
+      "at": "最低温度"
+    },
+    "stat_temp_max": {
+      "ht": "",
+      "at": "最高温度"
+    },
+    "stat_blast": {
+      "ht": "",
+      "at": "爆炸"
+    },
+    "stat_radius": {
+      "ht": "",
+      "at": "半径"
+    },
+    "type_thermal": {
+      "ht": "",
+      "at": "热能"
+    },
+    "type_biochemical": {
+      "ht": "",
+      "at": "生化"
+    },
+    "type_stun": {
+      "ht": "",
+      "at": "眩晕"
+    },
+    "rate_burst": {
+      "ht": "",
+      "at": "{rate} 发/分，{shots} 发点射，间隔 {cooldown}"
+    },
+    "rate_charge": {
+      "ht": "",
+      "at": "蓄力 {time}，冷却 {cooldown}"
+    },
+    "magazine_value": {
+      "ht": "",
+      "at": "{rounds} 发（{name}）"
+    },
+    "mag_dump_value": {
+      "ht": "",
+      "at": "{time} 内造成 {damage} 伤害"
+    },
+    "battery_value": {
+      "ht": "",
+      "at": "{rounds}（可射击 {time}）"
+    },
+    "no_magazine": {
+      "ht": "",
+      "at": "未装配"
+    },
+    "no_drop": {
+      "ht": "",
+      "at": "无（能量弹）"
+    },
+    "ballistics": {
+      "ht": "",
+      "at": "弹道"
+    },
+    "gravity": {
+      "ht": "",
+      "at": "重力"
+    },
+    "gravity_none": {
+      "ht": "",
+      "at": "无（太空）"
+    },
+    "zero": {
+      "ht": "",
+      "at": "归零于"
+    },
+    "zero_off": {
+      "ht": "",
+      "at": "关"
+    },
+    "col_range": {
+      "ht": "",
+      "at": "距离"
+    },
+    "col_damage": {
+      "ht": "",
+      "at": "伤害"
+    },
+    "col_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "col_aim": {
+      "ht": "",
+      "at": "弹着点"
+    },
+    "col_flight": {
+      "ht": "",
+      "at": "飞行时间"
+    },
+    "col_shots": {
+      "ht": "",
+      "at": "射击次数"
+    },
+    "col_time": {
+      "ht": "",
+      "at": "时间"
+    },
+    "col_time_down": {
+      "ht": "",
+      "at": "击倒用时"
+    },
+    "ballistics_note": {
+      "ht": "",
+      "at": "弹着点是在按设定归零的瞄具下，子弹相对于瞄准点落在上方（+）还是下方（−）。射击次数是击倒下方所选目标所需的躯干命中次数。"
+    },
+    "no_drop_note": {
+      "ht": "",
+      "at": "这些弹药不受重力影响，会一直直线飞行直到消失。"
+    },
+    "beam_note": {
+      "ht": "",
+      "at": "光束按每秒造成伤害：在第一个距离内为满伤害，到第二个距离时衰减为零。击倒用时按躯干计算。"
+    },
+    "time_to_down": {
+      "ht": "",
+      "at": "击倒用时"
+    },
+    "target": {
+      "ht": "",
+      "at": "目标"
+    },
+    "at_range": {
+      "ht": "",
+      "at": "距离"
+    },
+    "target_none": {
+      "ht": "",
+      "at": "无护甲"
+    },
+    "target_undersuit": {
+      "ht": "",
+      "at": "仅内衬服"
+    },
+    "target_light": {
+      "ht": "",
+      "at": "轻型护甲"
+    },
+    "target_medium": {
+      "ht": "",
+      "at": "中型护甲"
+    },
+    "target_heavy": {
+      "ht": "",
+      "at": "重型护甲"
+    },
+    "target_mine": {
+      "ht": "",
+      "at": "与我的装备相同"
+    },
+    "out_of_range": {
+      "ht": "",
+      "at": "超出了此武器的射程。"
+    },
+    "reload": {
+      "ht": "",
+      "at": "需要换弹"
+    },
+    "ttk_note": {
+      "ht": "",
+      "at": "假设从满生命值开始，按住此射击模式，每发子弹都命中所选部位。扭曲和眩晕不扣除生命值。第一发在 0 秒射出，蓄力射击除外，它需要先蓄力。"
     }
   },
   "tutorial": {
     "welcome": {
       "title": {
         "ht": "",
-        "at": "欢迎使用智慧公民"
+        "at": "欢迎使用 {app}"
       },
       "description": {
         "ht": "",
-        "at": "这段简短的教程将介绍自定义字符串并将结果应用到《星际公民》的核心工作流程。其中许多步骤会自动完成，但也可以按需手动执行。你可以随时跳过。"
+        "at": "这个简短的引导介绍核心流程：自定义字符串，并将结果应用回 Star Citizen。其中许多步骤会自动运行，但你也可以手动执行。你可以随时跳过。"
       }
     },
     "extract": {
@@ -2627,7 +5899,7 @@
       },
       "description": {
         "ht": "",
-        "at": "点击“提取”会解包你已安装游戏的官方本地化文件。如果你当前的文件因补丁而过期，系统应会提示你执行此操作；如果没有，你也可以随时手动运行。提取完成后，字符串会自动重新加载到表格中。"
+        "at": "提取会解包你已安装游戏的原版本地化文件。当补丁使你的副本过期时会提示你运行，你也随时可以在这里运行。提取完成后，字符串会重新加载到表格中。"
       }
     },
     "enhancements": {
@@ -2637,107 +5909,97 @@
       },
       "description": {
         "ht": "",
-        "at": "可选但推荐：增强内容标签页可切换飞船、组件、武器、任务蓝图/奖励以及商品制作的数据统计叠加层。“生成增强内容”会运行从你提取的数据中生成这些叠加层的流程。接下来的几步将逐一介绍此标签页中的各个部分。"
+        "at": "可选但推荐：增强内容页面为舰船、组件、武器、任务蓝图和奖励以及商品制作添加数据说明。“生成增强内容”会根据游戏数据生成它们。接下来的几步会介绍这个页面。"
       }
     },
     "enh_categories": {
       "title": {
         "ht": "",
-        "at": "3. 增强内容：分类"
+        "at": "3. 增强内容：类别"
       },
       "description": {
         "ht": "",
-        "at": "切换生成时运行的增强内容分类。飞船、组件、飞船武器、FPS 武器、任务、任务奖励、商品制作和医疗消耗品均可独立启用。"
-      }
-    },
-    "enh_favorites": {
-      "title": {
-        "ht": "",
-        "at": "4. 增强内容：收藏"
-      },
-      "description": {
-        "ht": "",
-        "at": "选择添加到收藏飞船名称前的前缀字符，使其排在游戏内 ASOP 终端列表的最前面。默认是 *。"
+        "at": "切换生成时要运行的增强内容类别。舰船、组件、舰船武器、FPS 武器、任务、任务奖励、商品制作和医疗消耗品都可以单独启用。"
       }
     },
     "enh_mission_labels": {
       "title": {
         "ht": "",
-        "at": "5. 增强内容：任务标签"
+        "at": "4. 增强内容：任务标签"
       },
       "description": {
         "ht": "",
-        "at": "自定义分区标题（任务详情 / 潜在蓝图 / 物品奖励 / 蓝图数据）、在没有特定阵营等级的任务上显示的经验标签（默认“声望”），以及标题的强调标签（EM3 = 下划线，EM4 = 颜色）。"
+        "at": "自定义章节标题（MISSION DETAILS / POTENTIAL BLUEPRINTS / ITEM REWARDS / BLUEPRINT DATA）、没有声望等级的任务上显示的 XP 标签（默认 Rep），以及标题的强调标记（EM3 = 下划线，EM4 = 颜色）。"
       }
     },
     "enh_tag_builder": {
       "title": {
         "ht": "",
-        "at": "6. 增强内容：标签生成器"
+        "at": "5. 增强内容：标签构建器"
       },
       "description": {
         "ht": "",
-        "at": "构建添加到组件、导弹、飞船武器和商品上的括号名称标签。用 ▲/▼ 重新排序元素，取消勾选可排除，更改缩写长度，选择分隔符和括号，或将标签放在名称之后而不是之前。"
+        "at": "构建添加到组件、导弹、舰船武器和商品名称上的方括号标签。用 ▲/▼ 调整元素顺序，取消勾选以排除，修改缩写长度，选择分隔符和括号，或把标签放在名称之后。预览会实时显示结果。"
       }
     },
     "blueprint_tracker": {
       "title": {
         "ht": "",
-        "at": "7. 蓝图追踪器"
+        "at": "6. 蓝图追踪器"
       },
       "description": {
         "ht": "",
-        "at": "标记你拥有的蓝图。可按名称或任务搜索左侧列表，或按组件类型、等级、尺寸和品级缩小范围，然后用箭头将物品移动到你的已拥有列表。已拥有的蓝图在任务的潜在奖励中出现时会带有 [Owned] 标签，让你一眼就能看出哪些值得追求。"
+        "at": "标记你拥有的蓝图。按名称或任务搜索，或按类型、等级、尺寸和品级筛选，然后用箭头把物品移到已拥有列表。“扫描日志”可以找到你在游戏中获得的蓝图。已拥有的蓝图在任务的可能奖励中出现时，都会带上 [Owned] 标签。"
       }
     },
     "edit": {
       "title": {
         "ht": "",
-        "at": "8. 编辑字符串"
+        "at": "7. 编辑字符串"
       },
       "description": {
         "ht": "",
-        "at": "每一行都是一条本地化记录。双击“自定义值”列中的单元格进行编辑——你的更改会自动保存。★ 列将飞船标记为收藏，使其排在 ASOP 的最前面。"
+        "at": "每一行是一条本地化字符串。双击“自定义值”列中的单元格即可编辑；你的更改会自动保存。★ 列可将舰船标记为收藏，使其在游戏内 ASOP 终端中排在最前。"
       }
     },
     "filter_row": {
       "title": {
         "ht": "",
-        "at": "9. 按列筛选"
+        "at": "8. 按列筛选"
       },
       "description": {
         "ht": "",
-        "at": "列标题下方的搜索框行会在你输入时筛选表格。每个框仅作用于其所属的列（键名、默认值、当前值、自定义值）；跨列的筛选条件以“与”组合。点击框内的 × 可清空它。"
+        "at": "列标题下方的一排搜索框会在你输入时筛选表格。每个搜索框搜索各自的列，多个列的筛选条件会组合生效。上方的类别、状态和复选框筛选可以进一步缩小范围。"
       }
     },
     "editor": {
       "title": {
         "ht": "",
-        "at": "10. 编辑器面板"
+        "at": "9. 编辑器面板"
       },
       "description": {
         "ht": "",
-        "at": "对于较长的字符串，点击“编辑器”打开一个空间更大的侧边停靠编辑区域。该面板会跟随你选择的行；右键点击所选文本可添加下划线/高亮强调。拖动标题栏可将其取消停靠为自由浮动窗口。"
+        "at": "对于较长的字符串，点击“编辑器”打开空间更大的侧边面板。它会跟随你选中的行，其“下划线”和“高亮”按钮可用强调标记包裹所选文本。"
       }
     },
     "preview": {
       "title": {
         "ht": "",
-        "at": "11. 预览面板"
+        "at": "10. 预览面板"
       },
       "description": {
         "ht": "",
-        "at": "每当你选择一行，右侧的这个面板会显示其当前值渲染后的文本。"
+        "at": "选中某一行时，此面板会按游戏的绘制方式显示其当前值。"
       }
     },
     "apply": {
       "title": {
         "ht": "",
-        "at": "12. 应用增强内容"
+        "at": "11. 应用增强内容"
       },
       "description": {
         "ht": "",
-        "at": "“应用”会将合并结果写入游戏的 global.ini。会先创建当前 global.ini 的带时间戳备份（最多保留 5 个，可通过“恢复备份”还原）。"
+        "at": "应用会将合并结果写入游戏的 global.ini。会先为当前 global.ini 创建带时间戳的备份（保留最近五份，“恢复备份”可恢复其中一份）。"
       }
     },
     "cfg_appearance": {
@@ -2747,172 +6009,58 @@
       },
       "description": {
         "ht": "",
-        "at": "选择应用主题（默认 / 浅色 / 深色 / ODW），并可选择禁用新版本的自动教程。"
+        "at": "选择应用主题、舰船名称的收藏前缀，以及更新后是否自动运行此引导。"
       }
     },
     "cfg_sc_install": {
       "title": {
         "ht": "",
-        "at": "14. 配置：星际公民安装"
+        "at": "14. 配置：Star Citizen 安装"
       },
       "description": {
         "ht": "",
-        "at": "你的《星际公民》安装根目录路径（包含 LIVE、PTU、EPTU 等的目录）。安装时会自动检测；如果你的游戏安装在其他位置，可在此编辑。“频道”下拉菜单选择应用读写哪个频道，“语言”下拉菜单则同时切换应用界面和游戏字符串。"
+        "at": "包含 LIVE、PTU、EPTU 等文件夹的目录。它会被自动检测；如果游戏安装在别处，请在这里更改。顶部的频道菜单用于选择应用读取和写入的频道。"
       }
     },
     "cfg_data_folder": {
       "title": {
         "ht": "",
-        "at": "15. 配置：智慧公民数据"
+        "at": "15. 配置：数据文件夹"
       },
       "description": {
         "ht": "",
-        "at": "存放 user.ini、缓存、DataForge 提取内容、生成的增强内容 INI 及备份的位置。默认是 文档\\SCXtool；如果提取或缓存清理速度较慢，请将其移出 OneDrive。"
-      }
-    },
-    "cfg_p4k_extraction": {
-      "title": {
-        "ht": "",
-        "at": "16. 配置：基础本地化"
-      },
-      "description": {
-        "ht": "",
-        "at": "“从 Data.p4k 提取”按钮就在此处。这是基础字符串和增强内容数据的唯一来源——在游戏更新后重新运行以刷新数据。"
+        "at": "user.ini、缓存、生成的增强文件和备份的存放位置。如果提取或清理很慢，请把它移出 OneDrive。"
       }
     },
     "cfg_tools": {
       "title": {
         "ht": "",
-        "at": "17. 配置：工具"
+        "at": "16. 配置：工具"
       },
       "description": {
         "ht": "",
-        "at": "通过冲突解决对话框将外部 INI 导入到你的覆盖项中，或重置当前频道的 user.ini（清除前会自动备份）。"
+        "at": "将外部 INI 导入你的覆盖项（带冲突检查），或重置当前频道的 user.ini（会先备份）。下方的“设置备份”可将你的所有设置迁移到另一台电脑。"
       }
     },
     "help": {
       "title": {
         "ht": "",
-        "at": "18. 帮助与反馈"
+        "at": "17. 帮助"
       },
       "description": {
         "ht": "",
-        "at": "“帮助”按钮会打开一个侧边面板，其中包含完整指南、已知问题列表，以及智慧公民 Discord 频道的反馈链接。到这里，你需要了解的一切就都齐了——祝你好运，公民。"
+        "at": "“帮助”会打开包含完整指南的侧边面板，“教程”可重新播放此引导。开始所需的就是这些。祝你好运，公民。"
       }
-    }
-  },
-  "settings_backup": {
-    "export_dialog_title": {
-      "ht": "",
-      "at": "导出设置备份"
     },
-    "export_done_body": {
-      "ht": "",
-      "at": "你的设置已保存至：\n{path}\n\n包含内容：{n_settings} 项设置，以及以下频道的自定义字符串覆盖：{channels}。\n\n此文件可保存在任何地方——体积很小。使用“导入设置”可在新电脑上或迁移到新便携版本后恢复。"
-    },
-    "export_done_title": {
-      "ht": "",
-      "at": "设置已导出"
-    },
-    "export_failed_body": {
-      "ht": "",
-      "at": "无法写入备份压缩包。\n\n{error_type}：{error}"
-    },
-    "export_failed_title": {
-      "ht": "",
-      "at": "导出失败"
-    },
-    "import_confirm_body": {
-      "ht": "",
-      "at": "此备份由 SCXtool v{version} 于 {when} 创建。\n\n包含 {n_settings} 项设置及以下频道的字符串覆盖：{channels}。\n\n导入将把这些内容叠加到你当前的设置上，并替换所列频道的 user.ini（系统会先为你当前的 user.ini 文件创建快照，因此可通过“恢复 user.ini”撤销）。是否继续？"
-    },
-    "import_confirm_title": {
-      "ht": "",
-      "at": "导入这些设置？"
-    },
-    "import_dialog_title": {
-      "ht": "",
-      "at": "导入设置备份"
-    },
-    "import_done_body_detected": {
-      "ht": "",
-      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n备份中的《星际公民》目录在本机不存在，因此已自动检测为：\n{root}\n\nSCXtool 需要重启以加载你导入的设置。重启后，它将提示你重新生成并应用增强内容。"
-    },
-    "import_done_body_no_install": {
-      "ht": "",
-      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n未在本机找到《星际公民》安装目录——请在重启后于“配置”标签页中设置。\n\nSCXtool 需要重启以加载你导入的设置。"
-    },
-    "import_done_body_restored": {
-      "ht": "",
-      "at": "已导入 {applied} 项设置及以下频道的字符串覆盖：{channels}。\n\n你的《星际公民》目录已从备份中恢复：\n{root}\n\nSCXtool 需要重启以加载你导入的设置。重启后，它将提示你重新生成并应用增强内容。"
-    },
-    "import_done_title": {
-      "ht": "",
-      "at": "设置已导入"
-    },
-    "import_failed_body": {
-      "ht": "",
-      "at": "无法写入导入的覆盖内容。\n\n{error_type}：{error}\n\n未对任何设置进行更改。"
-    },
-    "import_failed_title": {
-      "ht": "",
-      "at": "导入失败"
-    },
-    "import_invalid_body": {
-      "ht": "",
-      "at": "此文件无法导入：\n\n{error}"
-    },
-    "import_invalid_title": {
-      "ht": "",
-      "at": "不是设置备份文件"
-    },
-    "no_channels": {
-      "ht": "",
-      "at": "无"
-    },
-    "post_import_apply_body": {
-      "ht": "",
-      "at": "你的设置已导入。最后一步是根据本机的游戏文件生成增强内容并将其写入游戏。\n\n备份保存的是你的设置，而非生成的游戏文本，因此每台新电脑上都需要执行一次此操作。通常只需几分钟——首次执行时会稍长一些，因为需要解包你的游戏文件。\n\n你也可以稍后通过“应用增强内容”按钮来完成此操作。"
-    },
-    "post_import_apply_later_btn": {
-      "ht": "",
-      "at": "稍后"
-    },
-    "post_import_apply_now_btn": {
-      "ht": "",
-      "at": "立即应用"
-    },
-    "post_import_apply_title": {
-      "ht": "",
-      "at": "即将完成——应用到你的游戏？"
-    },
-    "post_import_no_install_body": {
-      "ht": "",
-      "at": "你导入的设置已加载，但尚未配置《星际公民》安装目录。请在“配置”标签页中设置安装目录，然后使用“应用增强内容”将你的自定义内容写入游戏。"
-    },
-    "post_import_no_install_title": {
-      "ht": "",
-      "at": "设置你的《星际公民》目录"
-    },
-    "relaunch_failed_body": {
-      "ht": "",
-      "at": "SCXtool 无法自行重启。请手动重新启动它——届时你导入的设置将会加载。"
-    },
-    "relaunch_failed_title": {
-      "ht": "",
-      "at": "重启失败"
-    },
-    "restart_later_btn": {
-      "ht": "",
-      "at": "稍后重启"
-    },
-    "restart_now_btn": {
-      "ht": "",
-      "at": "立即重启"
-    },
-    "zip_filter": {
-      "ht": "",
-      "at": "设置备份 (*.zip)"
+    "explorer": {
+      "title": {
+        "ht": "",
+        "at": "12. P4K 浏览器"
+      },
+      "description": {
+        "ht": "",
+        "at": "浏览 Data.p4k 中的所有内容：搜索路径、预览文件（二进制 CryXML 显示为可读的 XML）、提取所选内容、以 XML 记录浏览游戏的 DataForge 数据库，并将游戏数据导出为 JSON。"
+      }
     }
   }
 }

@@ -20,6 +20,19 @@ constexpr QLatin1StringView kCommonSubpaths[] = {
     QLatin1StringView("Games/Roberts Space Industries/StarCitizen"),
 };
 
+constexpr QLatin1StringView kWinePrefixParents[] = {
+    QLatin1StringView("Games"),
+    QLatin1StringView("Games/Heroic/Prefixes/default"),
+    QLatin1StringView(".local/share/bottles/bottles"),
+    QLatin1StringView(".var/app/com.usebottles.bottles/data/bottles/bottles"),
+};
+
+constexpr QLatin1StringView kSteamRoots[] = {
+    QLatin1StringView(".steam/steam"),
+    QLatin1StringView(".local/share/Steam"),
+    QLatin1StringView(".var/app/com.valvesoftware.Steam/.local/share/Steam"),
+};
+
 qint64 newestP4kMtime(const QString &root)
 {
     qint64 newest = 0;
@@ -86,6 +99,49 @@ QStringList scanCommonInstallLocations()
             const QString candidate = QDir(volume.rootPath()).filePath(sub);
             if (isScInstallRoot(candidate))
                 found << QDir::cleanPath(candidate);
+        }
+    }
+#ifndef Q_OS_WIN
+    for (const auto wine = scanWinePrefixes(QDir::homePath(), qEnvironmentVariable("WINEPREFIX"));
+         const QString &root : wine)
+        if (!found.contains(root))
+            found << root;
+#endif
+    return found;
+}
+
+QStringList scanWinePrefixes(const QString &home, const QString &winePrefix)
+{
+    QStringList prefixes;
+    const auto add = [&prefixes](const QString &dir) {
+        const QString clean = QDir::cleanPath(dir);
+        if (!prefixes.contains(clean) && QFileInfo(QDir(clean).filePath(QStringLiteral("drive_c"))).isDir())
+            prefixes << clean;
+    };
+    const auto children = [](const QString &dir) {
+        return QDir(dir).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    };
+    if (!winePrefix.isEmpty())
+        add(winePrefix);
+    if (!home.isEmpty()) {
+        const QDir h(home);
+        add(h.filePath(QStringLiteral(".wine")));
+        for (const QLatin1StringView parent : kWinePrefixParents)
+            for (const auto list = children(h.filePath(parent)); const QFileInfo &child : list)
+                add(child.absoluteFilePath());
+        for (const QLatin1StringView steam : kSteamRoots)
+            for (const auto list = children(h.filePath(steam + QStringLiteral("/steamapps/compatdata")));
+                 const QFileInfo &child : list)
+                add(QDir(child.absoluteFilePath()).filePath(QStringLiteral("pfx")));
+    }
+
+    QStringList found;
+    for (const QString &prefix : std::as_const(prefixes)) {
+        const QDir driveC(QDir(prefix).filePath(QStringLiteral("drive_c")));
+        for (const QLatin1StringView sub : kCommonSubpaths) {
+            const QString candidate = QDir::cleanPath(driveC.filePath(sub));
+            if (!found.contains(candidate) && isScInstallRoot(candidate))
+                found << candidate;
         }
     }
     return found;

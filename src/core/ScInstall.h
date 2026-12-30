@@ -13,6 +13,8 @@ QString normalizeInstallRoot(const QString &path);
 
 QStringList installedChannels(const QString &root);
 
+QStringList scanWinePrefixes(const QString &home, const QString &winePrefix = {});
+
 QStringList scanCommonInstallLocations();
 
 QString pickLiveInstall(const QStringList &candidates);

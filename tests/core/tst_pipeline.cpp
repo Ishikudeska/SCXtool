@@ -130,7 +130,7 @@ private slots:
                                        });
         QVERIFY2(result, result ? "" : result.error().message.c_str());
         QCOMPARE(result->records, std::size_t(2));
-        QVERIFY(steps.contains(QStringLiteral("Converting DataForge records")));
+        QVERIFY(steps.contains(QStringLiteral("progress.converting_dataforge_records")));
 
         const QString records = dataForgeRecordsDir(cache);
         QCOMPARE(readAll(records + QStringLiteral("/entities/scitem/ships/kept.xml")), kKeptXml);

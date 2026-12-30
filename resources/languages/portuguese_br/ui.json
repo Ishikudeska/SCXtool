@@ -1,14 +1,4 @@
 {
-  "branding": {
-    "title": {
-      "ht": "SMART CITIZEN",
-      "at": "SMART CITIZEN"
-    },
-    "tagline": {
-      "ht": "STRINGS APRIMORADAS PARA O STAR CITIZEN",
-      "at": "STRINGS APRIMORADAS PARA O STAR CITIZEN"
-    }
-  },
   "window": {
     "title": {
       "ht": "SCXtool v{version}",
@@ -86,17 +76,21 @@
       "ht": "Legal",
       "at": "Legal"
     },
-    "about_load_failed": {
+    "missions": {
       "ht": "",
-      "at": "Não foi possível carregar as informações de Sobre."
+      "at": "Missões"
     },
-    "faq_load_failed": {
+    "loadout": {
       "ht": "",
-      "at": "Não foi possível carregar o FAQ."
+      "at": "Equipamento da Nave"
     },
-    "legal_load_failed": {
+    "game_settings": {
       "ht": "",
-      "at": "Não foi possível carregar as informações legais."
+      "at": "Configurações do Jogo"
+    },
+    "fps_loadout": {
+      "ht": "",
+      "at": "Equipamento FPS"
     }
   },
   "toolbar": {
@@ -107,14 +101,6 @@
     "restore_backup_btn": {
       "ht": "Restaurar Backup",
       "at": "Restaurar Backup"
-    },
-    "clear_btn": {
-      "ht": "Limpar",
-      "at": "Limpar"
-    },
-    "import_export_btn": {
-      "ht": "Importar / Exportar",
-      "at": "Importar / Exportar"
     },
     "open_loc_dir_btn": {
       "ht": "Abrir Diretório da Localização",
@@ -144,17 +130,9 @@
       "ht": "Limpar Cache",
       "at": "Limpar Cache"
     },
-    "menu_import_ini": {
-      "ht": "Importar INI…",
-      "at": "Importar INI…"
-    },
     "menu_export_ini": {
       "ht": "Exportar INI…",
       "at": "Exportar INI…"
-    },
-    "menu_test_plan": {
-      "ht": "",
-      "at": "Plano de Teste"
     },
     "menu_switch_to_simple": {
       "ht": "",
@@ -180,29 +158,9 @@
       "ht": "",
       "at": "Restaurar um global.ini anterior a partir da pasta de backups. Até 5 backups com carimbo de data/hora são mantidos; o mais antigo é removido quando um novo é criado."
     },
-    "test_plan_tooltip": {
-      "ht": "",
-      "at": "Abrir o Plano de Teste do testador: uma lista de verificação do que mudou nesta versão, com acompanhamento de progresso e um relatório que você pode enviar."
-    },
-    "switch_to_simple_tooltip": {
-      "ht": "",
-      "at": "Mudar para a visualização simplificada de um botão."
-    },
-    "reset_window_proportions_tooltip": {
-      "ht": "",
-      "at": "Restaura o tamanho da janela, o layout dos painéis e a largura das colunas do editor de strings para os padrões."
-    },
     "more_tooltip": {
       "ht": "",
       "at": "Mais ações: restaurar um backup, limpar localização ou cache, importar ou exportar, abrir a pasta de localização"
-    },
-    "osiris_github_tooltip": {
-      "ht": "",
-      "at": "Abrir a organização do Osiris DevWorks no GitHub"
-    },
-    "feedback_tooltip": {
-      "ht": "",
-      "at": "Abrir o canal do Discord do SCXtool para feedback, relatos de bugs e votação em recursos futuros (requer entrar no Discord da Osiris DevWorks)."
     },
     "apply_enabled_tooltip": {
       "ht": "",
@@ -211,18 +169,6 @@
     "apply_disabled_tooltip": {
       "ht": "",
       "at": "Já aplicado — nada mudou desde a última aplicação ao jogo."
-    },
-    "feedback_fallback_text": {
-      "ht": "",
-      "at": "Feedback, bugs e votação de recursos"
-    },
-    "paypal_fallback_text": {
-      "ht": "",
-      "at": "Doar via PayPal"
-    },
-    "venmo_fallback_text": {
-      "ht": "",
-      "at": "Venmo"
     }
   },
   "filters": {
@@ -380,14 +326,6 @@
       "ht": "Selecione uma linha para visualizar o texto renderizado.",
       "at": "Selecione uma linha para visualizar o texto renderizado."
     },
-    "context_underline": {
-      "ht": "",
-      "at": "Sublinhar"
-    },
-    "context_highlight": {
-      "ht": "",
-      "at": "Destacar"
-    },
     "editor_underline_tooltip": {
       "ht": "",
       "at": "Sublinhar o texto selecionado (envolve-o em <EM3>...</EM3>)"
@@ -399,10 +337,6 @@
     "column_filter_tooltip": {
       "ht": "",
       "at": "Filtrar a coluna {column}. Os filtros entre colunas se combinam com E."
-    },
-    "column_filter_placeholder": {
-      "ht": "",
-      "at": "Filtrar {column}…"
     },
     "editor_dock_title": {
       "ht": "",
@@ -460,9 +394,25 @@
       "ht": "",
       "at": "Copiado: {loc_key}"
     },
-    "pyperclip_missing": {
+    "star_tooltip_add": {
       "ht": "",
-      "at": "pyperclip não instalado"
+      "at": "Clique para marcar como favorito"
+    },
+    "star_tooltip_remove": {
+      "ht": "",
+      "at": "Favorito — clique para remover"
+    },
+    "order_tooltip": {
+      "ht": "",
+      "at": "Ordem: clique duas vezes para definir um número para a ordenação ASOP"
+    },
+    "owned_tooltip_owned": {
+      "ht": "",
+      "at": "Blueprint obtido — gerencie a posse na página Rastreador de Blueprints"
+    },
+    "owned_tooltip_ownable": {
+      "ht": "",
+      "at": "Blueprint obtível — marque como obtido na página Rastreador de Blueprints"
     }
   },
   "config": {
@@ -498,6 +448,30 @@
       "ht": "Pré-visualizar Aplicar",
       "at": "Pré-visualizar Aplicar"
     },
+    "backup_group": {
+      "ht": "",
+      "at": "Backup de Configurações"
+    },
+    "backup_desc": {
+      "ht": "",
+      "at": "Salve todas as suas configurações (preferências, configurações de tags, sua pasta do Star Citizen e suas substituições de texto personalizadas para cada canal) em um único arquivo de backup pequeno. Importe em um PC novo, após descompactar uma versão portátil nova, ou para desfazer uma configuração errada. Os backups funcionam entre versões do SCXtool. Os caches do jogo não são incluídos; eles se reconstroem automaticamente a partir dos arquivos do seu jogo."
+    },
+    "export_settings_btn": {
+      "ht": "",
+      "at": "Exportar Configurações..."
+    },
+    "export_settings_tooltip": {
+      "ht": "",
+      "at": "Salve suas preferências, pasta do Star Citizen e substituições de texto personalizadas em um pequeno zip de backup (poucos KB). Guarde onde quiser (nuvem, pendrive) e importe depois, em qualquer versão do SCXtool, para restaurar suas configurações."
+    },
+    "import_settings_btn": {
+      "ht": "",
+      "at": "Importar Configurações..."
+    },
+    "import_settings_tooltip": {
+      "ht": "",
+      "at": "Restaura um zip de backup de configurações feito por qualquer versão do SCXtool. Seus arquivos user.ini atuais são salvos primeiro, sua pasta do Star Citizen é restaurada (ou detectada automaticamente se o caminho do backup não estiver neste PC), e o SCXtool reinicia com as configurações importadas."
+    },
     "check_updates_btn": {
       "ht": "Verificar por atualizações",
       "at": "Verificar por atualizações"
@@ -521,10 +495,6 @@
     "star_citizen_group": {
       "ht": "Star Citizen",
       "at": "Star Citizen"
-    },
-    "installation_label": {
-      "ht": "Instalação",
-      "at": "Instalação"
     },
     "installation_desc": {
       "ht": "Caminho para a raiz da instalação do Star Citizen (o diretório que contém LIVE, PTU, EPTU, HOTFIX, TECH-PREVIEW).",
@@ -554,25 +524,9 @@
       "ht": "",
       "at": "Defina uma URL para o global.ini de cada idioma. Ao trocar para esse idioma, o SCXtool o baixa e o usa como strings base, em vez da extração em inglês do Data.p4k. O download fica em cache por idioma e só é baixado novamente quando houver alterações. Deixe um campo em branco para usar o padrão incluído (se houver)."
     },
-    "base_localization_label": {
-      "ht": "Localização Base",
-      "at": "Localização Base"
-    },
-    "base_localization_desc": {
-      "ht": "Extrai o arquivo global.ini do Data.p4k instalado para obter as strings originais do jogo, que sempre correspondem à sua versão instalada.",
-      "at": "Extrai o arquivo global.ini do Data.p4k instalado para obter as strings originais do jogo, que sempre correspondem à sua versão instalada."
-    },
     "extract_btn": {
       "ht": "Extrair do Data.p4k",
       "at": "Extrair do Data.p4k"
-    },
-    "data_group": {
-      "ht": "Dados do SCXtool",
-      "at": "Dados do SCXtool"
-    },
-    "data_desc": {
-      "ht": "Pasta para o user.ini, o cache de código-fonte, os arquivos INI aprimorados e os backups. Mova-a para fora da pasta “Documentos” sincronizada com o OneDrive caso a limpeza do cache falhe. O cache XML do DataForge tem seu próprio caminho abaixo — ele ocupa cerca de 1,4 GB, por isso a configuração padrão o mantém automaticamente fora do OneDrive.",
-      "at": "Pasta para o user.ini, o cache de código-fonte, os arquivos INI aprimorados e os backups. Mova-a para fora da pasta “Documentos” sincronizada com o OneDrive caso a limpeza do cache falhe. O cache XML do DataForge tem seu próprio caminho abaixo — ele ocupa cerca de 1,4 GB, por isso a configuração padrão o mantém automaticamente fora do OneDrive."
     },
     "app_data_label": {
       "ht": "Pasta de dados do app:",
@@ -593,10 +547,6 @@
     "p4k_desc": {
       "ht": "Extrai o arquivo global.ini do Data.p4k instalado para obter as strings originais do jogo, que sempre correspondem à sua versão instalada.",
       "at": "Extrai o arquivo global.ini do Data.p4k instalado para obter as strings originais do jogo, que sempre correspondem à sua versão instalada."
-    },
-    "p4k_status_found_with_base": {
-      "ht": "Data.p4k encontrado  |  Última atualização do base.ini: {date}",
-      "at": "Data.p4k encontrado  |  Última atualização do base.ini: {date}"
     },
     "p4k_status_found_no_base": {
       "ht": "Data.p4k encontrado  |  base.ini ainda não foi extraído",
@@ -638,45 +588,9 @@
       "ht": "",
       "at": "{count} arquivo(s) movido(s) para a nova pasta de dados."
     },
-    "migrate_data_failed_title": {
-      "ht": "",
-      "at": "Falha na Migração"
-    },
-    "migrate_data_failed_body": {
-      "ht": "",
-      "at": "Não foi possível migrar seus dados:\n{error}"
-    },
-    "channel_not_installed_title": {
-      "ht": "Canal não instalado",
-      "at": "Canal não instalado"
-    },
-    "channel_not_installed_body": {
-      "ht": "{channel} não está instalado na raiz atual. Instale pelo RSI Launcher ou escolha um canal diferente.",
-      "at": "{channel} não está instalado na raiz atual. Instale pelo RSI Launcher ou escolha um canal diferente."
-    },
     "invalid_data_folder_title": {
       "ht": "Pasta de Dados inválida",
       "at": "Pasta de Dados inválida"
-    },
-    "invalid_cache_folder_title": {
-      "ht": "Pasta de Cache inválida",
-      "at": "Pasta de Cache inválida"
-    },
-    "dataforge_cache_changed_title": {
-      "ht": "Alterado o caminho do cache do DataForge",
-      "at": "Alterado o caminho do cache do DataForge"
-    },
-    "dataforge_cache_changed_body": {
-      "ht": "Para alterar o caminho do cache do DataForge, é necessário reextrair o arquivo do Data.p4k.\n\nO que deve acontecer com o cache anterior após a conclusão da reextração?",
-      "at": "Para alterar o caminho do cache do DataForge, é necessário reextrair o arquivo do Data.p4k.\n\nO que deve acontecer com o cache anterior após a conclusão da reextração?"
-    },
-    "re_extract_delete_old": {
-      "ht": "Reextrair e apagar o antigo",
-      "at": "Reextrair e apagar o antigo"
-    },
-    "re_extract_keep_old": {
-      "ht": "Reextrair e manter o antigo",
-      "at": "Reextrair e manter o antigo"
     },
     "preview_title": {
       "ht": "Aplicar Pré-visualização",
@@ -738,10 +652,6 @@
       "ht": "",
       "at": "Canal do Star Citizen de onde ler o Data.p4k e onde gravar o global.ini. Canais sem Data.p4k sob a raiz de instalação ficam desabilitados. Trocar de canal recarrega imediatamente as strings com os dados do novo canal."
     },
-    "channel_not_installed_tooltip": {
-      "ht": "",
-      "at": "{channel} não está instalado — nenhum Data.p4k em {path}"
-    },
     "language_tooltip": {
       "ht": "",
       "at": "Idioma a aplicar ao jogo. As chaves ausentes da tradução retornam automaticamente ao inglês."
@@ -798,17 +708,9 @@
       "ht": "",
       "at": "Esta pasta está dentro do OneDrive:\n\n{path}\n\nO OneDrive pode sincronizar e até esvaziar esses arquivos, o que já causou perda de edições. Uma pasta local fora do OneDrive é fortemente recomendada.\n\nUsar esta pasta do OneDrive mesmo assim?"
     },
-    "dataforge_cache_old_new": {
-      "ht": "",
-      "at": "Antigo: {old}\nNovo: {new}"
-    },
     "channel_not_installed_hint": {
       "ht": "",
       "at": "⚠ {channel} não está instalado nesta raiz — escolha outro canal"
-    },
-    "preview_merge_failed": {
-      "ht": "",
-      "at": "Falha ao pré-visualizar a mesclagem: {error}"
     },
     "game_path_placeholder": {
       "ht": "",
@@ -817,30 +719,6 @@
     "language_source_placeholder": {
       "ht": "",
       "at": "https://…/global.ini"
-    },
-    "backup_group": {
-      "ht": "",
-      "at": "Backup de Configurações"
-    },
-    "backup_desc": {
-      "ht": "",
-      "at": "Salve todas as suas configurações (preferências, configurações de tags, sua pasta do Star Citizen e suas substituições de texto personalizadas para cada canal) em um único arquivo de backup pequeno. Importe em um PC novo, após descompactar uma versão portátil nova, ou para desfazer uma configuração errada. Os backups funcionam entre versões do SCXtool. Os caches do jogo não são incluídos; eles se reconstroem automaticamente a partir dos arquivos do seu jogo."
-    },
-    "export_settings_btn": {
-      "ht": "",
-      "at": "Exportar Configurações..."
-    },
-    "export_settings_tooltip": {
-      "ht": "",
-      "at": "Salve suas preferências, pasta do Star Citizen e substituições de texto personalizadas em um pequeno zip de backup (poucos KB). Guarde onde quiser (nuvem, pendrive) e importe depois, em qualquer versão do SCXtool, para restaurar suas configurações."
-    },
-    "import_settings_btn": {
-      "ht": "",
-      "at": "Importar Configurações..."
-    },
-    "import_settings_tooltip": {
-      "ht": "",
-      "at": "Restaura um zip de backup de configurações feito por qualquer versão do SCXtool. Seus arquivos user.ini atuais são salvos primeiro, sua pasta do Star Citizen é restaurada (ou detectada automaticamente se o caminho do backup não estiver neste PC), e o SCXtool reinicia com as configurações importadas."
     }
   },
   "enhancements": {
@@ -896,18 +774,6 @@
       "ht": "Gerar Aprimoramentos",
       "at": "Gerar Aprimoramentos"
     },
-    "favorites_group": {
-      "ht": "Favoritos",
-      "at": "Favoritos"
-    },
-    "favorites_desc": {
-      "ht": "Um prefixo configurável é adicionado aos nomes das naves marcadas com asterisco na lista de naves gerada, para que elas apareçam no topo da lista de seleção de naves no jogo.",
-      "at": "Um prefixo configurável é adicionado aos nomes das naves marcadas com asterisco na lista de naves gerada, para que elas apareçam no topo da lista de seleção de naves no jogo."
-    },
-    "sort_prefix_label": {
-      "ht": "Ordernar prefixo:",
-      "at": "Ordernar prefixo:"
-    },
     "tag_builder_group": {
       "ht": "Criador de tags",
       "at": "Criador de tags"
@@ -915,10 +781,6 @@
     "tag_builder_desc": {
       "ht": "Personaliza as etiquetas de nome entre colchetes em componentes, mísseis e armas da nave. As alterações entram em vigor após clicar em “Aplicar alterações nas tags” e executar novamente a opção “Gerar Aprimoramentos”.",
       "at": "Personaliza as etiquetas de nome entre colchetes em componentes, mísseis e armas da nave. As alterações entram em vigor após clicar em “Aplicar alterações nas tags” e executar novamente a opção “Gerar Aprimoramentos”."
-    },
-    "preview_label": {
-      "ht": "Pré-visualizar:",
-      "at": "Pré-visualizar:"
     },
     "annotate_mission_descs_cb": {
       "ht": "Anotar componentes nas descrições das missões",
@@ -935,10 +797,6 @@
     "edit_mapping_btn": {
       "ht": "Editar mapeamento...",
       "at": "Editar mapeamento..."
-    },
-    "blueprints_group": {
-      "ht": "",
-      "at": "Blueprints"
     },
     "blueprints_desc": {
       "ht": "",
@@ -1016,10 +874,6 @@
       "ht": "",
       "at": "Escaneando {file}…"
     },
-    "bp_scan_finishing": {
-      "ht": "",
-      "at": "Finalizando…"
-    },
     "bp_scan_no_path": {
       "ht": "",
       "at": "Nenhum caminho de instalação do Star Citizen está configurado, então não há logs para escanear. Defina a pasta do jogo na aba Config primeiro."
@@ -1060,10 +914,6 @@
       "ht": "",
       "at": "Já atualizado — nada que afete a saída gerada (categorias, campos de missão, opções de estatísticas/nomes, Criador de tags) mudou desde a última execução."
     },
-    "favorite_prefix_tooltip": {
-      "ht": "",
-      "at": "Caractere adicionado antes dos nomes de naves favoritas para que apareçam no topo da lista de naves no jogo. Clique em Aplicar Prefixo após alterar para atualizar todos os favoritos existentes."
-    },
     "rep_xp_label_tooltip": {
       "ht": "",
       "at": "Rótulo para missões sem nome de patente (ex.: 'Rep: +100 XP')"
@@ -1071,14 +921,6 @@
     "header_em_tooltip": {
       "ht": "",
       "at": "Estilo dos cabeçalhos de seção: Sublinhado (EM3) ou Texto azul (EM4)"
-    },
-    "prefix_enabled_tooltip": {
-      "ht": "",
-      "at": "Salvar o prefixo selecionado e atualizar todos os favoritos existentes para usá-lo"
-    },
-    "prefix_disabled_tooltip": {
-      "ht": "",
-      "at": "Já aplicado — o prefixo selecionado corresponde aos seus favoritos atuais."
     },
     "annotate_mission_descs_tooltip": {
       "ht": "",
@@ -1096,14 +938,6 @@
       "ht": "",
       "at": "Já salvo — nenhuma alteração no Criador de tags desde o último salvamento."
     },
-    "generating_enhancements_tooltip": {
-      "ht": "",
-      "at": "Gerando aprimoramentos…"
-    },
-    "extracting_dataforge_tooltip": {
-      "ht": "",
-      "at": "Extraindo o DataForge do Data.p4k…"
-    },
     "tag_move_up_tooltip": {
       "ht": "",
       "at": "Mover este elemento para cima"
@@ -1119,30 +953,6 @@
     "tag_edit_mapping_row_btn": {
       "ht": "",
       "at": "Editar mapeamento…"
-    },
-    "tag_mapping_tooltip_ordinance": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo de cada tipo de rastreamento (ex.: Infrared → I / IR / Infrared)."
-    },
-    "tag_mapping_tooltip_damage": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo de cada tipo de dano (ex.: Energy → E / EN / Energy)."
-    },
-    "tag_mapping_tooltip_type": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo de cada tipo de componente (ex.: Shield Generator → SH / SHLD / Shield)."
-    },
-    "tag_mapping_tooltip_label": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo do rótulo de fabricação (ex.: Crafting → CF / Craft / Crafting)."
-    },
-    "tag_mapping_tooltip_collection": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo do rótulo de coleção (ex.: Collection → Col / Collect / Collection)."
-    },
-    "tag_mapping_tooltip_default": {
-      "ht": "",
-      "at": "Editar o texto Curto / Médio / Longo de cada classe (ex.: Military → M / MIL / Military)."
     },
     "mission_detail_fields_heading": {
       "ht": "",
@@ -1390,10 +1200,6 @@
       "ht": "",
       "at": "Atualiza a tag [Owned] nos nomes de blueprints na tabela de strings para refletir sua lista atual de adquiridos."
     },
-    "apply_owned_tag_tooltip_disabled": {
-      "ht": "",
-      "at": "Já está atualizado: sua lista de adquiridos não mudou desde a última aplicação."
-    },
     "owned_tags_refreshed": {
       "ht": "",
       "at": "Tags [Owned] atualizadas para corresponder à sua lista de Adquiridos atual."
@@ -1444,7 +1250,7 @@
     },
     "export_failed_body": {
       "ht": "",
-      "at": "Não foi possível gravar o arquivo.\n\n{error_type}: {error}"
+      "at": "Não foi possível gravar o arquivo.\n\n{error}"
     },
     "export_done_title": {
       "ht": "",
@@ -1489,22 +1295,6 @@
     "import_skipped_note": {
       "ht": "",
       "at": "{skipped} outros do arquivo não são rastreados pelo SCXtool no momento e foram ignorados."
-    },
-    "show_skipped_btn": {
-      "ht": "",
-      "at": "Mostrar Blueprints Ignorados"
-    },
-    "hide_skipped_btn": {
-      "ht": "",
-      "at": "Ocultar Blueprints Ignorados"
-    },
-    "show_added_btn": {
-      "ht": "",
-      "at": "Mostrar Blueprints Adicionados"
-    },
-    "hide_added_btn": {
-      "ht": "",
-      "at": "Ocultar Blueprints Adicionados"
     }
   },
   "log": {
@@ -1558,10 +1348,6 @@
       "ht": "Importar Conflitos",
       "at": "Importar Conflitos"
     },
-    "conflicts_group": {
-      "ht": "Conflitos ({count} chaves)",
-      "at": "Conflitos ({count} chaves)"
-    },
     "keep_all_btn": {
       "ht": "Mantenha Tudo Atualizado",
       "at": "Mantenha Tudo Atualizado"
@@ -1570,10 +1356,6 @@
       "ht": "Importar Tudo",
       "at": "Importar Tudo"
     },
-    "col_key": {
-      "ht": "Chave",
-      "at": "Chave"
-    },
     "col_current_value": {
       "ht": "Valor Atual",
       "at": "Valor Atual"
@@ -1581,10 +1363,6 @@
     "col_imported_value": {
       "ht": "Valor Importado",
       "at": "Valor Importado"
-    },
-    "col_resolution": {
-      "ht": "Resolução",
-      "at": "Resolução"
     },
     "resolution_keep": {
       "ht": "Manter Atual",
@@ -1601,34 +1379,6 @@
     "resolution_prepend": {
       "ht": "Colocar antes dos importados",
       "at": "Colocar antes dos importados"
-    },
-    "resolution_custom": {
-      "ht": "Personalizado...",
-      "at": "Personalizado..."
-    },
-    "custom_value_title": {
-      "ht": "Valor Personalizado",
-      "at": "Valor Personalizado"
-    },
-    "custom_value_prompt": {
-      "ht": "Insira um valor personalizado para a chave:\n{loc_key}",
-      "at": "Insira um valor personalizado para a chave:\n{loc_key}"
-    },
-    "auto_add_summary": {
-      "ht": "{count} chaves serão adicionadas automaticamente.",
-      "at": "{count} chaves serão adicionadas automaticamente."
-    },
-    "excluded_summary": {
-      "ht": "{count} chaves excluídas (não estão no arquivo base.ini).",
-      "at": "{count} chaves excluídas (não estão no arquivo base.ini)."
-    },
-    "keep_all_tooltip": {
-      "ht": "",
-      "at": "Resolver todos os conflitos mantendo seu valor existente e descartando o importado."
-    },
-    "import_all_tooltip": {
-      "ht": "",
-      "at": "Resolver todos os conflitos aceitando o valor importado e substituindo o existente."
     }
   },
   "coach": {
@@ -1703,14 +1453,6 @@
     "no_game_path": {
       "ht": "Configure o caminho de instalação do jogo na aba “Config”",
       "at": "Configure o caminho de instalação do jogo na aba “Config”"
-    },
-    "missing_sources_title": {
-      "ht": "Fontes ausentes",
-      "at": "Fontes ausentes"
-    },
-    "missing_sources_body": {
-      "ht": "Não foi possível carregar as seguintes fontes ativadas:\n\n  {names}\n\nSuas personalizações NÃO serão incluídas no arquivo aplicado.\n\nDeseja aplicar mesmo assim?",
-      "at": "Não foi possível carregar as seguintes fontes ativadas:\n\n  {names}\n\nSuas personalizações NÃO serão incluídas no arquivo aplicado.\n\nDeseja aplicar mesmo assim?"
     },
     "apply_status": {
       "ht": "Aplicado ao jogo | {user_count} edições de usuários | {enhancement_count} aprimoramentos",
@@ -1892,14 +1634,6 @@
       "ht": "Não foi possível redefinir o arquivo user.ini:\n\n{error}\n\nO arquivo ainda está aberto. Feche qualquer outro aplicativo que possa tê-lo aberto (editor de texto, cliente de sincronização) e tente novamente.",
       "at": "Não foi possível redefinir o arquivo user.ini:\n\n{error}\n\nO arquivo ainda está aberto. Feche qualquer outro aplicativo que possa tê-lo aberto (editor de texto, cliente de sincronização) e tente novamente."
     },
-    "no_sources_body": {
-      "ht": "Nenhuma fonte de dados configurada. Configure as fontes de dados na aba “Config”.",
-      "at": "Nenhuma fonte de dados configurada. Configure as fontes de dados na aba “Config”."
-    },
-    "merge_failed": {
-      "ht": "Falha na Mesclagem",
-      "at": "Falha na Mesclagem"
-    },
     "merging_sources": {
       "ht": "Mesclando fontes...",
       "at": "Mesclando fontes..."
@@ -1952,14 +1686,6 @@
       "ht": "",
       "at": "{count} linhas copiadas para a área de transferência."
     },
-    "copy_error_title": {
-      "ht": "",
-      "at": "Erro ao Copiar"
-    },
-    "copy_error_body": {
-      "ht": "",
-      "at": "Falha ao copiar para a área de transferência: {error}"
-    },
     "unapplied_changes_title": {
       "ht": "",
       "at": "Alterações Não Aplicadas"
@@ -1976,45 +1702,9 @@
       "ht": "",
       "at": "Sair Sem Aplicar"
     },
-    "browse_ini_tooltip": {
-      "ht": "",
-      "at": "Escolher um arquivo .ini local para importar."
-    },
-    "generate_now_tooltip": {
-      "ht": "",
-      "at": "Executar agora a extração do DataForge + o pipeline de aprimoramentos. Leva alguns minutos na primeira vez."
-    },
-    "skip_generate_tooltip": {
-      "ht": "",
-      "at": "Continuar sem gerar aprimoramentos. Você pode executá-lo depois na aba Aprimoramentos."
-    },
-    "crash_error_title": {
-      "ht": "",
-      "at": "SCXtool — Erro"
-    },
-    "show_log_btn": {
-      "ht": "",
-      "at": "Mostrar log"
-    },
-    "dismiss_btn": {
-      "ht": "",
-      "at": "Dispensar"
-    },
-    "suppressed_errors_suffix": {
-      "ht": "",
-      "at": "\n\n(+{count} erro(s) adicional(is) suprimido(s) — consulte a aba Log para detalhes)"
-    },
     "failed_to_delete_global_ini": {
       "ht": "",
       "at": "Falha ao excluir global.ini: {error}"
-    },
-    "failed_to_merge_sources": {
-      "ht": "",
-      "at": "Falha ao mesclar as fontes: {error}"
-    },
-    "failed_to_load_sources": {
-      "ht": "",
-      "at": "Falha ao carregar as fontes: {error}"
     },
     "app_title": {
       "ht": "",
@@ -2027,6 +1717,30 @@
     "reset_proportions_body": {
       "ht": "",
       "at": "Redefinir o tamanho da janela, o layout dos painéis e a largura das colunas do editor de strings para os padrões?\n\nOs tamanhos salvos serão esquecidos. Suas configurações e dados de localização não são afetados."
+    },
+    "clear_cache_body": {
+      "ht": "",
+      "at": "Os seguintes arquivos em cache serão excluídos:\n\n{files}\n\nSerá preciso extrair o base.ini do Data.p4k novamente antes de carregar os textos."
+    },
+    "cache_cleared_body": {
+      "ht": "",
+      "at": "{count} item(ns) excluído(s) do cache."
+    },
+    "cache_clear_failed_suffix": {
+      "ht": "",
+      "at": "\n\nFalha ao excluir:\n{files}"
+    },
+    "dataforge_cache_body": {
+      "ht": "",
+      "at": "Limpar também o cache de entidades do DataForge?\n\nRecriá-lo leva um tempinho.\n\nO cache do DataForge guarda os dados de entidades extraídos usados para gerar as estatísticas de naves e armas. Mantenha-o se você só quer atualizar os textos de localização.\n\nLimpar o cache do DataForge?"
+    },
+    "localization_dir_not_found_body": {
+      "ht": "",
+      "at": "Pasta de localização não encontrada:\n{path}\n\nVerifique o caminho de instalação do jogo na página Config."
+    },
+    "reset_user_ini_body": {
+      "ht": "",
+      "at": "Isso removerá todas as alterações de texto personalizadas do canal {channel}.\n\nArquivo: {path}\nTamanho: {size} KB\n\nUm backup com data e hora será salvo ao lado do original (user.ini.bak-AAAAMMDD-HHMMSS); para restaurar, renomeie-o de volta para user.ini.\n\nIsso NÃO altera o global.ini do jogo: para reverter o que o jogo mostra, aplique novamente após a redefinição ou use Restaurar Backup.\n\nContinuar?"
     }
   },
   "progress": {
@@ -2038,10 +1752,6 @@
       "ht": "",
       "at": "Criando entradas de strings..."
     },
-    "computing_sort_keys": {
-      "ht": "",
-      "at": "Calculando chaves de ordenação..."
-    },
     "ready": {
       "ht": "",
       "at": "Pronto"
@@ -2050,61 +1760,13 @@
       "ht": "",
       "at": "Aplicando patches do DataForge…"
     },
-    "loading_generator": {
-      "ht": "",
-      "at": "Carregando o gerador de aprimoramentos..."
-    },
     "generating_enhancements": {
       "ht": "",
       "at": "Gerando aprimoramentos (pode levar alguns minutos na primeira execução)..."
     },
-    "unp4k_launch": {
-      "ht": "",
-      "at": "Iniciando o unp4k, isso pode levar um minuto..."
-    },
-    "unp4k_launch_short": {
-      "ht": "",
-      "at": "Iniciando o unp4k…"
-    },
-    "copy_global": {
-      "ht": "",
-      "at": "Copiando o global.ini extraído para o cache..."
-    },
     "copy_global_short": {
       "ht": "",
       "at": "Copiando o global.ini extraído…"
-    },
-    "extract_dcb": {
-      "ht": "",
-      "at": "Extraindo Game2.dcb do Data.p4k…"
-    },
-    "unforge": {
-      "ht": "",
-      "at": "Convertendo o banco de dados do DataForge, isso leva vários minutos…"
-    },
-    "unforge_short": {
-      "ht": "",
-      "at": "Convertendo o banco DataForge…"
-    },
-    "caching_entities": {
-      "ht": "",
-      "at": "Armazenando arquivos de entidades em cache…"
-    },
-    "snapshot_diff": {
-      "ht": "",
-      "at": "Capturando o cache para o diff…"
-    },
-    "syncing_sources": {
-      "ht": "",
-      "at": "Sincronizando fontes..."
-    },
-    "starting_up_title": {
-      "ht": "",
-      "at": "Iniciando"
-    },
-    "enhancements_label": {
-      "ht": "",
-      "at": "Gerando localizações aprimoradas a partir do DataForge…\n\nIsso pode levar alguns minutos na primeira execução."
     },
     "generating_enhancements_title": {
       "ht": "",
@@ -2117,6 +1779,74 @@
     "reloading_after_user_ini_restore": {
       "ht": "",
       "at": "Recarregando {channel} após restaurar o user.ini..."
+    },
+    "reloading_after_user_ini_reset": {
+      "ht": "",
+      "at": "Recarregando {channel} após redefinir o user.ini..."
+    },
+    "reading_file": {
+      "ht": "",
+      "at": "Lendo {file}"
+    },
+    "converting_dataforge_records": {
+      "ht": "",
+      "at": "Convertendo os registros do DataForge"
+    },
+    "converting_vehicles": {
+      "ht": "",
+      "at": "Convertendo as definições de veículos"
+    },
+    "replacing_dataforge_cache": {
+      "ht": "",
+      "at": "Substituindo o cache do DataForge"
+    },
+    "reading_game_settings": {
+      "ht": "",
+      "at": "Lendo as definições das configurações do jogo"
+    },
+    "done": {
+      "ht": "",
+      "at": "Concluído"
+    },
+    "building_game_data": {
+      "ht": "",
+      "at": "Gerando os dados do jogo"
+    },
+    "wrote_file": {
+      "ht": "",
+      "at": "{path} gravado"
+    },
+    "loaded_base_ini": {
+      "ht": "",
+      "at": "base.ini carregado ({count} chaves)"
+    },
+    "built_ammo_lookups": {
+      "ht": "",
+      "at": "Tabelas de munição criadas"
+    },
+    "built_item_lookups": {
+      "ht": "",
+      "at": "Tabelas de itens criadas"
+    },
+    "built_ship_lookups": {
+      "ht": "",
+      "at": "Tabelas de controladores e blindagem de naves criadas"
+    },
+    "built_reputation_lookup": {
+      "ht": "",
+      "at": "Tabela de reputação criada"
+    },
+    "built_standings_lookups": {
+      "ht": "",
+      "at": "Tabelas de patentes e trilhas criadas"
+    },
+    "finished_job": {
+      "ht": "",
+      "at": "{name} concluído"
+    },
+    "wrote_output_files": {
+      "ht": "",
+      "at": "Todos os arquivos de saída foram gravados"
     }
   },
   "status_bar": {
@@ -2140,33 +1870,13 @@
       "ht": "Falha na verificação",
       "at": "Falha na verificação"
     },
-    "update_indicator_available": {
-      "ht": "v{current} · atualização disponível",
-      "at": "v{current} · atualização disponível"
-    },
-    "update_indicator_up_to_date": {
-      "ht": "v{current} · atualizado",
-      "at": "v{current} · atualizado"
-    },
-    "update_indicator_failed": {
-      "ht": "v{current} · falha na verificação",
-      "at": "v{current} · falha na verificação"
-    },
-    "open_release_page_tooltip": {
+    "settings_exported": {
       "ht": "",
-      "at": "Abrir a página de lançamento da v{version}"
+      "at": "Backup de configuracoes exportado"
     },
     "downloading_ini": {
       "ht": "",
       "at": "Baixando arquivo INI..."
-    },
-    "starting_up": {
-      "ht": "",
-      "at": "Iniciando — sincronizando fontes..."
-    },
-    "generating_enhancements_background": {
-      "ht": "",
-      "at": "Gerando aprimoramentos em segundo plano…"
     },
     "enhancements_generated_applying": {
       "ht": "",
@@ -2192,57 +1902,13 @@
       "ht": "",
       "at": "Canal: {channel}"
     },
-    "channel_switched_extracting": {
-      "ht": "",
-      "at": "Mudou para {channel} — extraindo Data.p4k…"
-    },
     "channel_switched_reloading": {
       "ht": "",
       "at": "Mudou para {channel} — recarregando fontes…"
     },
-    "data_folder_changed_extracting": {
-      "ht": "",
-      "at": "Pasta de dados alterada para {data_dir} — extraindo Data.p4k…"
-    },
-    "data_folder_changed_reloading": {
-      "ht": "",
-      "at": "Pasta de dados alterada para {data_dir} — recarregando fontes…"
-    },
-    "cache_folder_changed": {
-      "ht": "",
-      "at": "Pasta do cache do DataForge alterada — re-extraindo do Data.p4k…"
-    },
-    "syncing_source": {
-      "ht": "",
-      "at": "Sincronizando {source_name}..."
-    },
-    "source_updated": {
-      "ht": "",
-      "at": "atualizado ↑"
-    },
-    "source_offline": {
-      "ht": "",
-      "at": "(offline?)"
-    },
     "entry_count": {
       "ht": "",
       "at": "{count} entradas"
-    },
-    "override_count_suffix": {
-      "ht": "",
-      "at": " | {count} substituições"
-    },
-    "manifest_missing": {
-      "ht": "",
-      "at": "SC {channel} (manifesto ausente)"
-    },
-    "settings_exported": {
-      "ht": "",
-      "at": "Backup de configuracoes exportado"
-    },
-    "window_proportions_reset": {
-      "ht": "",
-      "at": "Proporções da janela redefinidas."
     }
   },
   "import_flow": {
@@ -2336,10 +2002,6 @@
       "ht": "",
       "at": "Selecionar o backup a restaurar"
     },
-    "file_filter": {
-      "ht": "",
-      "at": "Arquivos de backup (*.bak_*);;Arquivos INI (*.ini);;Todos os arquivos (*)"
-    },
     "success_body": {
       "ht": "",
       "at": "Backup restaurado de:\n{name}"
@@ -2412,7 +2074,7 @@
     },
     "restore_failed_body": {
       "ht": "",
-      "at": "O SCXtool não conseguiu restaurar o snapshot:\n\n{error_type}: {error}"
+      "at": "O SCXtool não conseguiu restaurar o snapshot:\n\n{error}"
     },
     "restored_title": {
       "ht": "",
@@ -2456,42 +2118,6 @@
       "ht": "",
       "at": "Gerar Aprimoramentos"
     },
-    "category_singular": {
-      "ht": "",
-      "at": "categoria de aprimoramento está"
-    },
-    "category_plural": {
-      "ht": "",
-      "at": "categorias de aprimoramento estão"
-    },
-    "missing_categories_body": {
-      "ht": "",
-      "at": "{count} {noun} faltando.\nSelecione quais gerar.\nVocê pode mudar isso depois na aba Aprimoramentos."
-    },
-    "missing_category_label": {
-      "ht": "",
-      "at": "{label}  (faltando)"
-    },
-    "dataforge_auto_extract_note": {
-      "ht": "",
-      "at": "Os dados do DataForge serão extraídos automaticamente se ainda não estiverem em cache.\nA primeira execução leva alguns minutos."
-    },
-    "generate_btn": {
-      "ht": "",
-      "at": "Gerar"
-    },
-    "skip_btn": {
-      "ht": "",
-      "at": "Pular"
-    },
-    "dataforge_extracting_background": {
-      "ht": "",
-      "at": "Extraindo DataForge em segundo plano — isso leva vários minutos…"
-    },
-    "dataforge_extracting_label": {
-      "ht": "",
-      "at": "Extraindo DataForge do Data.p4k — isso leva vários minutos…"
-    },
     "dataforge_extraction_title": {
       "ht": "",
       "at": "Extração do DataForge"
@@ -2508,14 +2134,6 @@
       "ht": "",
       "at": "DataForge extraído — gerando aprimoramentos…"
     },
-    "dataforge_extraction_failed": {
-      "ht": "",
-      "at": "Falha na extração do DataForge — consulte a aba Log para detalhes"
-    },
-    "p4k_extracting_label": {
-      "ht": "",
-      "at": "Extraindo global.ini do Data.p4k..."
-    },
     "p4k_extraction_title": {
       "ht": "",
       "at": "Extração P4K"
@@ -2523,14 +2141,6 @@
     "extraction_error_title": {
       "ht": "",
       "at": "Erro de extração"
-    },
-    "p4k_locked": {
-      "ht": "",
-      "at": "O Star Citizen parece estar atualizando agora. Os arquivos do jogo (Data.p4k) estão bloqueados por outro programa, geralmente o RSI Launcher baixando ou verificando uma atualização.\n\nAguarde todas as atualizações e verificações terminarem no RSI Launcher e tente novamente."
-    },
-    "dataforge_timeout": {
-      "ht": "",
-      "at": "A conversão do banco de dados do jogo passou de 30 minutos e foi interrompida.\n\nBanco de dados encontrado: {dcb} ({size} MB) em:\n{path}\n\nUma instalação íntegra converte em bem menos de um minuto. Normalmente isso significa que o SCXtool está lendo a pasta errada do Star Citizen. Uma instalação antiga ou remanescente no disco parece válida, mas contém arquivos de jogo desatualizados.\n\nAbra o RSI Launcher e verifique o local de instalação exibido. Se não for o caminho acima, corrija-o na aba Config do SCXtool. Se for o mesmo caminho, execute \"Verify Files\" no launcher."
     }
   },
   "apply": {
@@ -2540,7 +2150,7 @@
     },
     "cannot_save_edits_body": {
       "ht": "",
-      "at": "O SCXtool não conseguiu gravar suas edições em:\n\n  {path}\n\n{error_type}: {error}\n\nO arquivo do jogo NÃO foi modificado. Causas comuns:\n  • Antivírus / Acesso controlado a pastas do Windows bloqueando gravações na pasta do jogo\n  • O arquivo user.ini está aberto em outro programa\n  • O disco está somente leitura ou sem espaço\n\nResolva o problema e aplique novamente."
+      "at": "O SCXtool não conseguiu gravar suas edições em:\n\n  {path}\n\n{error}\n\nO arquivo do jogo NÃO foi modificado. Causas comuns:\n  • Antivírus / Acesso controlado a pastas do Windows bloqueando gravações na pasta do jogo\n  • O arquivo user.ini está aberto em outro programa\n  • O disco está somente leitura ou sem espaço\n\nResolva o problema e aplique novamente."
     },
     "applied_body": {
       "ht": "",
@@ -2549,259 +2159,33 @@
     "failed_body": {
       "ht": "",
       "at": "Falha ao aplicar ao jogo: {error}"
-    }
-  },
-  "test_plan": {
-    "intro": {
+    },
+    "restore_note_restored": {
       "ht": "",
-      "at": "Percorra cada item nesta build e marque-o conforme verificar. Seu progresso é salvo automaticamente. Ao terminar, use Copiar relatório ou Enviar para compartilhar o que encontrou."
+      "at": "\n\nO arquivo anterior foi restaurado a partir do backup:\n{name}"
     },
-    "tester_label": {
+    "restore_note_none": {
       "ht": "",
-      "at": "Testador:"
+      "at": "\n\nNenhum backup estava disponível para restaurar."
     },
-    "tester_placeholder": {
+    "enhancement_block_none": {
       "ht": "",
-      "at": "Seu nome ou apelido"
+      "at": "  Aprimoramentos do {app}: 0"
     },
-    "submit_btn": {
+    "enhancement_block": {
       "ht": "",
-      "at": "Enviar para o Discord"
-    },
-    "no_webhook_tooltip": {
-      "ht": "",
-      "at": "Nenhum webhook do Discord configurado. Defina a variável de ambiente {env_var} (ou a configuração test_plan/webhook_url) para habilitar o envio. Use Copiar relatório enquanto isso."
-    },
-    "copy_report_btn": {
-      "ht": "",
-      "at": "Copiar relatório"
-    },
-    "reset_btn": {
-      "ht": "",
-      "at": "Redefinir"
-    },
-    "notes_label": {
-      "ht": "",
-      "at": "Feedback adicional (opcional):"
-    },
-    "notes_placeholder": {
-      "ht": "",
-      "at": "Descreva bugs, surpresas ou sugestões..."
-    },
-    "copied_status": {
-      "ht": "",
-      "at": "Relatório copiado para a área de transferência."
-    },
-    "copy_failed_status": {
-      "ht": "",
-      "at": "Não foi possível copiar o relatório para a área de transferência."
-    },
-    "reset_status": {
-      "ht": "",
-      "at": "Checklist redefinida."
-    },
-    "no_webhook_status": {
-      "ht": "",
-      "at": "Nenhum webhook do Discord configurado."
-    },
-    "sending_status": {
-      "ht": "",
-      "at": "Enviando relatório para o Discord..."
-    }
-  },
-  "tutorial": {
-    "welcome": {
-      "title": {
-        "ht": "",
-        "at": "Bem-vindo ao SCXtool"
-      },
-      "description": {
-        "ht": "",
-        "at": "Este tour rápido apresenta o fluxo principal: personalizar strings e aplicar o resultado de volta ao Star Citizen. Muitas dessas etapas são executadas automaticamente, mas também podem ser feitas manualmente se necessário. Você pode pular a qualquer momento."
-      }
-    },
-    "extract": {
-      "title": {
-        "ht": "",
-        "at": "1. Extrair do Data.p4k"
-      },
-      "description": {
-        "ht": "",
-        "at": "Clicar em Extrair descompacta o arquivo de localização original do jogo instalado. O app deve sugerir essa extração quando seu arquivo ficar desatualizado após um patch; se não sugerir, você sempre pode executá-la manualmente. As strings recarregam na tabela automaticamente quando a extração termina."
-      }
-    },
-    "enhancements": {
-      "title": {
-        "ht": "",
-        "at": "2. Aprimoramentos"
-      },
-      "description": {
-        "ht": "",
-        "at": "Opcional, mas recomendado: a aba Aprimoramentos ativa sobreposições de estatísticas para naves, componentes, armas, blueprints/recompensas de missão e fabricação de commodities. Gerar Aprimoramentos executa o processo que produz essas sobreposições a partir dos dados extraídos. As próximas etapas percorrem as seções desta aba."
-      }
-    },
-    "enh_categories": {
-      "title": {
-        "ht": "",
-        "at": "3. Aprimoramentos: Categorias"
-      },
-      "description": {
-        "ht": "",
-        "at": "Escolha quais categorias de aprimoramentos rodam ao Gerar. Naves, componentes, armas de nave, armas FPS, missões, recompensas de missão, fabricação de mercadorias e consumíveis médicos podem ser ativados de forma independente."
-      }
-    },
-    "enh_favorites": {
-      "title": {
-        "ht": "",
-        "at": "4. Aprimoramentos: Favoritos"
-      },
-      "description": {
-        "ht": "",
-        "at": "Escolha o caractere de prefixo adicionado aos nomes das naves favoritas para que elas apareçam no topo do terminal ASOP no jogo. O padrão é *."
-      }
-    },
-    "enh_mission_labels": {
-      "title": {
-        "ht": "",
-        "at": "5. Aprimoramentos: Rótulos de Missão"
-      },
-      "description": {
-        "ht": "",
-        "at": "Personalize os cabeçalhos de seção (MISSION DETAILS / POTENTIAL BLUEPRINTS / ITEM REWARDS / BLUEPRINT DATA), o rótulo de XP exibido em missões sem um rank de reputação específico (padrão Rep) e a tag de ênfase (EM3 = sublinhado, EM4 = cor) dos cabeçalhos."
-      }
-    },
-    "enh_tag_builder": {
-      "title": {
-        "ht": "",
-        "at": "6. Aprimoramentos: Criador de Tags"
-      },
-      "description": {
-        "ht": "",
-        "at": "Monte as tags entre colchetes adicionadas aos nomes de componentes, mísseis, armas de nave e commodities. Reordene os elementos com ▲/▼, desmarque para excluir, mude o tamanho das abreviações, escolha o separador e os colchetes, ou coloque a tag depois do nome em vez de antes."
-      }
-    },
-    "edit": {
-      "title": {
-        "ht": "",
-        "at": "7. Editar strings"
-      },
-      "description": {
-        "ht": "",
-        "at": "Cada linha é um registro de localização. Dê um duplo clique em uma célula da coluna Valor Personalizado para editar; suas alterações são salvas automaticamente. A coluna ★ marca naves como favoritas para que elas subam ao topo do ASOP."
-      }
-    },
-    "filter_row": {
-      "title": {
-        "ht": "",
-        "at": "8. Filtrar por coluna"
-      },
-      "description": {
-        "ht": "",
-        "at": "A fileira de caixas de busca sob os cabeçalhos filtra a tabela enquanto você digita. Cada caixa atua na própria coluna (Chave, Valor Padrão, Valor Atual, Valor Personalizado); filtros de colunas diferentes se combinam com E. Clique no × dentro de uma caixa para limpá-la."
-      }
-    },
-    "editor": {
-      "title": {
-        "ht": "",
-        "at": "9. Painel do Editor"
-      },
-      "description": {
-        "ht": "",
-        "at": "Para strings mais longas, clique em Editor para abrir uma área de edição acoplada na lateral, com mais espaço. O painel acompanha a linha selecionada; clique com o botão direito no texto selecionado para aplicar Sublinhar / Destacar. Arraste a barra de título para desacoplá-lo em uma janela flutuante."
-      }
-    },
-    "preview": {
-      "title": {
-        "ht": "",
-        "at": "10. Painel de Pré-visualização"
-      },
-      "description": {
-        "ht": "",
-        "at": "Sempre que você seleciona uma linha, este painel à direita mostra o texto renderizado do valor atual."
-      }
-    },
-    "apply": {
-      "title": {
-        "ht": "",
-        "at": "11. Aplicar ao Jogo"
-      },
-      "description": {
-        "ht": "",
-        "at": "Aplicar grava o resultado mesclado no global.ini do jogo. Um backup com data e hora do global.ini atual é criado antes (até 5 são mantidos, restauráveis em Restaurar Backup)."
-      }
-    },
-    "cfg_appearance": {
-      "title": {
-        "ht": "",
-        "at": "12. Config: Aparência"
-      },
-      "description": {
-        "ht": "",
-        "at": "Escolha o tema do app (Padrão / Claro / Escuro / ODW) e, se quiser, desative o tour automático a cada nova versão."
-      }
-    },
-    "cfg_sc_install": {
-      "title": {
-        "ht": "",
-        "at": "13. Config: Instalação do Star Citizen"
-      },
-      "description": {
-        "ht": "",
-        "at": "Caminho para a raiz da instalação do Star Citizen (o diretório que contém LIVE, PTU, EPTU, etc.). Detectado automaticamente na instalação; edite aqui se o jogo estiver em outro lugar. O menu Canal escolhe qual canal o app lê e grava, e o menu Idioma troca tanto a interface do app quanto as strings do jogo."
-      }
-    },
-    "cfg_data_folder": {
-      "title": {
-        "ht": "",
-        "at": "14. Config: Dados do SCXtool"
-      },
-      "description": {
-        "ht": "",
-        "at": "Onde ficam o user.ini, os caches, a extração do DataForge, os INI de aprimoramento gerados e os backups. O padrão é Documents\\SCXtool; mova para fora do OneDrive se a extração ou a limpeza do cache estiver lenta."
-      }
-    },
-    "cfg_p4k_extraction": {
-      "title": {
-        "ht": "",
-        "at": "15. Config: Localização Base"
-      },
-      "description": {
-        "ht": "",
-        "at": "O botão Extrair do Data.p4k fica aqui. Esta é a única fonte das strings base e dos dados de aprimoramento; execute novamente após cada patch do jogo para atualizar."
-      }
-    },
-    "cfg_tools": {
-      "title": {
-        "ht": "",
-        "at": "16. Config: Ferramentas"
-      },
-      "description": {
-        "ht": "",
-        "at": "Importe um INI externo para suas personalizações pela caixa de resolução de conflitos, ou redefina seu user.ini do canal ativo (com backup automático antes de limpar)."
-      }
-    },
-    "help": {
-      "title": {
-        "ht": "",
-        "at": "17. Ajuda e feedback"
-      },
-      "description": {
-        "ht": "",
-        "at": "O botão Ajuda abre um painel lateral com o guia completo, a lista de Problemas Conhecidos e um link para o canal do SCXtool no Discord. Isso é tudo o que você precisa para começar: boa sorte, cidadão."
-      }
-    },
-    "blueprint_tracker": {
-      "title": {
-        "ht": "",
-        "at": "7. Rastreador de Blueprints"
-      },
-      "description": {
-        "ht": "",
-        "at": "Marque os blueprints que você possui. Busque na lista da esquerda por nome ou missão, ou refine por Tipo, Classe, Tamanho e Grau de componente, e então use as setas para mover itens para a sua lista de adquiridos. Blueprints adquiridos recebem uma tag [Owned] onde quer que apareçam nas recompensas potenciais de uma missão, para você ver de relance o que ainda vale caçar."
-      }
+      "at": "  Aprimoramentos do {app} ({total} no total):\n{lines}"
     }
   },
   "settings_backup": {
+    "zip_filter": {
+      "ht": "",
+      "at": "Backup de configurações (*.zip)"
+    },
+    "no_channels": {
+      "ht": "",
+      "at": "nenhum"
+    },
     "export_dialog_title": {
       "ht": "",
       "at": "Exportar Backup de Configurações"
@@ -2820,43 +2204,11 @@
     },
     "export_failed_body": {
       "ht": "",
-      "at": "Não foi possível gravar o zip de backup.\n\n{error_type}: {error}"
+      "at": "Não foi possível gravar o zip de backup.\n\n{error}"
     },
     "import_dialog_title": {
       "ht": "",
       "at": "Importar Backup de Configurações"
-    },
-    "import_confirm_title": {
-      "ht": "",
-      "at": "Importar estas configurações?"
-    },
-    "import_confirm_body": {
-      "ht": "",
-      "at": "Backup feito com SCXtool v{version} em {when}.\n\nContém {n_settings} configurações e substituições de texto para: {channels}.\n\nImportar sobrepõe isso às suas configurações atuais e substitui o user.ini dos canais listados (seus arquivos user.ini atuais são salvos primeiro, então isso é reversível via Restaurar user.ini). Continuar?"
-    },
-    "import_done_title": {
-      "ht": "",
-      "at": "Configurações Importadas"
-    },
-    "import_done_body_detected": {
-      "ht": "",
-      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nA pasta do Star Citizen do backup não está neste PC, então foi detectada automaticamente:\n{root}\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas. Após reiniciar, ele oferecerá regenerar e aplicar seus aprimoramentos."
-    },
-    "import_done_body_no_install": {
-      "ht": "",
-      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nNenhuma instalação do Star Citizen foi encontrada neste PC; defina-a na aba Configuração após reiniciar.\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas."
-    },
-    "import_done_body_restored": {
-      "ht": "",
-      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nSua pasta do Star Citizen foi restaurada a partir do backup:\n{root}\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas. Após reiniciar, ele oferecerá regenerar e aplicar seus aprimoramentos."
-    },
-    "import_failed_title": {
-      "ht": "",
-      "at": "Falha ao Importar"
-    },
-    "import_failed_body": {
-      "ht": "",
-      "at": "Não foi possível gravar as substituições importadas.\n\n{error_type}: {error}\n\nNenhuma configuração foi alterada."
     },
     "import_invalid_title": {
       "ht": "",
@@ -2866,53 +2218,3849 @@
       "ht": "",
       "at": "Este arquivo não pôde ser importado:\n\n{error}"
     },
-    "no_channels": {
+    "import_confirm_title": {
       "ht": "",
-      "at": "nenhum"
+      "at": "Importar estas configurações?"
     },
-    "post_import_apply_title": {
+    "import_confirm_body": {
       "ht": "",
-      "at": "Quase Pronto: Aplicar ao Seu Jogo?"
+      "at": "Backup feito com SCXtool v{version} em {when}.\n\nContém {n_settings} configurações e substituições de texto para: {channels}.\n\nImportar sobrepõe isso às suas configurações atuais e substitui o user.ini dos canais listados (seus arquivos user.ini atuais são salvos primeiro, então isso é reversível via Restaurar user.ini). Continuar?"
     },
-    "post_import_apply_body": {
+    "import_failed_title": {
       "ht": "",
-      "at": "Suas configurações foram importadas. A última etapa é gerar seus aprimoramentos a partir dos arquivos de jogo deste PC e gravá-los no jogo.\n\nOs backups guardam suas configurações, não o texto de jogo gerado, então isso precisa ser feito uma vez em cada PC novo. Geralmente leva alguns minutos, um pouco mais na primeira vez, enquanto os arquivos do jogo são descompactados.\n\nVocê também pode fazer isso depois com o botão Aplicar Aprimoramentos."
+      "at": "Falha ao Importar"
     },
-    "post_import_apply_now_btn": {
+    "import_failed_body": {
       "ht": "",
-      "at": "Aplicar Agora"
+      "at": "Não foi possível gravar as substituições importadas.\n\n{error}\n\nNenhuma configuração foi alterada."
     },
-    "post_import_apply_later_btn": {
+    "import_done_title": {
+      "ht": "",
+      "at": "Configurações Importadas"
+    },
+    "import_done_body_restored": {
+      "ht": "",
+      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nSua pasta do Star Citizen foi restaurada a partir do backup:\n{root}\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas. Após reiniciar, ele oferecerá regenerar e aplicar seus aprimoramentos."
+    },
+    "import_done_body_detected": {
+      "ht": "",
+      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nA pasta do Star Citizen do backup não está neste PC, então foi detectada automaticamente:\n{root}\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas. Após reiniciar, ele oferecerá regenerar e aplicar seus aprimoramentos."
+    },
+    "import_done_body_no_install": {
+      "ht": "",
+      "at": "{applied} configurações e substituições de texto importadas para: {channels}.\n\nNenhuma instalação do Star Citizen foi encontrada neste PC; defina-a na aba Configuração após reiniciar.\n\nO SCXtool precisa reiniciar para carregar suas configurações importadas."
+    }
+  },
+  "scx": {
+    "yes": {
+      "ht": "",
+      "at": "Sim"
+    },
+    "no": {
+      "ht": "",
+      "at": "Não"
+    },
+    "ok": {
+      "ht": "",
+      "at": "OK"
+    },
+    "cancel": {
+      "ht": "",
+      "at": "Cancelar"
+    },
+    "cancelling": {
+      "ht": "",
+      "at": "Cancelando…"
+    },
+    "later": {
       "ht": "",
       "at": "Depois"
     },
-    "post_import_no_install_title": {
+    "applying": {
       "ht": "",
-      "at": "Defina Sua Pasta do Star Citizen"
+      "at": "Aplicando ao jogo…"
     },
-    "post_import_no_install_body": {
+    "channel_label": {
       "ht": "",
-      "at": "Suas configurações importadas foram carregadas, mas nenhuma instalação do Star Citizen está configurada ainda. Defina a pasta de instalação na aba Configuração e use Aplicar Aprimoramentos para colocar suas personalizações no jogo."
+      "at": "Canal:"
     },
-    "relaunch_failed_title": {
+    "not_installed": {
       "ht": "",
-      "at": "Falha ao Reiniciar"
+      "at": "não instalado"
     },
-    "relaunch_failed_body": {
+    "detecting_install": {
       "ht": "",
-      "at": "O SCXtool não conseguiu reiniciar sozinho. Inicie-o novamente manualmente; suas configurações importadas serão carregadas então."
+      "at": "Procurando o Star Citizen…"
     },
-    "restart_now_btn": {
+    "no_install_found": {
       "ht": "",
-      "at": "Reiniciar Agora"
+      "at": "Nenhuma instalação do Star Citizen foi encontrada nos locais habituais deste PC. Escolha a pasta que contém sua pasta LIVE ou PTU na página Config."
     },
-    "restart_later_btn": {
+    "not_an_install": {
       "ht": "",
-      "at": "Reiniciar Depois"
+      "at": "{path} não parece uma instalação do Star Citizen: não tem nenhuma pasta LIVE, PTU, EPTU, HOTFIX ou TECH-PREVIEW."
     },
-    "zip_filter": {
+    "generate_missing_body": {
       "ht": "",
-      "at": "Backup de configurações (*.zip)"
+      "at": "Faltam {count} arquivo(s) de aprimoramentos ativados para este canal e idioma. Gerar agora a partir do Data.p4k?"
+    },
+    "generate_now": {
+      "ht": "",
+      "at": "Gerar Agora"
+    },
+    "reloading_extracted": {
+      "ht": "",
+      "at": "Recarregando com o base.ini extraído…"
+    },
+    "footer_counts": {
+      "ht": "",
+      "at": "{total} textos · {modified} modificados · {enhanced} aprimorados"
+    },
+    "tab_explorer": {
+      "ht": "",
+      "at": "Explorador P4K"
+    },
+    "tagline": {
+      "ht": "",
+      "at": "KIT DE LOCALIZAÇÃO PARA STAR CITIZEN"
+    },
+    "no_backups": {
+      "ht": "",
+      "at": "Nenhum backup ainda: um é criado sempre que você aplica ao jogo."
+    },
+    "restore": {
+      "ht": "",
+      "at": "Restaurar"
+    },
+    "close": {
+      "ht": "",
+      "at": "Fechar"
+    },
+    "import_btn": {
+      "ht": "",
+      "at": "Importar"
+    },
+    "open_btn": {
+      "ht": "",
+      "at": "Abrir"
+    },
+    "detect_btn": {
+      "ht": "",
+      "at": "Detectar"
+    },
+    "detect_tooltip": {
+      "ht": "",
+      "at": "Procurar nas unidades deste PC a instalação do Star Citizen mantida pelo RSI Launcher."
+    },
+    "p4k_status_fresh": {
+      "ht": "",
+      "at": "Data.p4k encontrado  |  base.ini está atualizado"
+    },
+    "p4k_status_stale": {
+      "ht": "",
+      "at": "Data.p4k encontrado  |  base.ini é mais antigo que o jogo: extraia novamente"
+    },
+    "data_group": {
+      "ht": "",
+      "at": "Dados do App"
+    },
+    "data_desc": {
+      "ht": "",
+      "at": "Pasta para o user.ini, o cache de textos, os INIs de aprimoramentos e os backups. Não a deixe em Documentos sincronizados com o OneDrive. O cache do DataForge (cerca de 1,4 GB) fica em uma pasta própria."
+    },
+    "dataforge_moved_body": {
+      "ht": "",
+      "at": "A pasta do cache do DataForge mudou. Extrair o DataForge na nova pasta agora? Até lá, gerar aprimoramentos vai extraí-lo primeiro."
+    },
+    "favorite_prefix_label": {
+      "ht": "",
+      "at": "Prefixo de favoritos:"
+    },
+    "favorite_prefix_tooltip": {
+      "ht": "",
+      "at": "Caracteres colocados antes do nome de uma nave favorita, para que os favoritos apareçam primeiro no jogo. Alterá-lo atualiza o prefixo de todos os favoritos."
+    },
+    "import_summary": {
+      "ht": "",
+      "at": "{added} chave(s) nova(s) serão adicionadas e {excluded} chave(s) que não estão no base.ini serão ignoradas. {conflicts} chave(s) já têm outro valor no seu user.ini: escolha o que manter em cada uma."
+    },
+    "category_generated": {
+      "ht": "",
+      "at": "Gerado para este canal e idioma"
+    },
+    "category_missing": {
+      "ht": "",
+      "at": "Ainda não gerado: clique em Gerar Aprimoramentos"
+    },
+    "tag_cat_components": {
+      "ht": "",
+      "at": "Componentes"
+    },
+    "tag_cat_missiles": {
+      "ht": "",
+      "at": "Mísseis"
+    },
+    "tag_cat_ship_weapons": {
+      "ht": "",
+      "at": "Armas de Nave"
+    },
+    "tag_cat_commodities": {
+      "ht": "",
+      "at": "Mercadorias"
+    },
+    "tag_cat_mission_titles": {
+      "ht": "",
+      "at": "Títulos de Missão"
+    },
+    "copy_all": {
+      "ht": "",
+      "at": "Copiar Tudo"
+    },
+    "browse": {
+      "ht": "",
+      "at": "Procurar…"
+    },
+    "explorer_title": {
+      "ht": "",
+      "at": "Explorador P4K"
+    },
+    "explorer_open_channel": {
+      "ht": "",
+      "at": "Abrir Data.p4k"
+    },
+    "explorer_open_channel_tip": {
+      "ht": "",
+      "at": "Abrir o arquivo do canal selecionado:\n{path}"
+    },
+    "explorer_open_other": {
+      "ht": "",
+      "at": "Abrir Outro Arquivo…"
+    },
+    "explorer_load_forge": {
+      "ht": "",
+      "at": "Navegar pelos Registros do DataForge"
+    },
+    "explorer_forge_loaded": {
+      "ht": "",
+      "at": "Registros do DataForge Carregados"
+    },
+    "explorer_load_forge_tip": {
+      "ht": "",
+      "at": "Ler o banco de dados do jogo (Game2.dcb) e listar cada registro como XML em uma pasta virtual ao lado dele."
+    },
+    "explorer_export_gamedata": {
+      "ht": "",
+      "at": "Exportar Dados do Jogo…"
+    },
+    "explorer_export_gamedata_tip": {
+      "ht": "",
+      "at": "Gravar game_data.json (naves, itens, mercadorias e mais) a partir do banco de dados do jogo no arquivo."
+    },
+    "explorer_not_open": {
+      "ht": "",
+      "at": "Nenhum arquivo aberto"
+    },
+    "explorer_empty": {
+      "ht": "",
+      "at": "Abra um Data.p4k para navegar pelos arquivos. O arquivo do canal selecionado abre automaticamente quando ele está instalado."
+    },
+    "explorer_no_archive": {
+      "ht": "",
+      "at": "Nenhum arquivo encontrado em:\n{path}\n\nDefina sua pasta do Star Citizen na página Config ou abra outro arquivo."
+    },
+    "explorer_opening": {
+      "ht": "",
+      "at": "Abrindo o arquivo"
+    },
+    "explorer_reading_directory": {
+      "ht": "",
+      "at": "Lendo a lista de arquivos…"
+    },
+    "explorer_building_tree": {
+      "ht": "",
+      "at": "Montando a árvore de pastas…"
+    },
+    "explorer_open_failed": {
+      "ht": "",
+      "at": "Não foi possível abrir o arquivo"
+    },
+    "explorer_no_dcb": {
+      "ht": "",
+      "at": "Este arquivo não tem banco de dados do DataForge (Data/Game2.dcb)."
+    },
+    "explorer_loading_forge": {
+      "ht": "",
+      "at": "Carregando o DataForge"
+    },
+    "explorer_reading_dcb": {
+      "ht": "",
+      "at": "Lendo {name}…"
+    },
+    "explorer_forge_failed": {
+      "ht": "",
+      "at": "Não foi possível ler o banco de dados do DataForge"
+    },
+    "explorer_summary": {
+      "ht": "",
+      "at": "{entries} arquivos · {size}"
+    },
+    "explorer_summary_records": {
+      "ht": "",
+      "at": "{count} registros"
+    },
+    "explorer_search_placeholder": {
+      "ht": "",
+      "at": "Pesquisar caminhos (texto, ou um padrão como *.dcb ou Data/*/global.ini)"
+    },
+    "explorer_clear_search": {
+      "ht": "",
+      "at": "Limpar"
+    },
+    "explorer_searching": {
+      "ht": "",
+      "at": "Pesquisando…"
+    },
+    "explorer_results": {
+      "ht": "",
+      "at": "{count} resultados"
+    },
+    "explorer_results_capped": {
+      "ht": "",
+      "at": "{count} resultados (mostrando os primeiros {shown})"
+    },
+    "explorer_reveal": {
+      "ht": "",
+      "at": "Mostrar na Árvore"
+    },
+    "explorer_col_name": {
+      "ht": "",
+      "at": "Nome"
+    },
+    "explorer_col_size": {
+      "ht": "",
+      "at": "Tamanho"
+    },
+    "explorer_col_packed": {
+      "ht": "",
+      "at": "Compactado"
+    },
+    "explorer_col_method": {
+      "ht": "",
+      "at": "Método"
+    },
+    "explorer_files_count": {
+      "ht": "",
+      "at": "{count} arquivos"
+    },
+    "explorer_record": {
+      "ht": "",
+      "at": "Registro do DataForge"
+    },
+    "explorer_encrypted": {
+      "ht": "",
+      "at": "Criptografado"
+    },
+    "explorer_info_size": {
+      "ht": "",
+      "at": "{size} ({bytes} bytes)"
+    },
+    "explorer_info_packed": {
+      "ht": "",
+      "at": "{size} compactado"
+    },
+    "explorer_folder_info": {
+      "ht": "",
+      "at": "{files} arquivos · {size} ({packed} compactado)"
+    },
+    "explorer_record_info": {
+      "ht": "",
+      "at": "Registro {name} · {type}"
+    },
+    "explorer_record_empty": {
+      "ht": "",
+      "at": "Este registro não tem conteúdo; o unforge não grava nenhum arquivo para ele."
+    },
+    "explorer_preview_none": {
+      "ht": "",
+      "at": "Selecione um arquivo para visualizá-lo"
+    },
+    "explorer_preview_loading": {
+      "ht": "",
+      "at": "Carregando a visualização…"
+    },
+    "explorer_preview_cryxml": {
+      "ht": "",
+      "at": "CryXML mostrado como XML"
+    },
+    "explorer_preview_truncated": {
+      "ht": "",
+      "at": "mostrando os primeiros {count} caracteres"
+    },
+    "explorer_preview_hex_partial": {
+      "ht": "",
+      "at": "mostrando os primeiros {shown}"
+    },
+    "explorer_pointer_depth": {
+      "ht": "",
+      "at": "Profundidade de ponteiros:"
+    },
+    "explorer_reference_depth": {
+      "ht": "",
+      "at": "Profundidade de referências:"
+    },
+    "explorer_depth_tip": {
+      "ht": "",
+      "at": "Até que profundidade os registros seguem ponteiros e referências para outros registros. Os padrões do unforge são 100 e 1."
+    },
+    "explorer_copy_path": {
+      "ht": "",
+      "at": "Copiar Caminho"
+    },
+    "explorer_extract_selected": {
+      "ht": "",
+      "at": "Extrair Seleção…"
+    },
+    "explorer_extract_title": {
+      "ht": "",
+      "at": "Extrair Arquivos"
+    },
+    "explorer_extract_count": {
+      "ht": "",
+      "at": "{count} itens selecionados (as pastas incluem tudo o que há dentro delas)."
+    },
+    "explorer_extract_output": {
+      "ht": "",
+      "at": "Pasta de saída:"
+    },
+    "explorer_convert_cryxml": {
+      "ht": "",
+      "at": "Converter CryXML em XML legível"
+    },
+    "explorer_convert_cryxml_tip": {
+      "ht": "",
+      "at": "Arquivos CryXML binários são gravados como XML de texto, como faz o unforge do unp4k."
+    },
+    "explorer_skip_existing": {
+      "ht": "",
+      "at": "Ignorar arquivos que já existem"
+    },
+    "explorer_extract_go": {
+      "ht": "",
+      "at": "Extrair"
+    },
+    "explorer_extract_nothing": {
+      "ht": "",
+      "at": "Nada para extrair: a seleção não contém arquivos."
+    },
+    "explorer_extracting_files": {
+      "ht": "",
+      "at": "Extraindo arquivos…"
+    },
+    "explorer_extracting_records": {
+      "ht": "",
+      "at": "Gravando registros…"
+    },
+    "explorer_extract_cancelled": {
+      "ht": "",
+      "at": "Extração cancelada."
+    },
+    "explorer_extract_done": {
+      "ht": "",
+      "at": "{count} arquivos ({size}) extraídos para:\n{path}"
+    },
+    "explorer_extract_skipped": {
+      "ht": "",
+      "at": "{count} já existiam e foram ignorados."
+    },
+    "explorer_extract_failures": {
+      "ht": "",
+      "at": "{count} não puderam ser extraídos; veja os detalhes."
+    },
+    "explorer_gamedata_title": {
+      "ht": "",
+      "at": "Exportar Dados do Jogo"
+    },
+    "explorer_gamedata_desc": {
+      "ht": "",
+      "at": "Grava game_data.json a partir do banco de dados DataForge do arquivo: naves, veículos, itens, mercadorias, missões e mais. Um arquivo de localização fornece os nomes exibidos; um game_data.json anterior pode completar a física de veículos que falta no banco de dados."
+    },
+    "explorer_gamedata_channel": {
+      "ht": "",
+      "at": "Canal:"
+    },
+    "explorer_gamedata_base": {
+      "ht": "",
+      "at": "Localização (global.ini):"
+    },
+    "explorer_gamedata_base_none": {
+      "ht": "",
+      "at": "Nenhuma: usar nomes internos legíveis"
+    },
+    "explorer_gamedata_overlay": {
+      "ht": "",
+      "at": "game_data.json anterior:"
+    },
+    "explorer_gamedata_overlay_none": {
+      "ht": "",
+      "at": "Opcional"
+    },
+    "explorer_gamedata_output": {
+      "ht": "",
+      "at": "Arquivo de saída:"
+    },
+    "explorer_gamedata_go": {
+      "ht": "",
+      "at": "Exportar"
+    },
+    "explorer_gamedata_done": {
+      "ht": "",
+      "at": "Dados do jogo gravados em:\n{path}"
+    },
+    "update_check_disabled": {
+      "ht": "",
+      "at": "Esta versão não tem uma fonte de atualizações configurada. Confira a página de releases do projeto para novas versões."
+    }
+  },
+  "missions": {
+    "title": {
+      "ht": "",
+      "at": "Missões"
+    },
+    "desc": {
+      "ht": "",
+      "at": "Todas as missões e contratos dos arquivos do jogo: o que dizem, quem os oferece, quanto pagam em aUEC, reputação e blueprints, e os lugares para onde podem te enviar. O jogo escolhe o lugar exato, e calcula alguns pagamentos, quando oferece uma missão."
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "Pesquisar títulos, contratantes, descrições, lugares, blueprints e facções..."
+    },
+    "facet_any": {
+      "ht": "",
+      "at": "Qualquer"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "Tipo:"
+    },
+    "system_label": {
+      "ht": "",
+      "at": "Sistema:"
+    },
+    "payout_label": {
+      "ht": "",
+      "at": "Pagamento:"
+    },
+    "payout_fixed_filter": {
+      "ht": "",
+      "at": "Valor fixo"
+    },
+    "payout_calculated_filter": {
+      "ht": "",
+      "at": "Definido pelo jogo"
+    },
+    "sort_label": {
+      "ht": "",
+      "at": "Ordenar:"
+    },
+    "sort_title": {
+      "ht": "",
+      "at": "Título"
+    },
+    "sort_payout_high": {
+      "ht": "",
+      "at": "Maior pagamento"
+    },
+    "sort_payout_low": {
+      "ht": "",
+      "at": "Menor pagamento"
+    },
+    "count": {
+      "ht": "",
+      "at": "{shown} de {total} missões"
+    },
+    "loading": {
+      "ht": "",
+      "at": "Carregando missões"
+    },
+    "no_data": {
+      "ht": "",
+      "at": "A lista de missões é lida dos dados do jogo extraídos, que ainda não estão aqui."
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "A lista de missões não foi carregada."
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "Carregar Missões"
+    },
+    "no_places": {
+      "ht": "",
+      "at": "Seus dados do jogo foram extraídos antes de as localizações das missões serem adicionadas. Extraia-os novamente para ver para onde as missões podem te enviar."
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "Extrair Dados do Jogo"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "Nenhuma missão corresponde a estes filtros."
+    },
+    "select_hint": {
+      "ht": "",
+      "at": "Selecione uma missão para ver os detalhes."
+    },
+    "giver_label": {
+      "ht": "",
+      "at": "Contratante"
+    },
+    "type_label": {
+      "ht": "",
+      "at": "Tipo"
+    },
+    "systems_label": {
+      "ht": "",
+      "at": "Sistemas"
+    },
+    "buy_in_label": {
+      "ht": "",
+      "at": "Entrada"
+    },
+    "difficulty_label": {
+      "ht": "",
+      "at": "Dificuldade"
+    },
+    "payout_amount": {
+      "ht": "",
+      "at": "{amount} {currency}"
+    },
+    "payout_range": {
+      "ht": "",
+      "at": "{min} - {max} {currency}"
+    },
+    "payout_up_to": {
+      "ht": "",
+      "at": "Até {max} {currency}"
+    },
+    "payout_calculated": {
+      "ht": "",
+      "at": "Definido pelo jogo"
+    },
+    "payout_calculated_note": {
+      "ht": "",
+      "at": "O jogo calcula este pagamento quando oferece o contrato, com base na dificuldade e na rota. O valor não está nos arquivos do jogo."
+    },
+    "payout_none": {
+      "ht": "",
+      "at": "Nenhum"
+    },
+    "description_label": {
+      "ht": "",
+      "at": "Descrição"
+    },
+    "variants_note": {
+      "ht": "",
+      "at": "O jogo escolhe uma de {count} versões deste texto."
+    },
+    "locations_label": {
+      "ht": "",
+      "at": "Locais possíveis"
+    },
+    "locations_note": {
+      "ht": "",
+      "at": "Todos os lugares que a busca de local desta missão pode encontrar. O jogo escolhe um quando oferece a missão, e pode restringir a escolha conforme onde você está."
+    },
+    "no_locations": {
+      "ht": "",
+      "at": "Nenhum local nos arquivos do jogo."
+    },
+    "slot_heading": {
+      "ht": "",
+      "at": "{label} ({count})"
+    },
+    "slot_runtime": {
+      "ht": "",
+      "at": "Sem lugar fixo: o jogo escolhe um marcado com {tags} quando oferece a missão."
+    },
+    "slot_more": {
+      "ht": "",
+      "at": "...e mais {count}"
+    },
+    "source_contract": {
+      "ht": "",
+      "at": "Contrato"
+    },
+    "source_broker": {
+      "ht": "",
+      "at": "Missão"
+    },
+    "record_label": {
+      "ht": "",
+      "at": "Registro do jogo: {record}"
+    },
+    "payout_field": {
+      "ht": "",
+      "at": "Pagamento"
+    },
+    "blueprints_only": {
+      "ht": "",
+      "at": "Somente recompensas de blueprints"
+    },
+    "bp_badge": {
+      "ht": "",
+      "at": "BP"
+    },
+    "requires_label": {
+      "ht": "",
+      "at": "Requisitos"
+    },
+    "rewards_label": {
+      "ht": "",
+      "at": "Recompensas"
+    },
+    "rep_success": {
+      "ht": "",
+      "at": "Reputação em caso de sucesso"
+    },
+    "rep_failure": {
+      "ht": "",
+      "at": "Reputação se falhar ou for abandonada"
+    },
+    "blueprint_pool": {
+      "ht": "",
+      "at": "Blueprints ({chance})"
+    },
+    "blueprint_pool_label": {
+      "ht": "",
+      "at": "Blueprints de {label} ({chance})"
+    },
+    "chance": {
+      "ht": "",
+      "at": "{percent}% de chance de um"
+    },
+    "chance_guaranteed": {
+      "ht": "",
+      "at": "um garantido"
+    }
+  },
+  "loadout": {
+    "title": {
+      "ht": "",
+      "at": "Equipamento da Nave"
+    },
+    "desc": {
+      "ht": "",
+      "at": "O equipamento de fábrica de cada nave a partir dos seus dados do jogo, o que ele soma no total e o que cabe em cada slot."
+    },
+    "no_data": {
+      "ht": "",
+      "at": "Os dados do jogo ainda não foram extraídos. Extraia-os para ver as naves."
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "A lista de naves não foi carregada."
+    },
+    "no_vehicles": {
+      "ht": "",
+      "at": "Estes dados do jogo foram extraídos antes de os equipamentos de naves serem adicionados. Extraia-os novamente para ler os hardpoints das naves."
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "Carregar naves"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "Extrair dados do jogo"
+    },
+    "loading": {
+      "ht": "",
+      "at": "Carregando naves…"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "Encontrar uma nave…"
+    },
+    "reset_btn": {
+      "ht": "",
+      "at": "Restaurar de fábrica"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "Devolver o equipamento de fábrica da nave"
+    },
+    "modified": {
+      "ht": "",
+      "at": "MODIFICADO"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "Nenhum equipamento salvo"
+    },
+    "load_saved_btn": {
+      "ht": "",
+      "at": "Carregar"
+    },
+    "delete_saved_btn": {
+      "ht": "",
+      "at": "Excluir"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "Nome do equipamento"
+    },
+    "saved_btn": {
+      "ht": "",
+      "at": "Salvos ({count})"
+    },
+    "grade": {
+      "ht": "",
+      "at": "Grau {grade}"
+    },
+    "tab_ship": {
+      "ht": "",
+      "at": "Nave"
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "Salvar"
+    },
+    "ground": {
+      "ht": "",
+      "at": "Veículo terrestre"
+    },
+    "crew": {
+      "ht": "",
+      "at": "{n} tripulantes"
+    },
+    "dimensions": {
+      "ht": "",
+      "at": "Comprimento × largura × altura"
+    },
+    "hull_mass": {
+      "ht": "",
+      "at": "Massa do casco"
+    },
+    "loaded_mass": {
+      "ht": "",
+      "at": "Massa com itens"
+    },
+    "hull_hp": {
+      "ht": "",
+      "at": "HP do casco"
+    },
+    "vital_hp": {
+      "ht": "",
+      "at": "HP vital do casco ({count} seções)"
+    },
+    "damage": {
+      "ht": "",
+      "at": "Dano"
+    },
+    "alpha": {
+      "ht": "",
+      "at": "Alfa"
+    },
+    "sustained_dps": {
+      "ht": "",
+      "at": "DPS sustentado"
+    },
+    "burst_dps": {
+      "ht": "",
+      "at": "DPS de rajada"
+    },
+    "group_line": {
+      "ht": "",
+      "at": "{group} ({guns} armas): alfa · sustentado · rajada"
+    },
+    "group_pilot": {
+      "ht": "",
+      "at": "Piloto"
+    },
+    "group_manned": {
+      "ht": "",
+      "at": "Torretas tripuladas"
+    },
+    "group_remote": {
+      "ht": "",
+      "at": "Torretas remotas"
+    },
+    "group_pds": {
+      "ht": "",
+      "at": "Defesa de ponto"
+    },
+    "missiles": {
+      "ht": "",
+      "at": "Mísseis"
+    },
+    "bombs": {
+      "ht": "",
+      "at": "Bombas"
+    },
+    "burst_by_type": {
+      "ht": "",
+      "at": "DPS de rajada por tipo"
+    },
+    "defense": {
+      "ht": "",
+      "at": "Defesa"
+    },
+    "shield_hp": {
+      "ht": "",
+      "at": "HP do escudo"
+    },
+    "shield_regen": {
+      "ht": "",
+      "at": "Regen. HP/s"
+    },
+    "armor_hp": {
+      "ht": "",
+      "at": "HP da blindagem"
+    },
+    "type_physical": {
+      "ht": "",
+      "at": "Fís."
+    },
+    "type_energy": {
+      "ht": "",
+      "at": "Energia"
+    },
+    "type_distortion": {
+      "ht": "",
+      "at": "Distor."
+    },
+    "shield_resistance": {
+      "ht": "",
+      "at": "Resistência do escudo"
+    },
+    "shield_absorption": {
+      "ht": "",
+      "at": "Absorção do escudo"
+    },
+    "armor_deflection": {
+      "ht": "",
+      "at": "Deflexão da blindagem"
+    },
+    "armor_reduction": {
+      "ht": "",
+      "at": "Redução de dano da blindagem"
+    },
+    "signatures": {
+      "ht": "",
+      "at": "Assinatura da blindagem"
+    },
+    "countermeasures": {
+      "ht": "",
+      "at": "Contramedidas"
+    },
+    "countermeasures_value": {
+      "ht": "",
+      "at": "{decoys} iscas · {noise} ruído"
+    },
+    "power": {
+      "ht": "",
+      "at": "Energia"
+    },
+    "scm": {
+      "ht": "",
+      "at": "SCM"
+    },
+    "nav": {
+      "ht": "",
+      "at": "NAV"
+    },
+    "auto_power": {
+      "ht": "",
+      "at": "Auto"
+    },
+    "auto_power_tip": {
+      "ht": "",
+      "at": "Dividir a energia como o jogo faz por padrão"
+    },
+    "pips_used": {
+      "ht": "",
+      "at": "Pips usados"
+    },
+    "coolant": {
+      "ht": "",
+      "at": "Refrigeração"
+    },
+    "weapon_power": {
+      "ht": "",
+      "at": "Energia das armas"
+    },
+    "signature_estimate": {
+      "ht": "",
+      "at": "Assinatura (estimativa)"
+    },
+    "power_note": {
+      "ht": "",
+      "at": "A faixa de energia e a produção de cada componente são as do jogo. Como os totais se combinam (refrigeração, assinaturas) é uma estimativa deste app."
+    },
+    "power_weapons": {
+      "ht": "",
+      "at": "Armas"
+    },
+    "power_flight": {
+      "ht": "",
+      "at": "Motores"
+    },
+    "power_shield": {
+      "ht": "",
+      "at": "Escudo"
+    },
+    "power_quantum": {
+      "ht": "",
+      "at": "Propulsor quântico"
+    },
+    "power_radar": {
+      "ht": "",
+      "at": "Radar"
+    },
+    "power_lifesupport": {
+      "ht": "",
+      "at": "Suporte de vida"
+    },
+    "power_cooler": {
+      "ht": "",
+      "at": "Resfriador"
+    },
+    "power_utility": {
+      "ht": "",
+      "at": "Utilitário"
+    },
+    "flight": {
+      "ht": "",
+      "at": "Voo"
+    },
+    "scm_speed": {
+      "ht": "",
+      "at": "Velocidade SCM"
+    },
+    "boost_speed": {
+      "ht": "",
+      "at": "Boost para frente / para trás"
+    },
+    "max_speed": {
+      "ht": "",
+      "at": "Velocidade máx."
+    },
+    "pitch": {
+      "ht": "",
+      "at": "Arfagem °/s (com boost)"
+    },
+    "yaw": {
+      "ht": "",
+      "at": "Guinada °/s (com boost)"
+    },
+    "roll": {
+      "ht": "",
+      "at": "Rolagem °/s (com boost)"
+    },
+    "boost_tank_label": {
+      "ht": "",
+      "at": "Boost"
+    },
+    "boost_tank": {
+      "ht": "",
+      "at": "cheio em {time}, após {delay}"
+    },
+    "main_thrust": {
+      "ht": "",
+      "at": "Empuxo principal"
+    },
+    "retro_thrust": {
+      "ht": "",
+      "at": "Empuxo reverso"
+    },
+    "maneuver_thrust": {
+      "ht": "",
+      "at": "Empuxo de manobra"
+    },
+    "acceleration": {
+      "ht": "",
+      "at": "Aceleração para frente"
+    },
+    "hydrogen": {
+      "ht": "",
+      "at": "Combustível de hidrogênio"
+    },
+    "quantum_fuel": {
+      "ht": "",
+      "at": "Combustível quântico"
+    },
+    "quantum": {
+      "ht": "",
+      "at": "Propulsor Quântico"
+    },
+    "qt_speed": {
+      "ht": "",
+      "at": "Velocidade"
+    },
+    "qt_spline": {
+      "ht": "",
+      "at": "Velocidade de salto em spline"
+    },
+    "qt_spool": {
+      "ht": "",
+      "at": "Carga"
+    },
+    "qt_cooldown": {
+      "ht": "",
+      "at": "Recarga"
+    },
+    "qt_accel": {
+      "ht": "",
+      "at": "Aceleração, estágio 1 / 2"
+    },
+    "qt_fuel": {
+      "ht": "",
+      "at": "Consumo"
+    },
+    "qt_range": {
+      "ht": "",
+      "at": "Alcance com o tanque cheio"
+    },
+    "simulations": {
+      "ht": "",
+      "at": "Simulações"
+    },
+    "travel_label": {
+      "ht": "",
+      "at": "Viagem quântica de"
+    },
+    "versus_label": {
+      "ht": "",
+      "at": "Contra"
+    },
+    "versus_pick": {
+      "ht": "",
+      "at": "Escolha uma nave (equipamento de fábrica)"
+    },
+    "versus_shields": {
+      "ht": "",
+      "at": "Os escudos dela caem em"
+    },
+    "versus_kill": {
+      "ht": "",
+      "at": "O casco vital dela acaba em"
+    },
+    "versus_deflected": {
+      "ht": "",
+      "at": "Armas que a blindagem dela desvia"
+    },
+    "simulation_note": {
+      "ht": "",
+      "at": "Estimativas: fogo sustentado que sempre acerta, com absorção e resistência do escudo e deflexão e redução da blindagem aplicadas, sem regeneração do escudo. O tempo de viagem quântica inclui a carga."
+    },
+    "section_armament": {
+      "ht": "",
+      "at": "Armamento"
+    },
+    "section_ordnance": {
+      "ht": "",
+      "at": "Artilharia"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "Utilitário"
+    },
+    "section_shields": {
+      "ht": "",
+      "at": "Escudos"
+    },
+    "section_power": {
+      "ht": "",
+      "at": "Usinas de Energia"
+    },
+    "section_coolers": {
+      "ht": "",
+      "at": "Resfriadores"
+    },
+    "section_quantum": {
+      "ht": "",
+      "at": "Propulsor Quântico"
+    },
+    "section_lifesupport": {
+      "ht": "",
+      "at": "Suporte de Vida"
+    },
+    "section_radar": {
+      "ht": "",
+      "at": "Radar"
+    },
+    "section_countermeasures": {
+      "ht": "",
+      "at": "Contramedidas"
+    },
+    "section_modules": {
+      "ht": "",
+      "at": "Módulos"
+    },
+    "section_paint": {
+      "ht": "",
+      "at": "Pintura"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "Vazio"
+    },
+    "picker_title": {
+      "ht": "",
+      "at": "Equipar {slot}"
+    },
+    "picker_search": {
+      "ht": "",
+      "at": "Filtrar por nome, fabricante ou classe…"
+    },
+    "picker_none": {
+      "ht": "",
+      "at": "Nada mais cabe neste slot."
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "Alfa"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "Cadência"
+    },
+    "stat_burst": {
+      "ht": "",
+      "at": "DPS de rajada"
+    },
+    "stat_sustained": {
+      "ht": "",
+      "at": "DPS sustentado"
+    },
+    "stat_capacitor": {
+      "ht": "",
+      "at": "Capacitor"
+    },
+    "stat_ammo": {
+      "ht": "",
+      "at": "Munição"
+    },
+    "stat_speed": {
+      "ht": "",
+      "at": "Velocidade"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "Alcance"
+    },
+    "stat_penetration": {
+      "ht": "",
+      "at": "Penetração"
+    },
+    "stat_overheat": {
+      "ht": "",
+      "at": "Superaquece após / recupera em"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "Dano"
+    },
+    "stat_tracking": {
+      "ht": "",
+      "at": "Rastreamento"
+    },
+    "stat_lock": {
+      "ht": "",
+      "at": "Travamento"
+    },
+    "stat_lock_range": {
+      "ht": "",
+      "at": "Alcance de travamento"
+    },
+    "stat_shield_hp": {
+      "ht": "",
+      "at": "HP"
+    },
+    "stat_regen": {
+      "ht": "",
+      "at": "Regen."
+    },
+    "stat_delays": {
+      "ht": "",
+      "at": "Atraso danificado / caído"
+    },
+    "stat_power_output": {
+      "ht": "",
+      "at": "Produção de energia"
+    },
+    "stat_coolant": {
+      "ht": "",
+      "at": "Refrigeração"
+    },
+    "stat_spool": {
+      "ht": "",
+      "at": "Carga"
+    },
+    "stat_cooldown": {
+      "ht": "",
+      "at": "Recarga"
+    },
+    "stat_qfuel": {
+      "ht": "",
+      "at": "Combustível"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "Ruído"
+    },
+    "stat_decoys": {
+      "ht": "",
+      "at": "Iscas"
+    },
+    "stat_power": {
+      "ht": "",
+      "at": "Energia"
+    },
+    "stat_em": {
+      "ht": "",
+      "at": "EM"
+    },
+    "stat_ir": {
+      "ht": "",
+      "at": "IR"
+    },
+    "picker_item": {
+      "ht": "",
+      "at": "Item"
+    },
+    "picker_sort_hint": {
+      "ht": "",
+      "at": "Clique em uma coluna para ordenar por ela, do maior para o menor. Clique de novo para ordenar do menor para o maior."
+    }
+  },
+  "game_settings": {
+    "title": {
+      "ht": "",
+      "at": "Configurações do Jogo"
+    },
+    "desc": {
+      "ht": "",
+      "at": "Todas as opções do Star Citizen para o canal selecionado: jogabilidade, gráficos, áudio, controles, atalhos, comunicações, VR e rastreamento de cabeça. As alterações ficam aqui até você salvá-las; ao salvar, os arquivos do jogo são copiados antes. Feche o jogo antes de salvar, pois ele reescreve esses arquivos ao sair."
+    },
+    "loading": {
+      "ht": "",
+      "at": "Carregando as configurações do jogo"
+    },
+    "extracting": {
+      "ht": "",
+      "at": "Lendo as definições das configurações do jogo do Data.p4k"
+    },
+    "no_install": {
+      "ht": "",
+      "at": "Nenhuma instalação do Star Citizen está definida para este canal. Escolha a pasta de instalação na aba Config."
+    },
+    "no_data": {
+      "ht": "",
+      "at": "As definições das configurações do jogo ainda não foram lidas do Data.p4k."
+    },
+    "load_error": {
+      "ht": "",
+      "at": "Não foi possível carregar as configurações do jogo: {message}"
+    },
+    "extract_btn": {
+      "ht": "",
+      "at": "Ler do Data.p4k"
+    },
+    "reload_btn": {
+      "ht": "",
+      "at": "Recarregar"
+    },
+    "running_banner": {
+      "ht": "",
+      "at": "O Star Citizen está em execução. Você pode fazer alterações, mas elas só podem ser salvas depois que o jogo for fechado, pois ele sobrescreve seus arquivos de configuração ao sair."
+    },
+    "running_title": {
+      "ht": "",
+      "at": "Feche o Star Citizen primeiro"
+    },
+    "running_body": {
+      "ht": "",
+      "at": "O Star Citizen está em execução. Ele reescreve seus arquivos de configuração ao sair, o que desfaria estas alterações. Feche o jogo e salve novamente."
+    },
+    "save_btn": {
+      "ht": "",
+      "at": "Salvar no Jogo"
+    },
+    "save_count_btn": {
+      "ht": "",
+      "at": "Salvar no Jogo ({count})"
+    },
+    "save_tip": {
+      "ht": "",
+      "at": "Grava attributes.xml e actionmaps.xml para este canal, depois de fazer backup dos arquivos atuais."
+    },
+    "discard_btn": {
+      "ht": "",
+      "at": "Descartar Alterações"
+    },
+    "reset_tab_btn": {
+      "ht": "",
+      "at": "Restaurar Padrões da Aba"
+    },
+    "reset_tab_tip": {
+      "ht": "",
+      "at": "Volta cada configuração desta aba ao padrão do jogo. Nada é gravado até você salvar."
+    },
+    "reset_device_btn": {
+      "ht": "",
+      "at": "Redefinir Atalhos do Dispositivo"
+    },
+    "reset_device_tip": {
+      "ht": "",
+      "at": "Remove todos os atalhos personalizados do dispositivo selecionado, para que os padrões do jogo se apliquem. Nada é gravado até você salvar."
+    },
+    "reset_tab_confirm": {
+      "ht": "",
+      "at": "Voltar cada configuração desta aba ao padrão do jogo? Você ainda pode descartar a alteração antes de salvar."
+    },
+    "reset_device_confirm": {
+      "ht": "",
+      "at": "Remover todos os atalhos personalizados deste dispositivo? Você ainda pode descartar a alteração antes de salvar."
+    },
+    "reset_confirm_btn": {
+      "ht": "",
+      "at": "Redefinir"
+    },
+    "cancel_btn": {
+      "ht": "",
+      "at": "Cancelar"
+    },
+    "close_btn": {
+      "ht": "",
+      "at": "Fechar"
+    },
+    "backups_btn": {
+      "ht": "",
+      "at": "Backups"
+    },
+    "backups_title": {
+      "ht": "",
+      "at": "Backups das configurações do jogo"
+    },
+    "backups_desc": {
+      "ht": "",
+      "at": "Uma cópia de attributes.xml ou actionmaps.xml é feita antes de cada salvamento e restauração. Os 5 últimos de cada um são mantidos."
+    },
+    "no_backups": {
+      "ht": "",
+      "at": "Nenhum backup ainda."
+    },
+    "restore_btn": {
+      "ht": "",
+      "at": "Restaurar"
+    },
+    "restored": {
+      "ht": "",
+      "at": "Configurações do jogo restauradas a partir do backup."
+    },
+    "open_folder_btn": {
+      "ht": "",
+      "at": "Abrir Pasta do Perfil"
+    },
+    "search_placeholder": {
+      "ht": "",
+      "at": "Pesquisar configurações, atalhos e variáveis de console"
+    },
+    "modified_only": {
+      "ht": "",
+      "at": "Somente alterados"
+    },
+    "device_label": {
+      "ht": "",
+      "at": "Dispositivo"
+    },
+    "category_label": {
+      "ht": "",
+      "at": "Categoria"
+    },
+    "all_categories": {
+      "ht": "",
+      "at": "Todas as categorias"
+    },
+    "no_matches": {
+      "ht": "",
+      "at": "Nenhum resultado."
+    },
+    "on": {
+      "ht": "",
+      "at": "Ligado"
+    },
+    "off": {
+      "ht": "",
+      "at": "Desligado"
+    },
+    "default_value": {
+      "ht": "",
+      "at": "Padrão: {value}"
+    },
+    "unknown_value": {
+      "ht": "",
+      "at": "Valor {value}"
+    },
+    "reset_tip": {
+      "ht": "",
+      "at": "Voltar ao padrão do jogo"
+    },
+    "pending_tip": {
+      "ht": "",
+      "at": "Alterado aqui, ainda não salvo no jogo"
+    },
+    "modified_tip": {
+      "ht": "",
+      "at": "Diferente do padrão do jogo"
+    },
+    "restart_tip": {
+      "ht": "",
+      "at": "Entra em vigor depois de reiniciar o jogo."
+    },
+    "saved": {
+      "ht": "",
+      "at": "Configurações do jogo salvas."
+    },
+    "save_failed_title": {
+      "ht": "",
+      "at": "Não foi possível salvar as configurações do jogo"
+    },
+    "verify_failed": {
+      "ht": "",
+      "at": "{path} não foi lido de volta como foi gravado."
+    },
+    "discarded_title": {
+      "ht": "",
+      "at": "Configurações do jogo não salvas descartadas"
+    },
+    "discarded_body": {
+      "ht": "",
+      "at": "O canal, a instalação ou a pasta de dados mudou, então as alterações não salvas das Configurações do Jogo para o anterior foram descartadas."
+    },
+    "unbound": {
+      "ht": "",
+      "at": "Não atribuído"
+    },
+    "conflict": {
+      "ht": "",
+      "at": "Também atribuído a: {actions}"
+    },
+    "bind_btn": {
+      "ht": "",
+      "at": "Atribuir…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "Limpar"
+    },
+    "unbind_btn": {
+      "ht": "",
+      "at": "Desatribuir"
+    },
+    "apply_bind_btn": {
+      "ht": "",
+      "at": "Aplicar"
+    },
+    "capture_keyboard": {
+      "ht": "",
+      "at": "Pressione uma tecla ou combinação de teclas. Segure Shift, Ctrl ou Alt antes para adicionar um modificador."
+    },
+    "capture_mouse": {
+      "ht": "",
+      "at": "Clique com um botão do mouse ou role a roda dentro da caixa. Segure Shift, Ctrl ou Alt para adicionar um modificador."
+    },
+    "capture_list": {
+      "ht": "",
+      "at": "Escolha ou digite a entrada, por exemplo button3, x, rotz ou hat1_up."
+    },
+    "capture_waiting": {
+      "ht": "",
+      "at": "Aguardando entrada…"
+    },
+    "activation_mode": {
+      "ht": "",
+      "at": "Ativação"
+    },
+    "activation_default": {
+      "ht": "",
+      "at": "Padrão da ação"
+    },
+    "taps": {
+      "ht": "",
+      "at": "Toques"
+    },
+    "invert": {
+      "ht": "",
+      "at": "Inverter"
+    },
+    "exponent": {
+      "ht": "",
+      "at": "Expoente da curva"
+    },
+    "has_curve": {
+      "ht": "",
+      "at": "curva personalizada"
+    },
+    "axes_heading": {
+      "ht": "",
+      "at": "Zonas mortas dos eixos"
+    },
+    "deadzone": {
+      "ht": "",
+      "at": "Zona morta"
+    },
+    "saturation": {
+      "ht": "",
+      "at": "Saturação"
+    },
+    "input_devices_desc": {
+      "ht": "",
+      "at": "Inversão e curvas de resposta do menu Controles do jogo, salvas por dispositivo no actionmaps.xml. As zonas mortas se aplicam ao joystick selecionado."
+    },
+    "devices": {
+      "keyboard": {
+        "ht": "",
+        "at": "Teclado"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "Mouse"
+      },
+      "gamepad": {
+        "ht": "",
+        "at": "Gamepad"
+      },
+      "mouse_keyboard": {
+        "ht": "",
+        "at": "Mouse e teclado"
+      },
+      "joystick": {
+        "ht": "",
+        "at": "Joystick {n}"
+      }
+    },
+    "choices": {
+      "from_preset": {
+        "ht": "",
+        "at": "Conforme a predefinição de qualidade"
+      }
+    },
+    "sections": {
+      "other": {
+        "ht": "",
+        "at": "Outras configurações"
+      },
+      "general": {
+        "ht": "",
+        "at": "Geral"
+      },
+      "subtitles": {
+        "ht": "",
+        "at": "Legendas"
+      },
+      "on_foot": {
+        "ht": "",
+        "at": "A pé"
+      },
+      "flight_defaults": {
+        "ht": "",
+        "at": "Padrões de veículos"
+      },
+      "flight_input": {
+        "ht": "",
+        "at": "Controle de voo"
+      },
+      "hud": {
+        "ht": "",
+        "at": "HUD de veículos"
+      },
+      "weapons": {
+        "ht": "",
+        "at": "Armas de veículos"
+      },
+      "vjoy": {
+        "ht": "",
+        "at": "VJoy"
+      },
+      "esp": {
+        "ht": "",
+        "at": "E.S.P. e torretas"
+      },
+      "tools": {
+        "ht": "",
+        "at": "Salvamento e raio trator"
+      },
+      "targeting": {
+        "ht": "",
+        "at": "Mira"
+      },
+      "look_ahead": {
+        "ht": "",
+        "at": "Olhar antecipado"
+      },
+      "camera": {
+        "ht": "",
+        "at": "Câmera"
+      },
+      "social": {
+        "ht": "",
+        "at": "Social"
+      },
+      "scanning": {
+        "ht": "",
+        "at": "Escaneamento e emissões"
+      },
+      "display": {
+        "ht": "",
+        "at": "Tela"
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "Upscaling"
+      },
+      "hdr": {
+        "ht": "",
+        "at": "HDR"
+      },
+      "quality": {
+        "ht": "",
+        "at": "Qualidade"
+      },
+      "image": {
+        "ht": "",
+        "at": "Imagem e campo de visão"
+      },
+      "volume": {
+        "ht": "",
+        "at": "Volume"
+      },
+      "output": {
+        "ht": "",
+        "at": "Saída"
+      },
+      "mouse": {
+        "ht": "",
+        "at": "Mouse"
+      },
+      "controller": {
+        "ht": "",
+        "at": "Controle"
+      },
+      "input_devices": {
+        "ht": "",
+        "at": "Dispositivos de entrada"
+      },
+      "vr": {
+        "ht": "",
+        "at": "VR (experimental)"
+      },
+      "head_tracking": {
+        "ht": "",
+        "at": "Rastreamento de cabeça"
+      },
+      "voice": {
+        "ht": "",
+        "at": "Voz e microfone"
+      },
+      "foip": {
+        "ht": "",
+        "at": "FOIP e Faceware"
+      },
+      "tobii": {
+        "ht": "",
+        "at": "Tobii"
+      }
+    },
+    "labels": {
+      "width": {
+        "ht": "",
+        "at": "Largura da resolução"
+      },
+      "height": {
+        "ht": "",
+        "at": "Altura da resolução"
+      },
+      "controller_sensitivity": {
+        "ht": "",
+        "at": "Sensibilidade do controle"
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "Assistência de mira"
+      },
+      "proximity_assist_landing": {
+        "ht": "",
+        "at": "Padrões - Voo - Assistência de proximidade para pouso ligada"
+      },
+      "stability": {
+        "ht": "",
+        "at": "Padrões - Voo - Assistência de estabilidade ligada"
+      },
+      "ifcs_core": {
+        "ht": "",
+        "at": "Padrões - Voo - Funções básicas do IFCS ligadas"
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "Campo de visão - Social"
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "Campo de visão - Combate"
+      },
+      "ads_padlock": {
+        "ht": "",
+        "at": "Olhar antecipado - Mirar pela mira ativa o travamento do olhar"
+      }
+    },
+    "info": {
+      "mode_label": {
+        "ht": "",
+        "at": "Detalhes"
+      },
+      "mode_popup": {
+        "ht": "",
+        "at": "Ícones de informação"
+      },
+      "mode_sidebar": {
+        "ht": "",
+        "at": "Painel lateral"
+      },
+      "mode_tip": {
+        "ht": "",
+        "at": "Onde os detalhes aparecem: em um pop-up quando você passa o mouse sobre o ícone (i) ao lado de cada item, ou em um painel ao lado da lista."
+      },
+      "empty": {
+        "ht": "",
+        "at": "Passe o mouse sobre uma configuração para ver os detalhes aqui."
+      },
+      "no_description": {
+        "ht": "",
+        "at": "O jogo não fornece descrição para isto."
+      },
+      "current": {
+        "ht": "",
+        "at": "Atual"
+      },
+      "default": {
+        "ht": "",
+        "at": "Padrão"
+      },
+      "range": {
+        "ht": "",
+        "at": "Faixa"
+      },
+      "range_value": {
+        "ht": "",
+        "at": "{min} a {max}"
+      },
+      "options": {
+        "ht": "",
+        "at": "Opções"
+      },
+      "attribute": {
+        "ht": "",
+        "at": "Salvo como"
+      },
+      "cvar": {
+        "ht": "",
+        "at": "Variável de console"
+      },
+      "group": {
+        "ht": "",
+        "at": "Grupo de opções"
+      },
+      "invert_cvar": {
+        "ht": "",
+        "at": "Variável de inversão"
+      },
+      "input": {
+        "ht": "",
+        "at": "Entrada"
+      },
+      "option_desc": {
+        "ht": "",
+        "at": "Inverter muda a direção desta entrada. O expoente define a resposta: acima de 1, movimentos pequenos fazem menos e a resposta cresce no final do curso; abaixo de 1, movimentos pequenos fazem mais."
+      },
+      "axis_desc": {
+        "ht": "",
+        "at": "A zona morta é quanto o eixo precisa se mover antes de o jogo responder. A saturação é em que ponto do curso o eixo atinge a saída máxima."
+      },
+      "has_curve": {
+        "ht": "",
+        "at": "Tem uma curva de resposta personalizada, definida no jogo."
+      }
+    },
+    "descriptions": {
+      "enable_cinematic_camera": {
+        "ht": "",
+        "at": "Permite que o jogo mude rapidamente para ângulos de câmera cinematográficos em certos momentos."
+      },
+      "control_hints_enabled": {
+        "ht": "",
+        "at": "Mostra no canto da tela a lista de controles que você pode usar agora. Ela muda conforme o que você está fazendo."
+      },
+      "vibration": {
+        "ht": "",
+        "at": "Permite que um gamepad ou outro controle vibre."
+      },
+      "camera_spring_movement": {
+        "ht": "",
+        "at": "Permite que a câmera fique um pouco atrás dos seus movimentos e volte como uma mola, em vez de ficar rígida."
+      },
+      "show_hints": {
+        "ht": "",
+        "at": "Mostra dicas que explicam os recursos do jogo à medida que você os encontra."
+      },
+      "ship_entry_labels_enabled": {
+        "ht": "",
+        "at": "Identifica as entradas de uma nave, como portas, rampas, escadas e elevadores, quando você está perto."
+      },
+      "report_crime_if_ignoring": {
+        "ht": "",
+        "at": "Quando alguém comete um crime contra você, o jogo pergunta se você quer denunciá-lo. Com isto ligado, ignorar essa notificação denuncia o crime automaticamente."
+      },
+      "text_input_repeat_delay": {
+        "ht": "",
+        "at": "Quanto tempo você segura uma tecla em uma caixa de texto antes de ela começar a repetir, em segundos."
+      },
+      "text_input_repeat_rate": {
+        "ht": "",
+        "at": "Quantas vezes por segundo uma tecla segurada se repete em uma caixa de texto."
+      },
+      "star_map_zoom_speed": {
+        "ht": "",
+        "at": "A velocidade do zoom do mapa estelar."
+      },
+      "subtitles_enabled": {
+        "ht": "",
+        "at": "Mostra legendas para diálogos falados."
+      },
+      "contextual_dialog_subtitles": {
+        "ht": "",
+        "at": "Também mostra legendas para diálogos ao seu redor, como conversas de NPCs, não só para conversas de que você participa."
+      },
+      "cockpit_audio_subtitles": {
+        "ht": "",
+        "at": "Mostra legendas para a voz do computador da sua nave e outros avisos da cabine."
+      },
+      "sprint_toggle": {
+        "ht": "",
+        "at": "Pressione correr uma vez para começar ou parar de correr, em vez de segurar a tecla."
+      },
+      "crouch_toggle": {
+        "ht": "",
+        "at": "Pressione agachar uma vez para agachar ou levantar, em vez de segurar a tecla."
+      },
+      "prone_toggle": {
+        "ht": "",
+        "at": "Pressione deitar uma vez para deitar ou levantar, em vez de segurar a tecla."
+      },
+      "hold_toggle_zoom": {
+        "ht": "",
+        "at": "Pressione mirar uma vez para mirar pela mira e de novo para parar, em vez de segurar o botão."
+      },
+      "interaction_toggle": {
+        "ht": "",
+        "at": "Pressione a tecla de interação uma vez para entrar ou sair do modo de interação, em vez de segurá-la."
+      },
+      "input_prompt_display_input_icon": {
+        "ht": "",
+        "at": "Mostra qual tecla ou botão pressionar ao lado dos avisos de interação."
+      },
+      "interaction_highlight_mode": {
+        "ht": "",
+        "at": "Como os objetos com que você pode interagir são destacados quando você olha para eles."
+      },
+      "lean_toggle": {
+        "ht": "",
+        "at": "Pressione inclinar uma vez para inclinar e de novo para endireitar, em vez de segurar a tecla."
+      },
+      "crosshair_mode": {
+        "ht": "",
+        "at": "Quando a mira é exibida enquanto você está a pé."
+      },
+      "crosshair_opacity": {
+        "ht": "",
+        "at": "Quão visível é a mira a pé, de totalmente transparente a totalmente opaca."
+      },
+      "hitmarker_mode": {
+        "ht": "",
+        "at": "Mostra um marcador na mira quando seus tiros acertam."
+      },
+      "weapon_mount_use_fpsrotation": {
+        "ht": "",
+        "at": "Em armas montadas, o mouse mira diretamente, como uma arma a pé. Desligado, o mouse conduz a arma como uma torreta."
+      },
+      "ifcs_setting_auto_precision_mode_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a desaceleração automática ligada, para que a nave reduza a velocidade por você quando precisar de um controle mais fino."
+      },
+      "ifcs_setting_coupled_enabled": {
+        "ht": "",
+        "at": "Começa os voos no modo desacoplado, em que a nave continua à deriva no curso atual até você aplicar empuxo contra ele. Desligado, os voos começam no modo acoplado, em que a nave voa para onde você aponta."
+      },
+      "ifcs_setting_esp_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a precisão de manche aprimorada (ESP) ligada, que desacelera sua mira perto de um alvo para facilitar pequenas correções."
+      },
+      "ifcs_setting_gravity_compensation_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a compensação de gravidade ligada, para que os propulsores segurem a nave contra a gravidade sem sua intervenção."
+      },
+      "ifcs_setting_wind_compensation_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a compensação de vento ligada, para que a nave corrija o vento que a tira do curso em uma atmosfera."
+      },
+      "ifcs_setting_gsafe_enabled": {
+        "ht": "",
+        "at": "Começa os voos com o G-Safe ligado, que limita as manobras para que o piloto não desmaie por causa das forças G."
+      },
+      "ifcs_setting_gsafe_disabled_by_boost": {
+        "ht": "",
+        "at": "O boost desliga o G-Safe enquanto dura, para que você faça manobras mais fortes com o risco de desmaiar."
+      },
+      "ifcs_setting_sticky_throttle_enabled": {
+        "ht": "",
+        "at": "Começa os voos no modo cruzeiro, em que o acelerador mantém a posição quando você o solta, em vez de voltar a zero."
+      },
+      "ifcs_setting_spacebrake_enables_boost": {
+        "ht": "",
+        "at": "Usar o freio espacial também aciona o boost, para que a nave pare mais rápido."
+      },
+      "ifcs_setting_speed_limiter_on": {
+        "ht": "",
+        "at": "Começa os voos com o limitador de velocidade ligado, que limita sua velocidade máxima ao valor do limitador."
+      },
+      "ifcs_setting_proximity_assist_default_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a assistência de proximidade ligada, que desacelera a nave automaticamente para não colidir com objetos próximos."
+      },
+      "ifcs_setting_proximity_assist_landing_enabled": {
+        "ht": "",
+        "at": "Liga a assistência de proximidade durante o pouso, para ajudar você a não bater em nada na descida."
+      },
+      "ifcs_setting_stability_enabled": {
+        "ht": "",
+        "at": "Começa os voos com a assistência de estabilidade ligada, que ajuda a manter a nave estável."
+      },
+      "ifcs_setting_command_behaviour_enabled": {
+        "ht": "",
+        "at": "Começa os voos com o comportamento de comando do sistema de controle de voo (IFCS) ligado."
+      },
+      "ifcs_setting_core_functionality_enabled": {
+        "ht": "",
+        "at": "Começa os voos com as funções básicas do sistema de controle de voo (IFCS) ligadas. Desligadas, seus comandos acionam os propulsores de forma mais direta, com muito menos assistência."
+      },
+      "engineering_automatic_power_distribution_enabled": {
+        "ht": "",
+        "at": "Quando você dá a um componente mais energia do que sua reserva tem livre, a falta é tirada automaticamente de outras reservas."
+      },
+      "light_group_controller_setting_lights_enabled": {
+        "ht": "",
+        "at": "Acende as luzes de uma nave automaticamente quando você começa a pilotá-la."
+      },
+      "flight_thrust_invert_toggle": {
+        "ht": "",
+        "at": "Em um HOTAS, o botão de inversão de empuxo alterna entre frente e ré a cada toque, em vez de inverter só enquanto estiver pressionado."
+      },
+      "flight_relative_throttle_trap_time": {
+        "ht": "",
+        "at": "Com acelerador relativo, quanto tempo o acelerador fica em zero quando você passa o eixo pelo centro, em segundos, para não ir direto para a ré."
+      },
+      "flight_relative_throttle_trap_threshold": {
+        "ht": "",
+        "at": "Com acelerador relativo, quanto você precisa passar o eixo do centro antes de o acelerador sair do zero."
+      },
+      "flight_core_disabled_sensitivity_rotation": {
+        "ht": "",
+        "at": "Ajusta a entrada de rotação enquanto as funções básicas do sistema de controle de voo estão desligadas. Mais alto gira mais a nave com a mesma entrada."
+      },
+      "flight_core_disabled_sensitivity_translation": {
+        "ht": "",
+        "at": "Ajusta a entrada de translação enquanto as funções básicas do sistema de controle de voo estão desligadas. Mais alto dá mais empuxo com a mesma entrada."
+      },
+      "flight_controller_setting_advanced_hud_scm_enabled": {
+        "ht": "",
+        "at": "Mostra o HUD avançado, com dados de voo extras, por padrão no modo SCM."
+      },
+      "flight_controller_setting_advanced_hud_nav_enabled": {
+        "ht": "",
+        "at": "Mostra o HUD avançado, com dados de voo extras, por padrão no modo NAV."
+      },
+      "flight_controller_setting_advanced_hud_labels_enabled": {
+        "ht": "",
+        "at": "O HUD avançado mostra rótulos de texto no lugar de ícones."
+      },
+      "flight_controller_setting_course_prediction_enabled": {
+        "ht": "",
+        "at": "Mostra no HUD o curso previsto da sua nave."
+      },
+      "flight_controller_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "Clareia cenas escuras a partir do assento do piloto, como visão noturna."
+      },
+      "turret_setting_light_amplification_enabled": {
+        "ht": "",
+        "at": "Clareia cenas escuras a partir dos assentos de torreta, como visão noturna."
+      },
+      "velocity_indicator_display_type": {
+        "ht": "",
+        "at": "Como aparece no HUD o indicador de velocidade, que marca a direção em que sua nave está realmente se movendo."
+      },
+      "weapon_setting_fallback_convergence_distance": {
+        "ht": "",
+        "at": "A distância, em metros, em que os tiros das suas armas se encontram quando nenhum alvo está selecionado."
+      },
+      "weapon_setting_gimbals_locked_pilot": {
+        "ht": "",
+        "at": "Começa com os gimbals travados ao pilotar, para que suas armas atirem para a frente em vez de seguir sua mira."
+      },
+      "weapon_setting_gimbals_locked_gunner": {
+        "ht": "",
+        "at": "Começa com os gimbals travados quando você é artilheiro, para que as armas atirem para a frente em vez de seguir sua mira."
+      },
+      "weapon_setting_gimbals_locked_driver": {
+        "ht": "",
+        "at": "Começa com os gimbals travados ao dirigir um veículo terrestre, para que as armas dele atirem para a frente em vez de seguir sua mira."
+      },
+      "weapon_setting_magnified_ui": {
+        "ht": "",
+        "at": "Começa com a exibição ampliada das armas ligada."
+      },
+      "weapon_setting_precision_lines": {
+        "ht": "",
+        "at": "Começa com as linhas de precisão ligadas, que desenham linhas-guia entre sua mira e o marcador de antecipação do alvo."
+      },
+      "weapon_setting_staggered_firing": {
+        "ht": "",
+        "at": "Começa com o fogo escalonado ligado, para que as armas de um grupo atirem uma após a outra em vez de todas juntas."
+      },
+      "weapon_setting_lag_pips": {
+        "ht": "",
+        "at": "Começa com os PIPs de atraso ligados, que marcam por onde seus tiros vão passar em relação ao alvo, em vez de onde mirar."
+      },
+      "weapon_setting_single_pips": {
+        "ht": "",
+        "at": "Mostra um PIP (marcador de mira) separado para cada arma em vez de um único marcador combinado."
+      },
+      "weapon_setting_fading_pips": {
+        "ht": "",
+        "at": "Começa com os PIPs com esmaecimento ligados, que mostram e escondem os marcadores de mira conforme o alvo esteja ou não ao alcance."
+      },
+      "manual_gimbal_mode_ships_default": {
+        "ht": "",
+        "at": "O que as armas em gimbal miradas manualmente seguem quando você pilota uma nave."
+      },
+      "manual_gimbal_mode_ships_free_look": {
+        "ht": "",
+        "at": "O que as armas em gimbal miradas manualmente seguem enquanto você usa a visão livre em uma nave."
+      },
+      "manual_gimbal_mode_mgv_default": {
+        "ht": "",
+        "at": "O que as armas em gimbal miradas manualmente seguem quando você dirige um veículo terrestre."
+      },
+      "manual_gimbal_mode_mgv_free_look": {
+        "ht": "",
+        "at": "O que as armas em gimbal miradas manualmente seguem enquanto você usa a visão livre em um veículo terrestre."
+      },
+      "manual_gimbal_mode_turrets_default": {
+        "ht": "",
+        "at": "O que as armas de torreta miradas manualmente seguem."
+      },
+      "manual_gimbal_mode_turrets_free_look": {
+        "ht": "",
+        "at": "O que as armas de torreta miradas manualmente seguem enquanto você usa a visão livre."
+      },
+      "missiles_increase_count_loop": {
+        "ht": "",
+        "at": "Aumentar o número de mísseis armados além do máximo volta para um."
+      },
+      "bombs_desired_impact_point_direction": {
+        "ht": "",
+        "at": "Como o ponto de impacto desejado das bombas é posicionado."
+      },
+      "vjoy_angle_pilots": {
+        "ht": "",
+        "at": "Ao voar com o mouse, quanto o joystick virtual alcança, em graus. O cursor na borda dá a taxa de giro máxima, então uma faixa menor gira mais a nave com menos movimento do mouse."
+      },
+      "vjoy_use_raw_input": {
+        "ht": "",
+        "at": "Envia ao joystick virtual do piloto o movimento do mouse sem filtragem."
+      },
+      "vjoy_combined_dead_zone": {
+        "ht": "",
+        "at": "Ao voar com o mouse, quanto o cursor precisa se afastar do centro antes de a nave começar a girar, em porcentagem da faixa do joystick virtual."
+      },
+      "vjoy_visibility": {
+        "ht": "",
+        "at": "Quando o joystick virtual é desenhado na tela."
+      },
+      "vjoy_show_deadzone": {
+        "ht": "",
+        "at": "Desenha a zona morta no meio do joystick virtual."
+      },
+      "vjoy_mgv_angle": {
+        "ht": "",
+        "at": "Ao dirigir com o mouse, quanto o joystick virtual alcança, em graus. Uma faixa menor esterça mais com menos movimento do mouse."
+      },
+      "vjoy_mgv_combined_dead_zone": {
+        "ht": "",
+        "at": "Ao dirigir com o mouse, quanto o cursor precisa se afastar do centro antes de o veículo responder, em porcentagem da faixa do joystick virtual."
+      },
+      "vjoy_turret_angle": {
+        "ht": "",
+        "at": "Ao mirar uma torreta com o mouse, quanto o joystick virtual alcança, em graus. Uma faixa menor gira a torreta mais rápido com menos movimento do mouse."
+      },
+      "vjoy_turret_combined_dead_zone": {
+        "ht": "",
+        "at": "Ao mirar uma torreta com o mouse, quanto o cursor precisa se afastar do centro antes de a torreta responder, em porcentagem da faixa do joystick virtual."
+      },
+      "pilot_esp_strength": {
+        "ht": "",
+        "at": "A intensidade com que a precisão de manche aprimorada (ESP) desacelera sua mira perto de um alvo. 1 é o padrão do jogo."
+      },
+      "pilot_esp_dampening_amount": {
+        "ht": "",
+        "at": "Quanto a ESP amortece sua entrada de rotação perto de um alvo."
+      },
+      "pilot_esp_dampening_include_roll": {
+        "ht": "",
+        "at": "A ESP também amortece a rolagem, não só a arfagem e a guinada."
+      },
+      "turrets_esp_default_on": {
+        "ht": "",
+        "at": "Liga a precisão de manche aprimorada (ESP) por padrão nas torretas."
+      },
+      "turrets_esp_strength": {
+        "ht": "",
+        "at": "A intensidade com que a ESP desacelera a mira das torretas perto de um alvo. 1 é o padrão do jogo."
+      },
+      "turrets_esp_dampening": {
+        "ht": "",
+        "at": "O formato da curva de amortecimento da ESP nas torretas."
+      },
+      "turret_default_mouse_mode": {
+        "ht": "",
+        "at": "Como o mouse move as torretas por padrão."
+      },
+      "turret_relative_mouse_mode_adaptive_zoom_sensitivity": {
+        "ht": "",
+        "at": "Reduz a sensibilidade do mouse na torreta conforme você aproxima o zoom, para manter a mira estável. Não se aplica quando você mira com o joystick virtual."
+      },
+      "salvage_free_gimbal_locks_rotation": {
+        "ht": "",
+        "at": "No modo de salvamento com gimbal livre, o mouse move só a cabeça de salvamento e a nave para de girar."
+      },
+      "salvage_aim_nudge_sensitivity": {
+        "ht": "",
+        "at": "Quanto a mira de salvamento se move quando você a ajusta em pequenos toques."
+      },
+      "tractor_beam_rotation_mode": {
+        "ht": "",
+        "at": "Quando você gira um objeto com um raio trator, ele gira em torno dos próprios eixos em vez de em torno do seu ponto de vista."
+      },
+      "targeting_show_heading": {
+        "ht": "",
+        "at": "Mostra uma seta para a direção em que seu alvo travado está indo."
+      },
+      "targeting_show_distance": {
+        "ht": "",
+        "at": "Mostra a distância até seu alvo travado."
+      },
+      "targeting_show_name": {
+        "ht": "",
+        "at": "Mostra o nome do seu alvo travado."
+      },
+      "targeting_show_trail": {
+        "ht": "",
+        "at": "Mostra um rastro atrás do seu alvo travado."
+      },
+      "show_selected_target_reticle": {
+        "ht": "",
+        "at": "Desenha uma retícula em volta do alvo selecionado."
+      },
+      "target_selection_direction_source": {
+        "ht": "",
+        "at": "Qual direção o jogo usa para escolher o alvo que você está olhando, como o nariz da nave ou sua visão."
+      },
+      "targeting_pinned_overflow_behaviour": {
+        "ht": "",
+        "at": "O que acontece quando você fixa um alvo com todos os espaços de fixação ocupados. Com o transbordamento ligado, o novo alvo substitui o mais antigo; desligado, nada é fixado."
+      },
+      "auto_zoom_on_selected_target": {
+        "ht": "",
+        "at": "Aproxima automaticamente sua visão do alvo travado."
+      },
+      "auto_zoom_on_selected_target_strength": {
+        "ht": "",
+        "at": "Até onde vai o zoom automático em um alvo travado."
+      },
+      "targeting_arrow_display_mode": {
+        "ht": "",
+        "at": "Como é mostrada a seta que aponta para um alvo fora da tela."
+      },
+      "look_ahead_enabled_spaceship": {
+        "ht": "",
+        "at": "O olhar antecipado vira a visão do piloto automaticamente para onde a nave está indo, como nas curvas ou em direção a um alvo."
+      },
+      "look_ahead_strength_forward": {
+        "ht": "",
+        "at": "A intensidade com que o olhar antecipado mantém sua visão voltada para o nariz da nave."
+      },
+      "look_ahead_strength_velocity_vector": {
+        "ht": "",
+        "at": "A intensidade com que o olhar antecipado vira sua visão para a direção em que a nave está realmente se movendo."
+      },
+      "look_ahead_strength_yaw_pitch": {
+        "ht": "",
+        "at": "Quanto sua visão olha para dentro das curvas."
+      },
+      "look_ahead_strength_roll": {
+        "ht": "",
+        "at": "Quanto sua visão se inclina nas rolagens."
+      },
+      "look_ahead_strength_jump_point_spline": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue o túnel enquanto você atravessa um ponto de salto."
+      },
+      "look_ahead_strength_vjoy": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue o cursor do joystick virtual quando você voa com o mouse."
+      },
+      "look_ahead_strength_horizon_look_at": {
+        "ht": "",
+        "at": "A intensidade com que sua visão é puxada para o horizonte quando você voa perto de um planeta."
+      },
+      "look_ahead_strength_horizon_alignment": {
+        "ht": "",
+        "at": "A intensidade com que sua cabeça se inclina para ficar nivelada com o horizonte."
+      },
+      "look_ahead_strength_target_soft": {
+        "ht": "",
+        "at": "A intensidade com que sua visão é puxada para o seu alvo."
+      },
+      "look_ahead_auto_target_padlock_enabled": {
+        "ht": "",
+        "at": "Liga automaticamente o travamento do olhar no alvo quando você trava um alvo, para que sua visão o siga. Vale ao pilotar, dirigir e em torretas."
+      },
+      "look_ahead_strength_quantum_boost_target": {
+        "ht": "",
+        "at": "A intensidade com que sua visão se vira para o destino do seu boost quântico."
+      },
+      "look_ahead_dampening_zone": {
+        "ht": "",
+        "at": "A área em volta do centro da sua visão, em graus, onde o olhar antecipado move a visão com mais suavidade."
+      },
+      "look_ahead_ads_enables_padlock": {
+        "ht": "",
+        "at": "Mirar pela mira liga o travamento do olhar no alvo, para que sua visão siga seu alvo."
+      },
+      "look_ahead_enabled_turret": {
+        "ht": "",
+        "at": "Olhar antecipado nos assentos de torreta: sua visão se vira automaticamente para onde a torreta está mirando e para o seu alvo."
+      },
+      "look_ahead_strength_turret_forward": {
+        "ht": "",
+        "at": "A intensidade com que o olhar antecipado mantém sua visão para onde a torreta está apontando."
+      },
+      "look_ahead_strength_turret_target_soft": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue seu alvo em uma torreta."
+      },
+      "look_ahead_strength_turret_vjoy": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue o cursor do joystick virtual em uma torreta."
+      },
+      "look_ahead_strength_turret_pitch_yaw": {
+        "ht": "",
+        "at": "Quanto sua visão olha para dentro dos giros da torreta."
+      },
+      "look_ahead_enabled_mgv": {
+        "ht": "",
+        "at": "Olhar antecipado para motoristas: sua visão se vira automaticamente para onde o veículo terrestre está indo e para o seu alvo."
+      },
+      "look_ahead_strength_mgv_forward": {
+        "ht": "",
+        "at": "A intensidade com que o olhar antecipado mantém sua visão voltada para a frente do veículo."
+      },
+      "look_ahead_strength_mgv_target_soft": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue seu alvo enquanto você dirige."
+      },
+      "look_ahead_strength_mgv_vjoy": {
+        "ht": "",
+        "at": "A intensidade com que sua visão segue o cursor do joystick virtual enquanto você dirige."
+      },
+      "look_ahead_strength_mgv_pitch_yaw": {
+        "ht": "",
+        "at": "Quanto sua visão olha para dentro das curvas enquanto você dirige."
+      },
+      "look_ahead_strength_mgv_horizon_alignment": {
+        "ht": "",
+        "at": "A intensidade com que sua cabeça se inclina para ficar nivelada com o horizonte enquanto você dirige."
+      },
+      "gforce_head_bob_scale": {
+        "ht": "",
+        "at": "Quanto as forças G movem a cabeça e a visão do seu personagem. 1 é o padrão do jogo; 0 desliga."
+      },
+      "gforce_boost_zoom_scale": {
+        "ht": "",
+        "at": "A intensidade do efeito de zoom ao usar o boost. 1 é o padrão do jogo; 0 desliga."
+      },
+      "shake_scale": {
+        "ht": "",
+        "at": "Quanto a câmera treme no geral. 1 é o padrão do jogo; 0 desliga o tremor da câmera."
+      },
+      "vehicle_weapon_recoil_scale": {
+        "ht": "",
+        "at": "Quanto disparar armas de veículo sacode sua visão. 1 é o padrão do jogo; 0 desliga."
+      },
+      "vehicle_seat_exit_needs_hold": {
+        "ht": "",
+        "at": "Sair de um assento de combate, como o de piloto ou de torreta, exige segurar o botão de saída por um quarto de segundo, para você não sair sem querer."
+      },
+      "show_party_nameplate": {
+        "ht": "",
+        "at": "Mostra os nomes dos membros do seu grupo acima deles."
+      },
+      "party_nameplate_distance": {
+        "ht": "",
+        "at": "Até que distância, em metros, os nomes dos membros do grupo continuam aparecendo."
+      },
+      "show_contact_friendly_nameplate": {
+        "ht": "",
+        "at": "Sempre mostra os nomes acima de contatos amigáveis."
+      },
+      "show_contact_neutral_hostile_nameplate": {
+        "ht": "",
+        "at": "Sempre mostra os nomes acima de contatos neutros e hostis."
+      },
+      "show_contact_distance": {
+        "ht": "",
+        "at": "Mostra a distância até os contatos ao lado dos nomes."
+      },
+      "friend_requests": {
+        "ht": "",
+        "at": "Permite que outros jogadores enviem pedidos de amizade para você."
+      },
+      "friend_requests_notifications": {
+        "ht": "",
+        "at": "Avisa quando você recebe um pedido de amizade."
+      },
+      "restrict_party_invites_notifications": {
+        "ht": "",
+        "at": "De quem os convites de grupo geram aviso: de qualquer pessoa ou só dos seus amigos."
+      },
+      "restrict_currency_transfer_notifications": {
+        "ht": "",
+        "at": "De quem as transferências de dinheiro geram aviso: de qualquer pessoa ou só dos seus amigos."
+      },
+      "restrict_comms_calls_notifications": {
+        "ht": "",
+        "at": "De quem as chamadas de comms geram aviso: de qualquer pessoa ou só dos seus amigos."
+      },
+      "show_emissions_text": {
+        "ht": "",
+        "at": "Mostra os valores de assinatura da sua nave como números no painel de emissões, não só como barras."
+      },
+      "lock_vehicle_ping_to_scan_mode": {
+        "ht": "",
+        "at": "O controle de ping só funciona no modo de escaneamento, para você não pingar sem querer."
+      },
+      "show_scan_wave_highlights_vehicle": {
+        "ht": "",
+        "at": "Destaca os veículos por onde passa a onda de escaneamento do seu ping."
+      },
+      "show_scan_wave_highlights_fps": {
+        "ht": "",
+        "at": "Destaca as pessoas a pé por onde passa a onda de escaneamento do seu ping."
+      },
+      "width": {
+        "ht": "",
+        "at": "A largura da resolução do jogo, em pixels."
+      },
+      "height": {
+        "ht": "",
+        "at": "A altura da resolução do jogo, em pixels."
+      },
+      "window_mode": {
+        "ht": "",
+        "at": "Se o jogo roda em uma janela, em tela cheia ou em uma janela sem bordas."
+      },
+      "vsync": {
+        "ht": "",
+        "at": "Ajusta a taxa de quadros à taxa de atualização do seu monitor para evitar o tearing, ao custo de um pouco de atraso na entrada."
+      },
+      "aspect_modifier": {
+        "ht": "",
+        "at": "Ajusta o formato das telas do visor e das lentes ao seu monitor, como em monitores ultrawide."
+      },
+      "qrcode": {
+        "ht": "",
+        "at": "Mostra na tela um QR code com os detalhes da sua sessão, o que ajuda a CIG a relacionar relatórios de bugs às sessões de jogo."
+      },
+      "upscaling": {
+        "ht": "",
+        "at": "Renderiza o jogo em resolução menor e faz upscaling para a sua tela, para uma taxa de quadros maior. A porcentagem é a resolução de renderização. O AA nativo renderiza em resolução total e só aplica anti-aliasing."
+      },
+      "upscaling_technique": {
+        "ht": "",
+        "at": "Qual upscaler usar: o upscaler temporal da própria CIG (TSR) ou o NVIDIA DLSS/DLAA em placas de vídeo NVIDIA RTX."
+      },
+      "upscaling_model": {
+        "ht": "",
+        "at": "Qual modelo de IA o DLSS usa. O modelo Transformer geralmente dá uma imagem mais nítida e estável, mas custa mais desempenho."
+      },
+      "hdr": {
+        "ht": "",
+        "at": "Envia uma imagem de alta faixa dinâmica para uma tela compatível com HDR."
+      },
+      "hdrref_white": {
+        "ht": "",
+        "at": "O brilho do branco normal, como a interface, em HDR, em nits. Aumente se o jogo parecer escuro."
+      },
+      "hdrmax_brightness": {
+        "ht": "",
+        "at": "O brilho máximo que sua tela HDR consegue mostrar, em nits. Ajuste para o pico de brilho da sua tela."
+      },
+      "sys_spec": {
+        "ht": "",
+        "at": "Define de uma vez todas as configurações de qualidade abaixo. As que estiverem em “Conforme a predefinição de qualidade” seguem essa escolha."
+      },
+      "global_illumination": {
+        "ht": "",
+        "at": "Qualidade da iluminação global, que simula a luz refletindo entre superfícies."
+      },
+      "sys_spec_object_detail": {
+        "ht": "",
+        "at": "O nível de detalhe de objetos e modelos, principalmente à distância."
+      },
+      "sys_spec_object_view_distance": {
+        "ht": "",
+        "at": "Até que distância os objetos continuam sendo desenhados."
+      },
+      "sys_spec_texture_quality": {
+        "ht": "",
+        "at": "A resolução das texturas. Configurações mais altas usam mais memória de vídeo."
+      },
+      "sys_spec_texture_detail": {
+        "ht": "",
+        "at": "Qualidade das texturas de detalhe, o detalhe fino das superfícies que você vê de perto."
+      },
+      "sys_spec_texture_ground": {
+        "ht": "",
+        "at": "Qualidade das texturas do solo em planetas e luas."
+      },
+      "sys_spec_texture_filtering": {
+        "ht": "",
+        "at": "Quão nítidas as texturas ficam vistas em ângulo, como o chão à sua frente."
+      },
+      "sys_spec_shadow_maps": {
+        "ht": "",
+        "at": "Qualidade e alcance das sombras."
+      },
+      "sys_spec_shadow_screen_space": {
+        "ht": "",
+        "at": "Qualidade das sombras em espaço de tela, pequenas sombras de contato que dão profundidade aos detalhes finos."
+      },
+      "sys_spec_planet_terrain_virtual_textures": {
+        "ht": "",
+        "at": "Qualidade das texturas do terreno de planetas e luas."
+      },
+      "sys_spec_planet_volumetric_clouds": {
+        "ht": "",
+        "at": "Qualidade das nuvens nas atmosferas planetárias."
+      },
+      "sys_spec_gas_cloud": {
+        "ht": "",
+        "at": "Qualidade das nuvens de gás no espaço."
+      },
+      "sys_spec_fog": {
+        "ht": "",
+        "at": "Qualidade da neblina e da névoa atmosférica."
+      },
+      "sys_spec_water_caustics": {
+        "ht": "",
+        "at": "Qualidade das cáusticas, os padrões de luz ondulantes que a água projeta nas superfícies."
+      },
+      "sys_spec_water_sim": {
+        "ht": "",
+        "at": "Qualidade da simulação da superfície da água, como ondas e ondulações."
+      },
+      "sys_spec_particles": {
+        "ht": "",
+        "at": "Qualidade dos efeitos de partículas, como fumaça, faíscas e explosões."
+      },
+      "sys_spec_shading": {
+        "ht": "",
+        "at": "Qualidade dos shaders, que controlam como as superfícies reagem à luz."
+      },
+      "sys_spec_post_processing": {
+        "ht": "",
+        "at": "Qualidade dos efeitos de pós-processamento, como bloom, profundidade de campo e efeitos de lente."
+      },
+      "sys_spec_video_comms": {
+        "ht": "",
+        "at": "Qualidade das comms de vídeo, as imagens de jogadores e NPCs durante as chamadas."
+      },
+      "gamma": {
+        "ht": "",
+        "at": "Ajusta o brilho dos meios-tons. Mais alto clareia as áreas escuras sem clarear tanto as claras."
+      },
+      "brightness": {
+        "ht": "",
+        "at": "Brilho geral da imagem."
+      },
+      "contrast": {
+        "ht": "",
+        "at": "A diferença entre as áreas claras e escuras."
+      },
+      "fov": {
+        "ht": "",
+        "at": "Campo de visão, em graus: quanto da cena você vê. Mais alto mostra mais ao seu redor; mais baixo parece mais ampliado."
+      },
+      "fov_social": {
+        "ht": "",
+        "at": "Campo de visão, em graus, em situações sociais, como conversas."
+      },
+      "fov_combat": {
+        "ht": "",
+        "at": "Campo de visão, em graus, em combate."
+      },
+      "motion_blur": {
+        "ht": "",
+        "at": "Desfoca movimentos rápidos na tela."
+      },
+      "sharpening": {
+        "ht": "",
+        "at": "Quanto a imagem é nitidificada. 0 desliga a nitidez."
+      },
+      "chromatic_aberration": {
+        "ht": "",
+        "at": "Adiciona franjas de cor perto das bordas da imagem, como a lente de uma câmera."
+      },
+      "film_grain": {
+        "ht": "",
+        "at": "Adiciona um granulado fino de filme à imagem."
+      },
+      "ignore_window_focus": {
+        "ht": "",
+        "at": "Mantém o som do jogo tocando quando a janela dele não está em foco."
+      },
+      "enable_combat_music": {
+        "ht": "",
+        "at": "Toca música durante o combate."
+      },
+      "audio_master_volume": {
+        "ht": "",
+        "at": "Volume geral do jogo."
+      },
+      "audio_sfx_volume": {
+        "ht": "",
+        "at": "Volume dos efeitos sonoros."
+      },
+      "audio_music_volume": {
+        "ht": "",
+        "at": "Volume da música."
+      },
+      "audio_speech_volume": {
+        "ht": "",
+        "at": "Volume das falas dos personagens."
+      },
+      "audio_ship_computer_speech_volume": {
+        "ht": "",
+        "at": "Volume da voz do computador da sua nave."
+      },
+      "audio_simulation_announcer_volume": {
+        "ht": "",
+        "at": "Volume do locutor no Arena Commander e em outras simulações."
+      },
+      "video_volume": {
+        "ht": "",
+        "at": "Volume dos vídeos tocados nos menus e telas do jogo."
+      },
+      "enable_race_commentary": {
+        "ht": "",
+        "at": "Toca os comentários do locutor durante as corridas."
+      },
+      "audio_dynamic_range_preset": {
+        "ht": "",
+        "at": "Quanto o volume varia entre sons baixos e altos. Uma faixa mais estreita mantém os sons baixos audíveis e os altos sob controle, o que combina com fones de ouvido ou com jogar tarde da noite."
+      },
+      "audio_panning_rule": {
+        "ht": "",
+        "at": "Otimiza o som para caixas de som ou para fones de ouvido."
+      },
+      "audio_ship_computer_verbosity_preset": {
+        "ht": "",
+        "at": "Com que frequência o computador da sua nave fala, de desligado até todos os avisos."
+      },
+      "audio_shake_strength": {
+        "ht": "",
+        "at": "Quanto sons altos, como explosões e motores, sacodem a câmera."
+      },
+      "mouse_sensitivity": {
+        "ht": "",
+        "at": "Quanto sua visão se move para um determinado movimento do mouse."
+      },
+      "adsmouse_sensitivity": {
+        "ht": "",
+        "at": "Sensibilidade do mouse ao mirar pela mira, em relação à sensibilidade normal. 1 é igual à normal."
+      },
+      "zoom_sensitivity_multiplier_toggle": {
+        "ht": "",
+        "at": "Reduz ainda mais a sensibilidade do mouse em miras com mais zoom, para que mirar pareça igual em todos os níveis de zoom."
+      },
+      "zoom_sensitivity_multiplier": {
+        "ht": "",
+        "at": "Quanto a escala de zoom reduz a sensibilidade do mouse ao mirar pela mira."
+      },
+      "invert_ymouse": {
+        "ht": "",
+        "at": "Mover o mouse para a frente olha para baixo em vez de para cima."
+      },
+      "mouse_acceleration": {
+        "ht": "",
+        "at": "Faz movimentos rápidos do mouse moverem a visão mais longe que os lentos. 0 desliga a aceleração."
+      },
+      "mouse_smoothing": {
+        "ht": "",
+        "at": "Suaviza o movimento do mouse, ao custo de um pouco de atraso. 0 desliga a suavização."
+      },
+      "sensitivity": {
+        "ht": "",
+        "at": "A velocidade com que sua visão se move com o analógico de um gamepad."
+      },
+      "invert_ycontroller": {
+        "ht": "",
+        "at": "Empurrar o analógico de um gamepad para cima olha para baixo em vez de para cima."
+      },
+      "aim_assistance": {
+        "ht": "",
+        "at": "Ajuda sua mira a ficar nos alvos quando você joga com gamepad."
+      },
+      "hmd_vr": {
+        "ht": "",
+        "at": "Liga a realidade virtual para um headset conectado. O suporte a VR é experimental."
+      },
+      "hmd_theater_mode": {
+        "ht": "",
+        "at": "Mostra o jogo em uma grande tela virtual no seu headset, em vez de colocar você dentro do mundo do jogo."
+      },
+      "hmd_theater_mode_scale": {
+        "ht": "",
+        "at": "O tamanho da tela do modo cinema."
+      },
+      "hmd_theater_mode_distance": {
+        "ht": "",
+        "at": "A distância da tela do modo cinema."
+      },
+      "hmd_theater_mode_curvature": {
+        "ht": "",
+        "at": "Quanto a tela do modo cinema se curva ao seu redor."
+      },
+      "hmd_automatic_switching": {
+        "ht": "",
+        "at": "Alterna automaticamente entre VR completo e modo cinema, como nos menus."
+      },
+      "hmd_ipdscale": {
+        "ht": "",
+        "at": "Ajusta a distância entre seus olhos no VR, o que muda o tamanho aparente do mundo. 1 corresponde à escala real."
+      },
+      "hmd_infinity_projection_distance": {
+        "ht": "",
+        "at": "A que distância os elementos do HUD de veículos parecem flutuar no VR."
+      },
+      "hmd_monitor_mirror_mode": {
+        "ht": "",
+        "at": "O que seu monitor mostra enquanto você joga em VR."
+      },
+      "hmd_monitor_mirror_mode_smoothing": {
+        "ht": "",
+        "at": "Suaviza a visão espelhada no seu monitor, para que os movimentos de cabeça pareçam menos tremidos para quem está assistindo."
+      },
+      "hmd_actor_control_mode": {
+        "ht": "",
+        "at": "Como o movimento do seu headset controla seu personagem a pé no VR."
+      },
+      "hmd_actor_control_mode_ads_direct_offset": {
+        "ht": "",
+        "at": "Quando você mira pela mira no VR, sua mira segue diretamente sua cabeça."
+      },
+      "hmd_reset_on_fps_ads": {
+        "ht": "",
+        "at": "Recentraliza sua visão VR quando você mira pela mira a pé."
+      },
+      "hmd_fps_ads_dominant_eye": {
+        "ht": "",
+        "at": "Qual olho se alinha com a mira quando você mira no VR."
+      },
+      "hmd_visor_aspect_modifier": {
+        "ht": "",
+        "at": "Ajusta o formato das telas do visor e das lentes no VR."
+      },
+      "hmd_visor_distance": {
+        "ht": "",
+        "at": "A que distância dos seus olhos as telas do visor e das lentes aparecem no VR."
+      },
+      "hmd_visor_height": {
+        "ht": "",
+        "at": "A que altura as telas do visor e das lentes aparecem no VR."
+      },
+      "hmd_visor_scale": {
+        "ht": "",
+        "at": "O tamanho das telas do visor e das lentes no VR."
+      },
+      "hmd_visor_enabled": {
+        "ht": "",
+        "at": "Mostra as telas do visor do capacete e das lentes no VR."
+      },
+      "hmd_uiscale": {
+        "ht": "",
+        "at": "O tamanho dos menus e de outros elementos da interface no VR."
+      },
+      "hmd_uidistance": {
+        "ht": "",
+        "at": "A que distância os menus e outros elementos da interface aparecem no VR."
+      },
+      "hmd_uiheight": {
+        "ht": "",
+        "at": "A que altura os menus e outros elementos da interface aparecem no VR."
+      },
+      "hmd_cursor_size": {
+        "ht": "",
+        "at": "O tamanho do cursor 3D no VR."
+      },
+      "hmd_cursor_sensitivity": {
+        "ht": "",
+        "at": "A velocidade do cursor 3D no VR."
+      },
+      "hmd_cursor_follows_head": {
+        "ht": "",
+        "at": "O cursor 3D segue para onde você vira a cabeça no VR."
+      },
+      "hmd_cursor_use_eye_tracking": {
+        "ht": "",
+        "at": "Move o cursor 3D com rastreamento ocular, em headsets compatíveis."
+      },
+      "hmd_mobiglas_distance": {
+        "ht": "",
+        "at": "A que distância de você o mobiGlas aparece no VR."
+      },
+      "hmd_depth_of_field": {
+        "ht": "",
+        "at": "Aplica o desfoque de profundidade de campo no VR."
+      },
+      "hmd_gameplay_zoom_strength": {
+        "ht": "",
+        "at": "Quanto sua visão aproxima no VR quando você usa o zoom no jogo."
+      },
+      "headtracking_toggle": {
+        "ht": "",
+        "at": "Liga o rastreamento de cabeça, para que sua visão siga os movimentos reais da sua cabeça."
+      },
+      "headtracking_enable_seat_position_offset": {
+        "ht": "",
+        "at": "Nas cabines, permite que o rastreamento de cabeça mova sua cabeça para os lados, para cima e para baixo e para a frente e para trás, não só girá-la."
+      },
+      "headtracking_third_person_camera_toggle": {
+        "ht": "",
+        "at": "O rastreamento de cabeça também move a câmera externa (terceira pessoa)."
+      },
+      "headtracking_third_person_disable_during_inventory": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça para a câmera externa enquanto o inventário está aberto."
+      },
+      "headtracking_disable_during_seat": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto você está sentado."
+      },
+      "headtracking_disable_during_walking": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto você está a pé."
+      },
+      "headtracking_disable_during_ads": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto você mira pela mira."
+      },
+      "headtracking_disable_during_mobi_glas": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto o mobiGlas está aberto."
+      },
+      "headtracking_disable_during_im": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto você está no modo de interação."
+      },
+      "headtracking_disable_during_vehicle_ads": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça enquanto você usa a mira de precisão em um veículo."
+      },
+      "headtracking_toggle_auto_calibrate": {
+        "ht": "",
+        "at": "Recentraliza o rastreamento de cabeça automaticamente quando você o liga."
+      },
+      "headtracking_source": {
+        "ht": "",
+        "at": "Qual dispositivo ou software de rastreamento de cabeça usar."
+      },
+      "headtracking_enable_roll_seat": {
+        "ht": "",
+        "at": "Permite que sua visão se incline com a cabeça enquanto você está sentado."
+      },
+      "headtracking_enable_roll_fps": {
+        "ht": "",
+        "at": "Permite que sua visão se incline com a cabeça enquanto você está a pé."
+      },
+      "headtracking_hold_use_raw_during_hold": {
+        "ht": "",
+        "at": "Enquanto você segura o botão de rastreamento de cabeça, sua visão segue a posição bruta do rastreador em vez da recentralizada."
+      },
+      "headtracking_inactivity_time": {
+        "ht": "",
+        "at": "Desliga o rastreamento de cabeça após esta quantidade de segundos sem sinal do rastreador."
+      },
+      "headtracking_global_smoothing_position": {
+        "ht": "",
+        "at": "Suaviza a posição do rastreamento de cabeça. 0 desliga a suavização."
+      },
+      "headtracking_global_smoothing_rotation": {
+        "ht": "",
+        "at": "Suaviza a rotação do rastreamento de cabeça. 0 desliga a suavização."
+      },
+      "preferred_audio_input_device_hash": {
+        "ht": "",
+        "at": "Qual microfone o jogo usa para o chat de voz."
+      },
+      "mute_microphone_vo_ip": {
+        "ht": "",
+        "at": "Silencia seu microfone no chat de voz."
+      },
+      "microphone_volume": {
+        "ht": "",
+        "at": "O volume do seu microfone para outros jogadores, em porcentagem."
+      },
+      "audio_voipvolume": {
+        "ht": "",
+        "at": "O volume da voz dos outros jogadores."
+      },
+      "enable_level_activated_voice_transmission": {
+        "ht": "",
+        "at": "Transmite sua voz automaticamente quando você fala alto o suficiente, em vez de só enquanto segura o push-to-talk."
+      },
+      "voice_level_on_threshold": {
+        "ht": "",
+        "at": "O quão alto você precisa falar, em decibéis, para a ativação por voz começar a transmitir. Valores mais próximos de 0 exigem uma voz mais alta."
+      },
+      "fo_ipcamera_selection": {
+        "ht": "",
+        "at": "Qual webcam usar para o rastreamento facial."
+      },
+      "fo_ipcamera_rotation": {
+        "ht": "",
+        "at": "Gira a imagem da webcam para o rastreamento facial, para câmeras montadas de lado ou de cabeça para baixo."
+      },
+      "head_tracking_faceware_pitch_multiplier": {
+        "ht": "",
+        "at": "Quanto sua visão se inclina para cima e para baixo para um movimento de cabeça, quando uma webcam rastreia sua cabeça."
+      },
+      "head_tracking_faceware_yaw_multiplier": {
+        "ht": "",
+        "at": "Quanto sua visão gira para a esquerda e a direita para um movimento de cabeça, quando uma webcam rastreia sua cabeça."
+      },
+      "head_tracking_faceware_roll_multiplier": {
+        "ht": "",
+        "at": "Quanto sua visão rola para uma inclinação de cabeça, quando uma webcam rastreia sua cabeça."
+      },
+      "head_tracking_face_ware_deadzone_offset": {
+        "ht": "",
+        "at": "Quantos graus sua cabeça precisa se mover antes de o rastreamento por webcam responder."
+      },
+      "head_tracking_face_ware_deadzone_rotation_yaw": {
+        "ht": "",
+        "at": "Quantos graus você pode girar a cabeça para a esquerda ou a direita a partir do centro antes de o rastreamento por webcam girar sua visão."
+      },
+      "head_tracking_face_ware_deadzone_rotation_pitch": {
+        "ht": "",
+        "at": "Quantos graus você pode inclinar a cabeça para cima ou para baixo a partir do centro antes de o rastreamento por webcam inclinar sua visão."
+      },
+      "head_tracking_face_ware_deadzone_rotation_roll": {
+        "ht": "",
+        "at": "Quantos graus você pode inclinar a cabeça para o lado a partir do centro antes de o rastreamento por webcam rolar sua visão."
+      },
+      "head_tracking_face_ware_smoothing": {
+        "ht": "",
+        "at": "A rapidez com que o rastreamento de cabeça por webcam segue seus movimentos. Valores mais baixos são mais suaves, porém mais lentos."
+      },
+      "head_tracking_face_ware_position_scale": {
+        "ht": "",
+        "at": "Quanto sua visão se move para um movimento de cabeça quando uma webcam rastreia a posição da sua cabeça."
+      },
+      "head_tracking_face_ware_position_dead_zone_left_right": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para a esquerda ou a direita antes de o rastreamento por webcam mover sua visão."
+      },
+      "head_tracking_face_ware_position_dead_zone_up_down": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para cima ou para baixo antes de o rastreamento por webcam mover sua visão."
+      },
+      "head_tracking_face_ware_position_dead_zone_forward_back": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para a frente ou para trás antes de o rastreamento por webcam mover sua visão."
+      },
+      "head_tracking_face_ware_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "Desloca a posição da sua visão quando você gira a cabeça, como uma cabeça de verdade se move, quando uma webcam rastreia sua cabeça."
+      },
+      "tobii_enabled": {
+        "ht": "",
+        "at": "Liga a visão estendida do Tobii, em que sua visão segue seus olhos e sua cabeça."
+      },
+      "tobii_head_position_scale": {
+        "ht": "",
+        "at": "Quanto sua visão se move para um movimento de cabeça com o Tobii."
+      },
+      "tobii_head_position_dead_zone_x": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para a esquerda ou a direita antes de o Tobii mover sua visão."
+      },
+      "tobii_head_position_dead_zone_y": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para a frente ou para trás antes de o Tobii mover sua visão."
+      },
+      "tobii_head_position_dead_zone_z": {
+        "ht": "",
+        "at": "Quanto você pode mover a cabeça para cima ou para baixo antes de o Tobii mover sua visão."
+      },
+      "tobii_couple_position_offset_to_orientation": {
+        "ht": "",
+        "at": "Desloca a posição da sua visão quando você gira a cabeça, como uma cabeça de verdade se move, com o Tobii."
+      },
+      "tobii_gaze_based_target_selection": {
+        "ht": "",
+        "at": "Seleciona alvos olhando para eles."
+      },
+      "tobii_gaze_based_missile_lock": {
+        "ht": "",
+        "at": "Trava os mísseis no que você está olhando."
+      },
+      "tobii_gaze_based_bomb_desired_impact_point": {
+        "ht": "",
+        "at": "Define onde suas bombas devem cair olhando para o local."
+      },
+      "tobii_gaze_input_method_profile0": {
+        "ht": "",
+        "at": "Como seu olhar move sua visão enquanto você está sentado."
+      },
+      "tobii_camera_boost_value_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto a mais sua visão gira quando você olha para a borda da tela."
+      },
+      "tobii_camera_boost_gaze_deadzone_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto você precisa olhar para longe do centro da tela antes de o boost de câmera começar."
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto sua visão segue seus olhos em vez da sua cabeça, de 0 (só olhos) a 1 (só cabeça)."
+      },
+      "tobii_input_mix_gaze_responsiveness_profile0": {
+        "ht": "",
+        "at": "Sentado, a rapidez com que sua visão reage para onde você olha."
+      },
+      "tobii_head_sensitivity_yaw_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto sua visão gira para a esquerda e a direita para um movimento de cabeça."
+      },
+      "tobii_head_sensitivity_pitch_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto sua visão se inclina para cima e para baixo para um movimento de cabeça."
+      },
+      "tobii_head_sensitivity_roll_profile0": {
+        "ht": "",
+        "at": "Sentado, quanto sua visão rola para uma inclinação de cabeça."
+      },
+      "tobii_head_center_stabilization_profile0": {
+        "ht": "",
+        "at": "Sentado, estabiliza sua visão enquanto você olha perto do centro da tela."
+      },
+      "tobii_head_view_auto_center_profile0": {
+        "ht": "",
+        "at": "Sentado, recentraliza sua visão automaticamente quando você volta a olhar para o centro da tela."
+      },
+      "tobii_gaze_input_method_profile1": {
+        "ht": "",
+        "at": "Como seu olhar move sua visão enquanto você está a pé."
+      },
+      "tobii_camera_boost_value_profile1": {
+        "ht": "",
+        "at": "A pé, quanto a mais sua visão gira quando você olha para a borda da tela."
+      },
+      "tobii_camera_boost_gaze_deadzone_profile1": {
+        "ht": "",
+        "at": "A pé, quanto você precisa olhar para longe do centro da tela antes de o boost de câmera começar."
+      },
+      "tobii_input_mix_eye_head_tracking_ratio_profile1": {
+        "ht": "",
+        "at": "A pé, quanto sua visão segue seus olhos em vez da sua cabeça, de 0 (só olhos) a 1 (só cabeça)."
+      },
+      "tobii_input_mix_gaze_responsiveness_profile1": {
+        "ht": "",
+        "at": "A pé, a rapidez com que sua visão reage para onde você olha."
+      },
+      "tobii_head_sensitivity_yaw_profile1": {
+        "ht": "",
+        "at": "A pé, quanto sua visão gira para a esquerda e a direita para um movimento de cabeça."
+      },
+      "tobii_head_sensitivity_pitch_profile1": {
+        "ht": "",
+        "at": "A pé, quanto sua visão se inclina para cima e para baixo para um movimento de cabeça."
+      },
+      "tobii_head_sensitivity_roll_profile1": {
+        "ht": "",
+        "at": "A pé, quanto sua visão rola para uma inclinação de cabeça."
+      },
+      "tobii_head_center_stabilization_profile1": {
+        "ht": "",
+        "at": "A pé, estabiliza sua visão enquanto você olha perto do centro da tela."
+      },
+      "tobii_head_view_auto_center_profile1": {
+        "ht": "",
+        "at": "A pé, recentraliza sua visão automaticamente quando você volta a olhar para o centro da tela."
+      }
+    },
+    "section_count": {
+      "ht": "",
+      "at": "{count} configurações"
+    },
+    "section_count_one": {
+      "ht": "",
+      "at": "1 configuração"
+    }
+  },
+  "fps": {
+    "title": {
+      "ht": "",
+      "at": "Equipamento FPS"
+    },
+    "desc": {
+      "ht": "",
+      "at": "Monte um equipamento a pé com seus dados do jogo: quanto pesa, contra o que protege e como as armas se saem em cada distância."
+    },
+    "no_data": {
+      "ht": "",
+      "at": "Os dados do jogo ainda não foram extraídos. Extraia-os para ver armaduras e armas."
+    },
+    "not_loaded": {
+      "ht": "",
+      "at": "A lista de armaduras e armas não foi carregada."
+    },
+    "no_armor_data": {
+      "ht": "",
+      "at": "Estes dados do jogo foram extraídos antes de a aba Equipamento FPS existir, então a proteção das armaduras e a saúde não estão disponíveis. Extraia-os novamente para lê-las."
+    },
+    "load_btn": {
+      "ht": "",
+      "at": "Carregar equipamento"
+    },
+    "loading": {
+      "ht": "",
+      "at": "Carregando armaduras e armas…"
+    },
+    "clear_btn": {
+      "ht": "",
+      "at": "Limpar equipamento"
+    },
+    "clear_tip": {
+      "ht": "",
+      "at": "Tirar tudo"
+    },
+    "fill_btn": {
+      "ht": "",
+      "at": "Encher carregadores"
+    },
+    "fill_tip": {
+      "ht": "",
+      "at": "Encher as bolsas de carregadores vazias com carregadores para as armas que você carrega"
+    },
+    "no_saved": {
+      "ht": "",
+      "at": "Nenhum equipamento salvo"
+    },
+    "save_placeholder": {
+      "ht": "",
+      "at": "Nome do equipamento"
+    },
+    "armor_class": {
+      "ht": "",
+      "at": "armadura"
+    },
+    "weapon_dps": {
+      "ht": "",
+      "at": "DPS de {weapon}"
+    },
+    "tab_weight": {
+      "ht": "",
+      "at": "Peso"
+    },
+    "empty_slot": {
+      "ht": "",
+      "at": "(vazio)"
+    },
+    "fits_weapon": {
+      "ht": "",
+      "at": "SERVE NA SUA ARMA"
+    },
+    "section_armor": {
+      "ht": "",
+      "at": "Armadura"
+    },
+    "section_weapons": {
+      "ht": "",
+      "at": "Armas"
+    },
+    "section_ammo": {
+      "ht": "",
+      "at": "Carregadores reserva"
+    },
+    "section_throwables": {
+      "ht": "",
+      "at": "Arremessáveis"
+    },
+    "section_utility": {
+      "ht": "",
+      "at": "Utilitário"
+    },
+    "section_medical": {
+      "ht": "",
+      "at": "Médico"
+    },
+    "slot_undersuit": {
+      "ht": "",
+      "at": "Traje interno"
+    },
+    "slot_helmet": {
+      "ht": "",
+      "at": "Capacete"
+    },
+    "slot_core": {
+      "ht": "",
+      "at": "Tronco"
+    },
+    "slot_arms": {
+      "ht": "",
+      "at": "Braços"
+    },
+    "slot_legs": {
+      "ht": "",
+      "at": "Pernas"
+    },
+    "slot_backpack": {
+      "ht": "",
+      "at": "Mochila"
+    },
+    "attach_optics": {
+      "ht": "",
+      "at": "Mira"
+    },
+    "attach_barrel": {
+      "ht": "",
+      "at": "Cano"
+    },
+    "attach_underbarrel": {
+      "ht": "",
+      "at": "Sob o cano"
+    },
+    "attach_magazine": {
+      "ht": "",
+      "at": "Carregador"
+    },
+    "carried": {
+      "ht": "",
+      "at": "carregado"
+    },
+    "speed": {
+      "ht": "",
+      "at": "velocidade de movimento"
+    },
+    "storage": {
+      "ht": "",
+      "at": "armazenamento"
+    },
+    "mass_armor": {
+      "ht": "",
+      "at": "Armadura"
+    },
+    "mass_weapons": {
+      "ht": "",
+      "at": "Armas e acessórios"
+    },
+    "mass_ammo": {
+      "ht": "",
+      "at": "Carregadores"
+    },
+    "mass_gear": {
+      "ht": "",
+      "at": "Arremessáveis e equipamentos"
+    },
+    "mass_cargo": {
+      "ht": "",
+      "at": "Carga extra"
+    },
+    "cargo_label": {
+      "ht": "",
+      "at": "Carga extra na sua mochila"
+    },
+    "carrying": {
+      "ht": "",
+      "at": "Carregando"
+    },
+    "carry_value": {
+      "ht": "",
+      "at": "{magazines} carregadores reserva · {throwables} arremessáveis · {consumables} pens"
+    },
+    "weight_note": {
+      "ht": "",
+      "at": "A velocidade de movimento vem da tabela de carga do jogo e conta tudo o que você veste e carrega. É uma estimativa: os dados do jogo não dizem exatamente com qual peso a tabela é medida."
+    },
+    "protection": {
+      "ht": "",
+      "at": "Proteção"
+    },
+    "col_part": {
+      "ht": "",
+      "at": "Acerto em"
+    },
+    "col_armor": {
+      "ht": "",
+      "at": "Armadura"
+    },
+    "col_body": {
+      "ht": "",
+      "at": "Corpo"
+    },
+    "col_ehp": {
+      "ht": "",
+      "at": "HP ef."
+    },
+    "uncovered": {
+      "ht": "",
+      "at": "nenhuma"
+    },
+    "part_head": {
+      "ht": "",
+      "at": "Cabeça"
+    },
+    "part_torso": {
+      "ht": "",
+      "at": "Tronco"
+    },
+    "part_arms": {
+      "ht": "",
+      "at": "Braços"
+    },
+    "part_legs": {
+      "ht": "",
+      "at": "Pernas"
+    },
+    "temperature": {
+      "ht": "",
+      "at": "Faixa de temperatura"
+    },
+    "temperature_value": {
+      "ht": "",
+      "at": "{min} a {max} °C"
+    },
+    "exposed": {
+      "ht": "",
+      "at": "Sem cobertura"
+    },
+    "radiation": {
+      "ht": "",
+      "at": "Capacidade de radiação"
+    },
+    "radiation_value": {
+      "ht": "",
+      "at": "{capacity} (elimina {rate}/s)"
+    },
+    "protection_note": {
+      "ht": "",
+      "at": "Armadura é a mudança no dano físico por todas as peças que cobrem essa parte. Corpo é o multiplicador de dano do jogo para um acerto ali, que é maior quando nada cobre a parte. HP efetivo é quanto dano físico bruto leva sua reserva de {pool} HP de saúde a zero com acertos só ali."
+    },
+    "firepower": {
+      "ht": "",
+      "at": "Poder de fogo"
+    },
+    "no_weapons": {
+      "ht": "",
+      "at": "Coloque uma arma em um slot de arma para ver como ela se sai."
+    },
+    "no_damage": {
+      "ht": "",
+      "at": "Esta arma não causa dano."
+    },
+    "alpha": {
+      "ht": "",
+      "at": "dano por tiro"
+    },
+    "dps": {
+      "ht": "",
+      "at": "dano por segundo"
+    },
+    "rpm": {
+      "ht": "",
+      "at": "tiros por minuto"
+    },
+    "stat_alpha": {
+      "ht": "",
+      "at": "Dano"
+    },
+    "stat_per_shot": {
+      "ht": "",
+      "at": "Por tiro"
+    },
+    "stat_per_round": {
+      "ht": "",
+      "at": "Por projétil"
+    },
+    "stat_pellets": {
+      "ht": "",
+      "at": "Projéteis"
+    },
+    "stat_rate": {
+      "ht": "",
+      "at": "Cadência"
+    },
+    "stat_fire_rate": {
+      "ht": "",
+      "at": "Cadência de tiro"
+    },
+    "stat_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "stat_velocity": {
+      "ht": "",
+      "at": "Velocidade"
+    },
+    "stat_range": {
+      "ht": "",
+      "at": "Alcance máx."
+    },
+    "stat_drop": {
+      "ht": "",
+      "at": "Queda da bala"
+    },
+    "stat_rounds": {
+      "ht": "",
+      "at": "Munição"
+    },
+    "stat_magazine": {
+      "ht": "",
+      "at": "Carregador"
+    },
+    "stat_mag_dump": {
+      "ht": "",
+      "at": "Carregador inteiro"
+    },
+    "stat_battery": {
+      "ht": "",
+      "at": "Bateria"
+    },
+    "stat_beam_range": {
+      "ht": "",
+      "at": "Dano total / nenhum a"
+    },
+    "stat_spread": {
+      "ht": "",
+      "at": "Dispersão"
+    },
+    "stat_recoil": {
+      "ht": "",
+      "at": "Recuo"
+    },
+    "stat_noise": {
+      "ht": "",
+      "at": "Ruído"
+    },
+    "stat_damage": {
+      "ht": "",
+      "at": "Dano"
+    },
+    "stat_damage_taken": {
+      "ht": "",
+      "at": "Dano recebido"
+    },
+    "stat_zoom": {
+      "ht": "",
+      "at": "Zoom"
+    },
+    "stat_zeroing": {
+      "ht": "",
+      "at": "Zerada a"
+    },
+    "stat_ads": {
+      "ht": "",
+      "at": "Tempo de mira"
+    },
+    "stat_mass": {
+      "ht": "",
+      "at": "Peso"
+    },
+    "stat_storage": {
+      "ht": "",
+      "at": "Armazenamento"
+    },
+    "stat_temp_min": {
+      "ht": "",
+      "at": "Temp. mín."
+    },
+    "stat_temp_max": {
+      "ht": "",
+      "at": "Temp. máx."
+    },
+    "stat_blast": {
+      "ht": "",
+      "at": "Explosão"
+    },
+    "stat_radius": {
+      "ht": "",
+      "at": "Raio"
+    },
+    "type_thermal": {
+      "ht": "",
+      "at": "Térmico"
+    },
+    "type_biochemical": {
+      "ht": "",
+      "at": "Bioquímico"
+    },
+    "type_stun": {
+      "ht": "",
+      "at": "Atordoamento"
+    },
+    "rate_burst": {
+      "ht": "",
+      "at": "{rate} tpm, rajadas de {shots} tiros, {cooldown} entre elas"
+    },
+    "rate_charge": {
+      "ht": "",
+      "at": "{time} de carga, {cooldown} de recarga"
+    },
+    "magazine_value": {
+      "ht": "",
+      "at": "{rounds} projéteis ({name})"
+    },
+    "mag_dump_value": {
+      "ht": "",
+      "at": "{damage} de dano em {time}"
+    },
+    "battery_value": {
+      "ht": "",
+      "at": "{rounds} ({time} de fogo)"
+    },
+    "no_magazine": {
+      "ht": "",
+      "at": "Nenhum equipado"
+    },
+    "no_drop": {
+      "ht": "",
+      "at": "Nenhuma (projétil de energia)"
+    },
+    "ballistics": {
+      "ht": "",
+      "at": "Balística"
+    },
+    "gravity": {
+      "ht": "",
+      "at": "Gravidade"
+    },
+    "gravity_none": {
+      "ht": "",
+      "at": "Nenhuma (espaço)"
+    },
+    "zero": {
+      "ht": "",
+      "at": "Zerada em"
+    },
+    "zero_off": {
+      "ht": "",
+      "at": "Desligado"
+    },
+    "col_range": {
+      "ht": "",
+      "at": "Distância"
+    },
+    "col_damage": {
+      "ht": "",
+      "at": "Dano"
+    },
+    "col_dps": {
+      "ht": "",
+      "at": "DPS"
+    },
+    "col_aim": {
+      "ht": "",
+      "at": "Impacto"
+    },
+    "col_flight": {
+      "ht": "",
+      "at": "Voo"
+    },
+    "col_shots": {
+      "ht": "",
+      "at": "Tiros"
+    },
+    "col_time": {
+      "ht": "",
+      "at": "Tempo"
+    },
+    "col_time_down": {
+      "ht": "",
+      "at": "Até derrubar"
+    },
+    "ballistics_note": {
+      "ht": "",
+      "at": "Impacto é onde o projétil cai em relação ao seu ponto de mira, acima (+) ou abaixo (−), com a mira zerada como definido. Tiros é quantos acertos no tronco são necessários para derrubar o alvo escolhido abaixo."
+    },
+    "no_drop_note": {
+      "ht": "",
+      "at": "Estes projéteis não são puxados pela gravidade, então voam em linha reta até expirarem."
+    },
+    "beam_note": {
+      "ht": "",
+      "at": "Um feixe causa dano por segundo: total até a primeira distância e diminuindo até zero na segunda. Até derrubar é contra um tronco."
+    },
+    "time_to_down": {
+      "ht": "",
+      "at": "Tempo até derrubar"
+    },
+    "target": {
+      "ht": "",
+      "at": "Alvo"
+    },
+    "at_range": {
+      "ht": "",
+      "at": "a"
+    },
+    "target_none": {
+      "ht": "",
+      "at": "Sem armadura"
+    },
+    "target_undersuit": {
+      "ht": "",
+      "at": "Só traje interno"
+    },
+    "target_light": {
+      "ht": "",
+      "at": "Armadura leve"
+    },
+    "target_medium": {
+      "ht": "",
+      "at": "Armadura média"
+    },
+    "target_heavy": {
+      "ht": "",
+      "at": "Armadura pesada"
+    },
+    "target_mine": {
+      "ht": "",
+      "at": "Igual ao meu equipamento"
+    },
+    "out_of_range": {
+      "ht": "",
+      "at": "Isso está além do alcance desta arma."
+    },
+    "reload": {
+      "ht": "",
+      "at": "precisa recarregar"
+    },
+    "ttk_note": {
+      "ht": "",
+      "at": "Cada projétil acerta a parte escolhida, a partir da saúde total, com este modo de tiro pressionado. Distorção e atordoamento não tiram saúde. O primeiro tiro sai em 0 s, exceto um tiro carregado, que precisa carregar antes."
+    }
+  },
+  "tutorial": {
+    "welcome": {
+      "title": {
+        "ht": "",
+        "at": "Bem-vindo ao {app}"
+      },
+      "description": {
+        "ht": "",
+        "at": "Este tour rápido mostra o fluxo principal: personalizar textos e aplicar o resultado ao Star Citizen. Muitas dessas etapas rodam automaticamente, mas você também pode fazê-las manualmente. Você pode pular a qualquer momento."
+      }
+    },
+    "extract": {
+      "title": {
+        "ht": "",
+        "at": "1. Extrair do Data.p4k"
+      },
+      "description": {
+        "ht": "",
+        "at": "Extrair descompacta o arquivo de localização original do seu jogo instalado. Você é avisado para rodá-lo quando um patch deixa sua cópia desatualizada, e pode sempre rodá-lo aqui. Os textos são recarregados na tabela quando a extração termina."
+      }
+    },
+    "enhancements": {
+      "title": {
+        "ht": "",
+        "at": "2. Aprimoramentos"
+      },
+      "description": {
+        "ht": "",
+        "at": "Opcional, mas recomendado: a página Aprimoramentos adiciona estatísticas para naves, componentes, armas, blueprints e recompensas de missões, e fabricação de mercadorias. Gerar Aprimoramentos os cria a partir dos dados do jogo. As próximas etapas percorrem esta página."
+      }
+    },
+    "enh_categories": {
+      "title": {
+        "ht": "",
+        "at": "3. Aprimoramentos: Categorias"
+      },
+      "description": {
+        "ht": "",
+        "at": "Escolha quais categorias de aprimoramentos rodam ao gerar. Naves, componentes, armas de nave, armas FPS, missões, recompensas de missão, fabricação de mercadorias e consumíveis médicos podem ser ativados separadamente."
+      }
+    },
+    "enh_mission_labels": {
+      "title": {
+        "ht": "",
+        "at": "4. Aprimoramentos: Rótulos de Missão"
+      },
+      "description": {
+        "ht": "",
+        "at": "Personalize os cabeçalhos de seção (MISSION DETAILS / POTENTIAL BLUEPRINTS / ITEM REWARDS / BLUEPRINT DATA), o rótulo de XP mostrado em missões sem patente de reputação (Rep por padrão) e a tag de ênfase (EM3 = sublinhado, EM4 = cor) dos cabeçalhos."
+      }
+    },
+    "enh_tag_builder": {
+      "title": {
+        "ht": "",
+        "at": "5. Aprimoramentos: Construtor de Tags"
+      },
+      "description": {
+        "ht": "",
+        "at": "Monte as tags entre colchetes adicionadas a componentes, mísseis, armas de nave e mercadorias. Reordene elementos com ▲/▼, desmarque para excluir, mude o tamanho das abreviações, escolha separador e colchetes, ou coloque a tag depois do nome. A prévia mostra o resultado na hora."
+      }
+    },
+    "edit": {
+      "title": {
+        "ht": "",
+        "at": "7. Editar textos"
+      },
+      "description": {
+        "ht": "",
+        "at": "Cada linha é um texto de localização. Clique duas vezes em uma célula da coluna Valor Personalizado para editá-la; suas alterações são salvas automaticamente. A coluna ★ marca naves como favoritas para que fiquem no topo do terminal ASOP no jogo."
+      }
+    },
+    "filter_row": {
+      "title": {
+        "ht": "",
+        "at": "8. Filtrar por coluna"
+      },
+      "description": {
+        "ht": "",
+        "at": "A linha de caixas de pesquisa sob os cabeçalhos filtra a tabela enquanto você digita. Cada caixa pesquisa a própria coluna, e filtros em várias colunas se combinam. Os filtros de categoria, status e caixas de seleção acima refinam ainda mais."
+      }
+    },
+    "editor": {
+      "title": {
+        "ht": "",
+        "at": "9. Painel do editor"
+      },
+      "description": {
+        "ht": "",
+        "at": "Para textos longos, clique em Editor para abrir um painel lateral com mais espaço. Ele acompanha a linha selecionada, e seus botões Sublinhar e Destacar envolvem o texto selecionado com tags de ênfase."
+      }
+    },
+    "preview": {
+      "title": {
+        "ht": "",
+        "at": "10. Painel de prévia"
+      },
+      "description": {
+        "ht": "",
+        "at": "Quando você seleciona uma linha, este painel mostra o valor atual dela renderizado como o jogo o desenha."
+      }
+    },
+    "apply": {
+      "title": {
+        "ht": "",
+        "at": "11. Aplicar Aprimoramentos"
+      },
+      "description": {
+        "ht": "",
+        "at": "Aplicar grava o resultado mesclado no global.ini do jogo. Antes é feito um backup com data e hora do global.ini atual (os cinco últimos são mantidos, e Restaurar Backup traz um de volta)."
+      }
+    },
+    "cfg_appearance": {
+      "title": {
+        "ht": "",
+        "at": "13. Config: Aparência"
+      },
+      "description": {
+        "ht": "",
+        "at": "Escolha o tema do app, o prefixo de favoritos para nomes de naves e se este tour roda automaticamente após uma atualização."
+      }
+    },
+    "cfg_sc_install": {
+      "title": {
+        "ht": "",
+        "at": "14. Config: Instalação do Star Citizen"
+      },
+      "description": {
+        "ht": "",
+        "at": "A pasta que contém LIVE, PTU, EPTU e assim por diante. Ela é detectada automaticamente; mude aqui se o seu jogo estiver em outro lugar. O menu Canal no topo escolhe qual canal o app lê e grava."
+      }
+    },
+    "cfg_data_folder": {
+      "title": {
+        "ht": "",
+        "at": "15. Config: Pastas de Dados"
+      },
+      "description": {
+        "ht": "",
+        "at": "Onde ficam o user.ini, os caches, os arquivos de aprimoramentos gerados e os backups. Tire a pasta do OneDrive se a extração ou a limpeza estiverem lentas."
+      }
+    },
+    "cfg_tools": {
+      "title": {
+        "ht": "",
+        "at": "16. Config: Ferramentas"
+      },
+      "description": {
+        "ht": "",
+        "at": "Importe um INI externo para suas alterações (com revisão de conflitos) ou redefina seu user.ini para o canal ativo (é feito um backup antes). O Backup de Configurações abaixo leva todas as suas configurações para outro PC."
+      }
+    },
+    "help": {
+      "title": {
+        "ht": "",
+        "at": "17. Ajuda"
+      },
+      "description": {
+        "ht": "",
+        "at": "Ajuda abre um painel lateral com o guia completo, e Tutorial repete este tour. Isso é tudo de que você precisa para começar. Boa sorte, cidadão."
+      }
+    },
+    "blueprint_tracker": {
+      "title": {
+        "ht": "",
+        "at": "6. Rastreador de Blueprints"
+      },
+      "description": {
+        "ht": "",
+        "at": "Marque os blueprints que você tem. Pesquise por nome ou missão, ou filtre por tipo, classe, tamanho e grau, e use as setas para mover itens para sua lista. Escanear Logs encontra blueprints que você recebeu no jogo. Blueprints obtidos recebem uma tag [Owned] onde quer que apareçam nas possíveis recompensas de uma missão."
+      }
+    },
+    "explorer": {
+      "title": {
+        "ht": "",
+        "at": "12. Explorador P4K"
+      },
+      "description": {
+        "ht": "",
+        "at": "Navegue por tudo dentro do Data.p4k: pesquise caminhos, visualize arquivos (CryXML binário aparece como XML legível), extraia uma seleção, navegue pelo banco de dados DataForge do jogo como registros XML e exporte os dados do jogo como JSON."
+      }
     }
   }
 }

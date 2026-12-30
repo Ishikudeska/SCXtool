@@ -1,8 +1,8 @@
 # SCXtool
 
-SCXtool is the last tool for Star Citizen you'll ever need. It is a localization editor, blueprint tracker, mission database, loadout maker, and config editor.
+SCXtool is the last tool for Star Citizen you'll ever need: a localization editor, blueprint tracker, mission database, ship and FPS loadout builder, and game settings editor.
 
-SCXtool is a localization toolkit for Star Citizen. It changes the text the game shows you, so ship, item and mission information you would normally look up on a wiki shows up in the game itself. It reads your installed `Data.p4k` directly, generates that text from the game's own data, merges it with any edits you make, and writes the result to the game with a backup first.
+At its core, it changes the text the game shows you, so ship, item and mission information you would normally look up on a wiki shows up in the game itself. It reads your installed `Data.p4k` directly, generates that text from the game's own data, merges it with any edits you make, and writes the result to the game with a backup first.
 
 It is a native C++ and Qt application. There is no Python runtime to install and no helper programs to run.
 
@@ -15,7 +15,7 @@ Well, for a few reasons:
 
 > 1. Python, while not terrible, is going to be slower at everything this application is trying to accomplish.
 > 2. C++ (IMO) can be modified and added to with minimal work, whereas the Python side takes quite some time for a new version.
-> 3. Cross-platform compatibility. This application was built using the C++ standard library (`std::`), meaning it can easily be run on any flavor of Linux you so choose!
+> 3. Cross-platform compatibility. This application is built on Qt and the C++ standard library, so the same code runs on Windows and on any flavor of Linux you so choose!
 
 ### How much faster is it?
 
@@ -40,6 +40,7 @@ How to use SCXtool, and how it works, is on the **[wiki](https://github.com/Ishi
 - [String Editor](https://github.com/Ishikudeska/SCXtool/wiki/String-Editor)
 - [Blueprint Tracker](https://github.com/Ishikudeska/SCXtool/wiki/Blueprint-Tracker)
 - [P4K Explorer](https://github.com/Ishikudeska/SCXtool/wiki/P4K-Explorer)
+- [Game Settings](https://github.com/Ishikudeska/SCXtool/wiki/Game-Settings)
 - [Languages](https://github.com/Ishikudeska/SCXtool/wiki/Languages)
 - [Safety and Undo](https://github.com/Ishikudeska/SCXtool/wiki/Safety-and-Undo)
 - [Other Features](https://github.com/Ishikudeska/SCXtool/wiki/Other-Features)
@@ -68,10 +69,8 @@ The presets in `CMakePresets.json` expect Qt 6.12 with MinGW 13.1 installed unde
 ```sh
 cmake --preset mingw-debug
 cmake --build --preset mingw-debug
-ctest --preset mingw-debug -LE parity
+ctest --preset mingw-debug
 ```
-
-The parity tests are excluded above because they need the original Python app as a reference.
 
 To build the release installer and portable zip into `dist/`:
 
@@ -86,6 +85,8 @@ On other platforms, configure with CMake and point `CMAKE_PREFIX_PATH` at your Q
 ## Linux and non-Windows platforms
 
 Should work "out of the box". The application uses Qt as its backend for the UI, so your mileage will vary. If something doesn't work, please let me know by creating an issue.
+
+SCXtool looks for the game in the usual Wine prefixes: `$WINEPREFIX`, `~/.wine`, `~/Games/*` (LUG Helper and Lutris), Heroic, Bottles and Steam (Proton). If yours is somewhere else, set the Star Citizen folder on the Config page.
 
 On Arch Linux and its derivatives, this builds and installs the `scxtool-git` package (run it again to update):
 

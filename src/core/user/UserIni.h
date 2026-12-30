@@ -8,7 +8,7 @@
 #include <QList>
 #include <QString>
 
-#include <optional>
+#include <expected>
 
 namespace core {
 
@@ -24,21 +24,21 @@ public:
 
     IniMap load() const;
 
-    std::optional<int> save(const QList<StringEntry> &entries) const;
-    std::optional<int> save(const IniMap &values) const;
+    std::expected<int, QString> save(const QList<StringEntry> &entries) const;
+    std::expected<int, QString> save(const IniMap &values) const;
 
     bool shouldAutosave(const QList<StringEntry> &entries) const;
 
     QString backup(const QDateTime &now = QDateTime::currentDateTime()) const;
     QFileInfoList backups() const;
-    bool restore(const QString &backupFile) const;
+    std::expected<void, QString> restore(const QString &backupFile) const;
 
     QString reset(bool keepBackup = true, const QDateTime &now = QDateTime::currentDateTime()) const;
 
     int generateFromDiff(const QString &referenceBaseIni, const QString &currentGameFile) const;
 
 private:
-    bool writeText(const QString &text) const;
+    std::expected<void, QString> writeText(const QString &text) const;
     void backupIfChanging(const QString &newText) const;
 
     QString path_;

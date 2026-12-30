@@ -32,10 +32,13 @@ The English file is the source: every leaf is `{"ht": "<source text>", "at": ""}
   language gets one (Claude, styled on the file's existing human strings for
   register and terminology), so no shipped language shows raw English. Seeding a
   human key's `at` from its own `ht` is fine — the known-good human text is the
-  best fallback.
-- The guided tour lives in `assets/tutorial.json` (English) and is translated per
+  best fallback. `python tools/i18n/check_keys.py --strict` lists every key that
+  still needs one, and passes once none are left.
+- The guided tour lives in `resources/tutorial.json` (English) and is translated per
   language under the `tutorial.*` keys. English has no `tutorial.*` section, so
-  those keys are language-only by design.
+  those keys are language-only by design. When a tour step's English text
+  changes, update its `at` in every language too; `check_keys.py` only notices
+  missing steps, not outdated ones.
 
 ## Needs human re-review
 

@@ -36,14 +36,16 @@ IniMap UserIni::load() const
     return loadIni(path_, false);
 }
 
-bool UserIni::writeText(const QString &text) const
+std::expected<void, QString> UserIni::writeText(const QString &text) const
 {
     QDir().mkpath(QFileInfo(path_).absolutePath());
     QSaveFile file(path_);
     if (!file.open(QIODevice::WriteOnly))
-        return false;
+        return std::unexpected(QStringLiteral("%1: %2").arg(path_, file.errorString()));
     file.write(toCrlfUtf8(text));
-    return file.commit();
+    if (!file.commit())
+        return std::unexpected(QStringLiteral("%1: %2").arg(path_, file.errorString()));
+    return {};
 }
 
 void UserIni::backupIfChanging(const QString &newText) const
@@ -55,16 +57,16 @@ void UserIni::backupIfChanging(const QString &newText) const
         backup();
 }
 
-std::optional<int> UserIni::save(const IniMap &values) const
+std::expected<int, QString> UserIni::save(const IniMap &values) const
 {
     const QString text = formatIni(values);
     backupIfChanging(text);
-    if (!writeText(text))
-        return std::nullopt;
+    if (auto written = writeText(text); !written)
+        return std::unexpected(written.error());
     return static_cast<int>(values.size());
 }
 
-std::optional<int> UserIni::save(const QList<StringEntry> &entries) const
+std::expected<int, QString> UserIni::save(const QList<StringEntry> &entries) const
 {
     IniMap edits;
     for (const StringEntry &e : entries)
@@ -110,13 +112,15 @@ QFileInfoList UserIni::backups() const
     return list;
 }
 
-bool UserIni::restore(const QString &backupFile) const
+std::expected<void, QString> UserIni::restore(const QString &backupFile) const
 {
     backup();
     QDir().mkpath(QFileInfo(path_).absolutePath());
-    if (QFileInfo::exists(path_) && !QFile::remove(path_))
-        return false;
-    return QFile::copy(backupFile, path_);
+    if (QFile current(path_); current.exists() && !current.remove())
+        return std::unexpected(QStringLiteral("%1: %2").arg(path_, current.errorString()));
+    if (QFile source(backupFile); !source.copy(path_))
+        return std::unexpected(QStringLiteral("%1: %2").arg(backupFile, source.errorString()));
+    return {};
 }
 
 QString UserIni::reset(bool keepBackup, const QDateTime &now) const

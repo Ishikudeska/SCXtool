@@ -364,10 +364,9 @@ void BlueprintController::exportOwned(const QUrl &target)
                              : exportOwnedBlueprintsJson(owned, app().blueprintMeta());
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate) || f.write(body.toUtf8()) < 0) {
-        app().prompts()->error(text("blueprint_tracker.export_failed_title"),
-                               text("blueprint_tracker.export_failed_body",
-                                    {{QStringLiteral("error_type"), QStringLiteral("OSError")},
-                                     {QStringLiteral("error"), f.errorString()}}));
+        app().prompts()->error(
+            text("blueprint_tracker.export_failed_title"),
+            text("blueprint_tracker.export_failed_body", {{QStringLiteral("error"), f.errorString()}}));
         return;
     }
     const QString native = QDir::toNativeSeparators(path);

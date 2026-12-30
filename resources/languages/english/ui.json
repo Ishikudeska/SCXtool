@@ -1,14 +1,4 @@
 {
-  "branding": {
-    "title": {
-      "ht": "SMART CITIZEN",
-      "at": ""
-    },
-    "tagline": {
-      "ht": "SMARTER STRINGS FOR STAR CITIZEN",
-      "at": ""
-    }
-  },
   "window": {
     "title": {
       "ht": "SCXtool v{version}",
@@ -86,18 +76,6 @@
       "ht": "Legal",
       "at": ""
     },
-    "about_load_failed": {
-      "ht": "Unable to load about information.",
-      "at": ""
-    },
-    "faq_load_failed": {
-      "ht": "Unable to load the FAQ.",
-      "at": ""
-    },
-    "legal_load_failed": {
-      "ht": "Unable to load legal information.",
-      "at": ""
-    },
     "missions": {
       "ht": "Missions",
       "at": ""
@@ -122,14 +100,6 @@
     },
     "restore_backup_btn": {
       "ht": "Restore Backup",
-      "at": ""
-    },
-    "clear_btn": {
-      "ht": "Clear",
-      "at": ""
-    },
-    "import_export_btn": {
-      "ht": "Import / Export",
       "at": ""
     },
     "open_loc_dir_btn": {
@@ -160,16 +130,8 @@
       "ht": "Clear Cache",
       "at": ""
     },
-    "menu_import_ini": {
-      "ht": "Import INI…",
-      "at": ""
-    },
     "menu_export_ini": {
       "ht": "Export INI…",
-      "at": ""
-    },
-    "menu_test_plan": {
-      "ht": "Test Plan",
       "at": ""
     },
     "menu_switch_to_simple": {
@@ -196,28 +158,8 @@
       "ht": "Restore a previous global.ini from the backups folder. Up to 5 timestamped backups are kept; the oldest is pruned when a new one is created.",
       "at": ""
     },
-    "test_plan_tooltip": {
-      "ht": "Open the tester Test Plan: a checklist of what changed in this release, with progress tracking and a report you can submit.",
-      "at": ""
-    },
-    "switch_to_simple_tooltip": {
-      "ht": "Switch to the simplified one-button view.",
-      "at": ""
-    },
-    "reset_window_proportions_tooltip": {
-      "ht": "Restore the window size, panel layout and String Editor column widths to their defaults.",
-      "at": ""
-    },
     "more_tooltip": {
       "ht": "More actions: restore a backup, clear localization or cache, import or export, open the localization folder",
-      "at": ""
-    },
-    "osiris_github_tooltip": {
-      "ht": "Open the Osiris DevWorks GitHub organization",
-      "at": ""
-    },
-    "feedback_tooltip": {
-      "ht": "Open the SCXtool Discord channel for feedback, bug reports, and voting on upcoming features (requires joining the Osiris DevWorks Discord).",
       "at": ""
     },
     "apply_enabled_tooltip": {
@@ -226,18 +168,6 @@
     },
     "apply_disabled_tooltip": {
       "ht": "Already applied: nothing has changed since the last Apply to Game.",
-      "at": ""
-    },
-    "feedback_fallback_text": {
-      "ht": "Feedback, Bugs, & Feature Voting",
-      "at": ""
-    },
-    "paypal_fallback_text": {
-      "ht": "Donate via PayPal",
-      "at": ""
-    },
-    "venmo_fallback_text": {
-      "ht": "Venmo",
       "at": ""
     }
   },
@@ -396,14 +326,6 @@
       "ht": "Select a row to preview its rendered text.",
       "at": ""
     },
-    "context_underline": {
-      "ht": "Underline",
-      "at": ""
-    },
-    "context_highlight": {
-      "ht": "Highlight",
-      "at": ""
-    },
     "editor_underline_tooltip": {
       "ht": "Underline the selected text (wraps it in <EM3>...</EM3>)",
       "at": ""
@@ -414,10 +336,6 @@
     },
     "column_filter_tooltip": {
       "ht": "Filter the {column} column. Filters across columns combine with AND.",
-      "at": ""
-    },
-    "column_filter_placeholder": {
-      "ht": "Filter {column}…",
       "at": ""
     },
     "editor_dock_title": {
@@ -474,10 +392,6 @@
     },
     "copied_key": {
       "ht": "Copied: {loc_key}",
-      "at": ""
-    },
-    "pyperclip_missing": {
-      "ht": "pyperclip not installed",
       "at": ""
     },
     "star_tooltip_add": {
@@ -582,10 +496,6 @@
       "ht": "Star Citizen",
       "at": ""
     },
-    "installation_label": {
-      "ht": "Installation",
-      "at": ""
-    },
     "installation_desc": {
       "ht": "Path to your Star Citizen install root (the directory containing LIVE, PTU, EPTU, HOTFIX, TECH-PREVIEW).",
       "at": ""
@@ -614,24 +524,8 @@
       "ht": "Set a URL to each language's global.ini. When you switch to that language, SCXtool downloads it and uses it as the base strings, instead of the English Data.p4k extraction. The download is cached per language and only re-fetched when it changes. Leave a field blank to use the bundled default (if any).",
       "at": ""
     },
-    "base_localization_label": {
-      "ht": "Base Localization",
-      "at": ""
-    },
-    "base_localization_desc": {
-      "ht": "Extract global.ini from your installed Data.p4k to get stock game strings that always match your installed version.",
-      "at": ""
-    },
     "extract_btn": {
       "ht": "Extract from Data.p4k",
-      "at": ""
-    },
-    "data_group": {
-      "ht": "SCXtool Data",
-      "at": ""
-    },
-    "data_desc": {
-      "ht": "Folder for user.ini, source cache, enhancement INIs, and backups. Move this off OneDrive-synced Documents if cache cleanup fails. The DataForge XML cache has its own path below — it’s ~1.4 GB so the default keeps it out of OneDrive automatically.",
       "at": ""
     },
     "app_data_label": {
@@ -652,10 +546,6 @@
     },
     "p4k_desc": {
       "ht": "Extract global.ini from your installed Data.p4k to get stock game strings that always match your installed version.",
-      "at": ""
-    },
-    "p4k_status_found_with_base": {
-      "ht": "Data.p4k found  |  base.ini last updated: {date}",
       "at": ""
     },
     "p4k_status_found_no_base": {
@@ -698,44 +588,8 @@
       "ht": "Moved {count} file(s) to the new data folder.",
       "at": ""
     },
-    "migrate_data_failed_title": {
-      "ht": "Migration Failed",
-      "at": ""
-    },
-    "migrate_data_failed_body": {
-      "ht": "Could not migrate your data:\n{error}",
-      "at": ""
-    },
-    "channel_not_installed_title": {
-      "ht": "Channel Not Installed",
-      "at": ""
-    },
-    "channel_not_installed_body": {
-      "ht": "{channel} isn’t installed under the current root. Install it via the RSI Launcher or pick a different channel.",
-      "at": ""
-    },
     "invalid_data_folder_title": {
       "ht": "Invalid Data Folder",
-      "at": ""
-    },
-    "invalid_cache_folder_title": {
-      "ht": "Invalid Cache Folder",
-      "at": ""
-    },
-    "dataforge_cache_changed_title": {
-      "ht": "DataForge Cache Path Changed",
-      "at": ""
-    },
-    "dataforge_cache_changed_body": {
-      "ht": "Changing the DataForge cache path requires re-extracting from Data.p4k.\n\nWhat should happen to the previous cache after re-extraction completes?",
-      "at": ""
-    },
-    "re_extract_delete_old": {
-      "ht": "Re-extract && delete old",
-      "at": ""
-    },
-    "re_extract_keep_old": {
-      "ht": "Re-extract && keep old",
       "at": ""
     },
     "preview_title": {
@@ -798,10 +652,6 @@
       "ht": "Star Citizen channel to read Data.p4k from and write global.ini to. Channels with no Data.p4k under the install root are disabled. Switching channels immediately reloads strings against the new channel's data.",
       "at": ""
     },
-    "channel_not_installed_tooltip": {
-      "ht": "{channel} isn't installed — no Data.p4k at {path}",
-      "at": ""
-    },
     "language_tooltip": {
       "ht": "Language to apply to the game. Keys missing from the translation fall back to English automatically.",
       "at": ""
@@ -858,16 +708,8 @@
       "ht": "This folder is inside OneDrive:\n\n{path}\n\nOneDrive can sync and even empty these files, which has caused lost edits. A local folder outside OneDrive is strongly recommended.\n\nUse this OneDrive folder anyway?",
       "at": ""
     },
-    "dataforge_cache_old_new": {
-      "ht": "Old: {old}\nNew: {new}",
-      "at": ""
-    },
     "channel_not_installed_hint": {
       "ht": "⚠ {channel} isn't installed under this root — pick another channel",
-      "at": ""
-    },
-    "preview_merge_failed": {
-      "ht": "Failed to preview merge: {error}",
       "at": ""
     },
     "game_path_placeholder": {
@@ -932,28 +774,12 @@
       "ht": "Generate Enhancements",
       "at": ""
     },
-    "favorites_group": {
-      "ht": "Favorites",
-      "at": ""
-    },
-    "favorites_desc": {
-      "ht": "A configurable prefix is prepended to starred ship names in the generated ship list so they sort to the top of the in-game ship selection.",
-      "at": ""
-    },
-    "sort_prefix_label": {
-      "ht": "Sort prefix:",
-      "at": ""
-    },
     "tag_builder_group": {
       "ht": "Tag Builder",
       "at": ""
     },
     "tag_builder_desc": {
       "ht": "Customizes the bracketed name tags on components, missiles, and ship weapons. Changes take effect after clicking Save Tag Changes and re-running Generate Enhancements.",
-      "at": ""
-    },
-    "preview_label": {
-      "ht": "Preview:",
       "at": ""
     },
     "annotate_mission_descs_cb": {
@@ -970,10 +796,6 @@
     },
     "edit_mapping_btn": {
       "ht": "Edit Mapping...",
-      "at": ""
-    },
-    "blueprints_group": {
-      "ht": "Blueprints",
       "at": ""
     },
     "blueprints_desc": {
@@ -1052,10 +874,6 @@
       "ht": "Scanning {file}…",
       "at": ""
     },
-    "bp_scan_finishing": {
-      "ht": "Finishing up…",
-      "at": ""
-    },
     "bp_scan_no_path": {
       "ht": "No Star Citizen install path is configured, so there are no logs to scan. Set your game folder on the Config tab first.",
       "at": ""
@@ -1096,24 +914,12 @@
       "ht": "Already up to date — nothing that affects the generated output (categories, mission fields, stats/name options, Tag Builder) has changed since the last run.",
       "at": ""
     },
-    "favorite_prefix_tooltip": {
-      "ht": "Character prepended to favorited ship names so they sort to the top of the in-game ship list. Click Apply Prefix after changing to update all existing favorites.",
-      "at": ""
-    },
     "rep_xp_label_tooltip": {
       "ht": "Label for missions without a rank name (e.g. 'Rep: +100 XP')",
       "at": ""
     },
     "header_em_tooltip": {
       "ht": "Style for section headers: Underline (EM3) or Blue text (EM4)",
-      "at": ""
-    },
-    "prefix_enabled_tooltip": {
-      "ht": "Save the selected prefix and update all existing favorites to use it",
-      "at": ""
-    },
-    "prefix_disabled_tooltip": {
-      "ht": "Already applied — the selected prefix matches your current favorites.",
       "at": ""
     },
     "annotate_mission_descs_tooltip": {
@@ -1132,14 +938,6 @@
       "ht": "Already saved — no Tag Builder changes since the last save.",
       "at": ""
     },
-    "generating_enhancements_tooltip": {
-      "ht": "Generating enhancements…",
-      "at": ""
-    },
-    "extracting_dataforge_tooltip": {
-      "ht": "Extracting DataForge from Data.p4k…",
-      "at": ""
-    },
     "tag_move_up_tooltip": {
       "ht": "Move this element up",
       "at": ""
@@ -1154,30 +952,6 @@
     },
     "tag_edit_mapping_row_btn": {
       "ht": "Edit mapping…",
-      "at": ""
-    },
-    "tag_mapping_tooltip_ordinance": {
-      "ht": "Edit the Short / Medium / Long text used for each tracking type (e.g. Infrared → I / IR / Infrared).",
-      "at": ""
-    },
-    "tag_mapping_tooltip_damage": {
-      "ht": "Edit the Short / Medium / Long text used for each damage type (e.g. Energy → E / EN / Energy).",
-      "at": ""
-    },
-    "tag_mapping_tooltip_type": {
-      "ht": "Edit the Short / Medium / Long text used for each component type (e.g. Shield Generator → SH / SHLD / Shield).",
-      "at": ""
-    },
-    "tag_mapping_tooltip_label": {
-      "ht": "Edit the Short / Medium / Long text for the crafting label (e.g. Crafting → CF / Craft / Crafting).",
-      "at": ""
-    },
-    "tag_mapping_tooltip_collection": {
-      "ht": "Edit the Short / Medium / Long text for the collection label (e.g. Collection → Col / Collect / Collection).",
-      "at": ""
-    },
-    "tag_mapping_tooltip_default": {
-      "ht": "Edit the Short / Medium / Long text used for each class (e.g. Military → M / MIL / Military).",
       "at": ""
     },
     "mission_detail_fields_heading": {
@@ -1426,10 +1200,6 @@
       "ht": "Refresh the [Owned] tag on blueprint names in the strings table to match your current Owned list.",
       "at": ""
     },
-    "apply_owned_tag_tooltip_disabled": {
-      "ht": "Already up to date — your Owned list hasn't changed since the last apply.",
-      "at": ""
-    },
     "owned_tags_refreshed": {
       "ht": "[Owned] tags refreshed to match your current Owned list.",
       "at": ""
@@ -1479,7 +1249,7 @@
       "at": ""
     },
     "export_failed_body": {
-      "ht": "Could not write the file.\n\n{error_type}: {error}",
+      "ht": "Could not write the file.\n\n{error}",
       "at": ""
     },
     "export_done_title": {
@@ -1524,22 +1294,6 @@
     },
     "import_skipped_note": {
       "ht": "{skipped} others in the file aren't currently tracked by SCXtool and were skipped.",
-      "at": ""
-    },
-    "show_skipped_btn": {
-      "ht": "Show Skipped Blueprints",
-      "at": ""
-    },
-    "hide_skipped_btn": {
-      "ht": "Hide Skipped Blueprints",
-      "at": ""
-    },
-    "show_added_btn": {
-      "ht": "Show Added Blueprints",
-      "at": ""
-    },
-    "hide_added_btn": {
-      "ht": "Hide Added Blueprints",
       "at": ""
     }
   },
@@ -1594,10 +1348,6 @@
       "ht": "Import Conflicts",
       "at": ""
     },
-    "conflicts_group": {
-      "ht": "Conflicts ({count} keys)",
-      "at": ""
-    },
     "keep_all_btn": {
       "ht": "Keep All Current",
       "at": ""
@@ -1606,20 +1356,12 @@
       "ht": "Import All",
       "at": ""
     },
-    "col_key": {
-      "ht": "Key",
-      "at": ""
-    },
     "col_current_value": {
       "ht": "Current Value",
       "at": ""
     },
     "col_imported_value": {
       "ht": "Imported Value",
-      "at": ""
-    },
-    "col_resolution": {
-      "ht": "Resolution",
       "at": ""
     },
     "resolution_keep": {
@@ -1636,34 +1378,6 @@
     },
     "resolution_prepend": {
       "ht": "Prepend Imported",
-      "at": ""
-    },
-    "resolution_custom": {
-      "ht": "Custom...",
-      "at": ""
-    },
-    "custom_value_title": {
-      "ht": "Custom Value",
-      "at": ""
-    },
-    "custom_value_prompt": {
-      "ht": "Enter custom value for key:\n{loc_key}",
-      "at": ""
-    },
-    "auto_add_summary": {
-      "ht": "{count} keys will be added automatically.",
-      "at": ""
-    },
-    "excluded_summary": {
-      "ht": "{count} keys excluded (not in base.ini).",
-      "at": ""
-    },
-    "keep_all_tooltip": {
-      "ht": "Resolve every conflict by keeping your existing value and discarding the imported one.",
-      "at": ""
-    },
-    "import_all_tooltip": {
-      "ht": "Resolve every conflict by accepting the imported value and overwriting your existing one.",
       "at": ""
     }
   },
@@ -1738,14 +1452,6 @@
     },
     "no_game_path": {
       "ht": "Please configure game install path in Config tab",
-      "at": ""
-    },
-    "missing_sources_title": {
-      "ht": "Missing Sources",
-      "at": ""
-    },
-    "missing_sources_body": {
-      "ht": "The following enabled sources could not be loaded:\n\n  {names}\n\nTheir customizations will NOT be included in the applied file.\n\nApply anyway?",
       "at": ""
     },
     "apply_status": {
@@ -1928,14 +1634,6 @@
       "ht": "Could not reset user.ini:\n\n{error}\n\nThe file is still in place. Close any other application that might have it open (text editor, sync client) and try again.",
       "at": ""
     },
-    "no_sources_body": {
-      "ht": "No sources configured. Please configure data sources in Config tab.",
-      "at": ""
-    },
-    "merge_failed": {
-      "ht": "Merge failed",
-      "at": ""
-    },
     "merging_sources": {
       "ht": "Merging sources...",
       "at": ""
@@ -1988,14 +1686,6 @@
       "ht": "Copied {count} rows to clipboard.",
       "at": ""
     },
-    "copy_error_title": {
-      "ht": "Copy Error",
-      "at": ""
-    },
-    "copy_error_body": {
-      "ht": "Failed to copy to clipboard: {error}",
-      "at": ""
-    },
     "unapplied_changes_title": {
       "ht": "Unapplied Changes",
       "at": ""
@@ -2012,44 +1702,8 @@
       "ht": "Exit Without Applying",
       "at": ""
     },
-    "browse_ini_tooltip": {
-      "ht": "Pick a local .ini file to import.",
-      "at": ""
-    },
-    "generate_now_tooltip": {
-      "ht": "Run the DataForge extraction + enhancements pipeline now. Takes a few minutes the first time.",
-      "at": ""
-    },
-    "skip_generate_tooltip": {
-      "ht": "Continue without generating enhancements. You can run it later from the Enhancements tab.",
-      "at": ""
-    },
-    "crash_error_title": {
-      "ht": "SCXtool — Error",
-      "at": ""
-    },
-    "show_log_btn": {
-      "ht": "Show Log",
-      "at": ""
-    },
-    "dismiss_btn": {
-      "ht": "Dismiss",
-      "at": ""
-    },
-    "suppressed_errors_suffix": {
-      "ht": "\n\n(+{count} additional error{plural} suppressed — see Log tab for details)",
-      "at": ""
-    },
     "failed_to_delete_global_ini": {
       "ht": "Failed to delete global.ini: {error}",
-      "at": ""
-    },
-    "failed_to_merge_sources": {
-      "ht": "Failed to merge sources: {error}",
-      "at": ""
-    },
-    "failed_to_load_sources": {
-      "ht": "Failed to load sources: {error}",
       "at": ""
     },
     "app_title": {
@@ -2063,6 +1717,30 @@
     "reset_proportions_body": {
       "ht": "Reset the window size, panel layout and String Editor column widths back to their defaults?\n\nYour saved sizes will be forgotten. Your settings and localization data are not affected.",
       "at": ""
+    },
+    "clear_cache_body": {
+      "ht": "This will delete the following cached files:\n\n{files}\n\nbase.ini will need to be re-extracted from Data.p4k before strings can be loaded.",
+      "at": ""
+    },
+    "cache_cleared_body": {
+      "ht": "Deleted {count} item(s) from cache.",
+      "at": ""
+    },
+    "cache_clear_failed_suffix": {
+      "ht": "\n\nFailed to delete:\n{files}",
+      "at": ""
+    },
+    "dataforge_cache_body": {
+      "ht": "Also clear the DataForge entity cache?\n\nRecreating it takes a little while.\n\nThe DataForge cache holds the extracted entity data used to generate ship and weapon stats. Keep it if you only want to refresh the localization strings.\n\nClear DataForge cache?",
+      "at": ""
+    },
+    "localization_dir_not_found_body": {
+      "ht": "Localization directory not found:\n{path}\n\nCheck your game install path on the Config page.",
+      "at": ""
+    },
+    "reset_user_ini_body": {
+      "ht": "This will remove every custom string override for the {channel} channel.\n\nFile: {path}\nSize: {size} KB\n\nA timestamped backup will be saved next to the original (user.ini.bak-YYYYMMDD-HHMMSS) so you can restore by renaming it back to user.ini.\n\nThis does NOT touch the game's global.ini: to revert what the game shows, apply again after the reset, or use Restore Backup.\n\nProceed?",
+      "at": ""
     }
   },
   "progress": {
@@ -2074,10 +1752,6 @@
       "ht": "Creating StringEntry objects...",
       "at": ""
     },
-    "computing_sort_keys": {
-      "ht": "Computing sort keys...",
-      "at": ""
-    },
     "ready": {
       "ht": "Ready",
       "at": ""
@@ -2086,60 +1760,12 @@
       "ht": "Applying DataForge patches…",
       "at": ""
     },
-    "loading_generator": {
-      "ht": "Loading enhancements generator...",
-      "at": ""
-    },
     "generating_enhancements": {
       "ht": "Generating enhancements (may take a few minutes on first run)...",
       "at": ""
     },
-    "unp4k_launch": {
-      "ht": "Launching unp4k — this may take a minute...",
-      "at": ""
-    },
-    "unp4k_launch_short": {
-      "ht": "Launching unp4k…",
-      "at": ""
-    },
-    "copy_global": {
-      "ht": "Copying extracted global.ini to cache...",
-      "at": ""
-    },
     "copy_global_short": {
       "ht": "Copying extracted global.ini…",
-      "at": ""
-    },
-    "extract_dcb": {
-      "ht": "Extracting Game2.dcb from Data.p4k…",
-      "at": ""
-    },
-    "unforge": {
-      "ht": "Converting DataForge database — this takes several minutes…",
-      "at": ""
-    },
-    "unforge_short": {
-      "ht": "Converting DataForge database…",
-      "at": ""
-    },
-    "caching_entities": {
-      "ht": "Caching entity files…",
-      "at": ""
-    },
-    "snapshot_diff": {
-      "ht": "Snapshotting cache for diff…",
-      "at": ""
-    },
-    "syncing_sources": {
-      "ht": "Syncing sources...",
-      "at": ""
-    },
-    "starting_up_title": {
-      "ht": "Starting Up",
-      "at": ""
-    },
-    "enhancements_label": {
-      "ht": "Generating enhanced localizations from DataForge…\n\nThis may take a few minutes on the first run.",
       "at": ""
     },
     "generating_enhancements_title": {
@@ -2152,6 +1778,74 @@
     },
     "reloading_after_user_ini_restore": {
       "ht": "Reloading {channel} after user.ini restore...",
+      "at": ""
+    },
+    "reloading_after_user_ini_reset": {
+      "ht": "Reloading {channel} after user.ini reset...",
+      "at": ""
+    },
+    "reading_file": {
+      "ht": "Reading {file}",
+      "at": ""
+    },
+    "converting_dataforge_records": {
+      "ht": "Converting DataForge records",
+      "at": ""
+    },
+    "converting_vehicles": {
+      "ht": "Converting vehicle definitions",
+      "at": ""
+    },
+    "replacing_dataforge_cache": {
+      "ht": "Replacing the DataForge cache",
+      "at": ""
+    },
+    "reading_game_settings": {
+      "ht": "Reading game settings definitions",
+      "at": ""
+    },
+    "done": {
+      "ht": "Done",
+      "at": ""
+    },
+    "building_game_data": {
+      "ht": "Building game data",
+      "at": ""
+    },
+    "wrote_file": {
+      "ht": "Wrote {path}",
+      "at": ""
+    },
+    "loaded_base_ini": {
+      "ht": "Loaded base.ini ({count} keys)",
+      "at": ""
+    },
+    "built_ammo_lookups": {
+      "ht": "Built ammo lookups",
+      "at": ""
+    },
+    "built_item_lookups": {
+      "ht": "Built item lookups",
+      "at": ""
+    },
+    "built_ship_lookups": {
+      "ht": "Built ship controller and armor lookups",
+      "at": ""
+    },
+    "built_reputation_lookup": {
+      "ht": "Built reputation lookup",
+      "at": ""
+    },
+    "built_standings_lookups": {
+      "ht": "Built standings and track lookups",
+      "at": ""
+    },
+    "finished_job": {
+      "ht": "Finished {name}",
+      "at": ""
+    },
+    "wrote_output_files": {
+      "ht": "Wrote all output files",
       "at": ""
     }
   },
@@ -2176,36 +1870,12 @@
       "ht": "Check failed",
       "at": ""
     },
-    "update_indicator_available": {
-      "ht": "v{current} · update available",
-      "at": ""
-    },
-    "update_indicator_up_to_date": {
-      "ht": "v{current} · up to date",
-      "at": ""
-    },
-    "update_indicator_failed": {
-      "ht": "v{current} · check failed",
-      "at": ""
-    },
-    "open_release_page_tooltip": {
-      "ht": "Open release page for v{version}",
-      "at": ""
-    },
     "settings_exported": {
       "ht": "Settings backup exported",
       "at": ""
     },
     "downloading_ini": {
       "ht": "Downloading INI file...",
-      "at": ""
-    },
-    "starting_up": {
-      "ht": "Starting up — syncing sources...",
-      "at": ""
-    },
-    "generating_enhancements_background": {
-      "ht": "Generating enhancements in background…",
       "at": ""
     },
     "enhancements_generated_applying": {
@@ -2232,52 +1902,12 @@
       "ht": "Channel: {channel}",
       "at": ""
     },
-    "channel_switched_extracting": {
-      "ht": "Switched to {channel} — extracting Data.p4k…",
-      "at": ""
-    },
     "channel_switched_reloading": {
       "ht": "Switched to {channel} — reloading sources…",
       "at": ""
     },
-    "data_folder_changed_extracting": {
-      "ht": "Data folder changed to {data_dir} — extracting Data.p4k…",
-      "at": ""
-    },
-    "data_folder_changed_reloading": {
-      "ht": "Data folder changed to {data_dir} — reloading sources…",
-      "at": ""
-    },
-    "cache_folder_changed": {
-      "ht": "DataForge cache folder changed — re-extracting from Data.p4k…",
-      "at": ""
-    },
-    "syncing_source": {
-      "ht": "Syncing {source_name}...",
-      "at": ""
-    },
-    "source_updated": {
-      "ht": "updated ↑",
-      "at": ""
-    },
-    "source_offline": {
-      "ht": "(offline?)",
-      "at": ""
-    },
     "entry_count": {
       "ht": "{count} entries",
-      "at": ""
-    },
-    "override_count_suffix": {
-      "ht": " | {count} overrides",
-      "at": ""
-    },
-    "manifest_missing": {
-      "ht": "SC {channel} (manifest missing)",
-      "at": ""
-    },
-    "window_proportions_reset": {
-      "ht": "Window proportions reset to defaults.",
       "at": ""
     }
   },
@@ -2372,10 +2002,6 @@
       "ht": "Select Backup File to Restore",
       "at": ""
     },
-    "file_filter": {
-      "ht": "Backup Files (*.bak_*);;INI Files (*.ini);;All Files (*)",
-      "at": ""
-    },
     "success_body": {
       "ht": "Backup restored from:\n{name}",
       "at": ""
@@ -2447,7 +2073,7 @@
       "at": ""
     },
     "restore_failed_body": {
-      "ht": "SCXtool could not restore the snapshot:\n\n{error_type}: {error}",
+      "ht": "SCXtool could not restore the snapshot:\n\n{error}",
       "at": ""
     },
     "restored_title": {
@@ -2492,42 +2118,6 @@
       "ht": "Generate Enhancements",
       "at": ""
     },
-    "category_singular": {
-      "ht": "category is",
-      "at": ""
-    },
-    "category_plural": {
-      "ht": "categories are",
-      "at": ""
-    },
-    "missing_categories_body": {
-      "ht": "{count} enhancement {noun} missing.\nSelect which to generate.\nYou can change this later in the Enhancements tab.",
-      "at": ""
-    },
-    "missing_category_label": {
-      "ht": "{label}  (missing)",
-      "at": ""
-    },
-    "dataforge_auto_extract_note": {
-      "ht": "DataForge data will be extracted automatically if not already cached.\nFirst run takes a few minutes.",
-      "at": ""
-    },
-    "generate_btn": {
-      "ht": "Generate",
-      "at": ""
-    },
-    "skip_btn": {
-      "ht": "Skip",
-      "at": ""
-    },
-    "dataforge_extracting_background": {
-      "ht": "Extracting DataForge in background — this takes several minutes…",
-      "at": ""
-    },
-    "dataforge_extracting_label": {
-      "ht": "Extracting DataForge from Data.p4k — this takes several minutes…",
-      "at": ""
-    },
     "dataforge_extraction_title": {
       "ht": "DataForge Extraction",
       "at": ""
@@ -2544,28 +2134,12 @@
       "ht": "DataForge extracted — generating enhancements…",
       "at": ""
     },
-    "dataforge_extraction_failed": {
-      "ht": "DataForge extraction failed — check the Log tab for details",
-      "at": ""
-    },
-    "p4k_extracting_label": {
-      "ht": "Extracting global.ini from Data.p4k...",
-      "at": ""
-    },
     "p4k_extraction_title": {
       "ht": "P4K Extraction",
       "at": ""
     },
     "extraction_error_title": {
       "ht": "Extraction Error",
-      "at": ""
-    },
-    "p4k_locked": {
-      "ht": "Star Citizen appears to be updating right now. Its game files (Data.p4k) are locked by another program, usually the RSI Launcher downloading or verifying an update.\n\nWait until all updates and verification finish in the RSI Launcher, then try again.",
-      "at": ""
-    },
-    "dataforge_timeout": {
-      "ht": "Converting the game database took longer than 30 minutes and was stopped.\n\nThe database found was {dcb} ({size} MB) at:\n{path}\n\nA healthy install converts in well under a minute, so this usually means SCXtool is reading the wrong Star Citizen folder. An old or leftover install still on your drive will look valid but hold outdated game files.\n\nOpen the RSI Launcher and check the install location it shows for Star Citizen. If it is not the path above, correct it in SCXtool's Config tab. If it IS the same path, run Verify Files in the launcher to repair the install instead.",
       "at": ""
     }
   },
@@ -2575,7 +2149,7 @@
       "at": ""
     },
     "cannot_save_edits_body": {
-      "ht": "SCXtool could not write your edits to:\n\n  {path}\n\n{error_type}: {error}\n\nThe game file was NOT modified. Common causes:\n  • Antivirus / Windows Controlled Folder Access blocking writes under the game folder\n  • The user.ini file is open in another program\n  • The drive is read-only or out of space\n\nResolve the underlying issue and Apply again.",
+      "ht": "SCXtool could not write your edits to:\n\n  {path}\n\n{error}\n\nThe game file was NOT modified. Common causes:\n  • Antivirus / Windows Controlled Folder Access blocking writes under the game folder\n  • The user.ini file is open in another program\n  • The drive is read-only or out of space\n\nResolve the underlying issue and Apply again.",
       "at": ""
     },
     "applied_body": {
@@ -2585,63 +2159,21 @@
     "failed_body": {
       "ht": "Failed to apply to game: {error}",
       "at": ""
-    }
-  },
-  "test_plan": {
-    "intro": {
-      "ht": "Work through each item on this build and check it off as you verify it. Your progress is saved automatically. When you're done, Copy Report or Submit to share what you found.",
+    },
+    "restore_note_restored": {
+      "ht": "\n\nThe previous file has been restored from backup:\n{name}",
       "at": ""
     },
-    "tester_label": {
-      "ht": "Tester:",
+    "restore_note_none": {
+      "ht": "\n\nNo backup was available to restore.",
       "at": ""
     },
-    "tester_placeholder": {
-      "ht": "Your name or handle",
+    "enhancement_block_none": {
+      "ht": "  {app} enhancements: 0",
       "at": ""
     },
-    "submit_btn": {
-      "ht": "Submit to Discord",
-      "at": ""
-    },
-    "no_webhook_tooltip": {
-      "ht": "No Discord webhook configured. Set the {env_var} environment variable (or the test_plan/webhook_url setting) to enable submitting. Use Copy Report in the meantime.",
-      "at": ""
-    },
-    "copy_report_btn": {
-      "ht": "Copy Report",
-      "at": ""
-    },
-    "reset_btn": {
-      "ht": "Reset",
-      "at": ""
-    },
-    "notes_label": {
-      "ht": "Additional feedback (optional):",
-      "at": ""
-    },
-    "notes_placeholder": {
-      "ht": "Describe any bugs, surprises, or suggestions...",
-      "at": ""
-    },
-    "copied_status": {
-      "ht": "Report copied to clipboard.",
-      "at": ""
-    },
-    "copy_failed_status": {
-      "ht": "Could not copy report to clipboard.",
-      "at": ""
-    },
-    "reset_status": {
-      "ht": "Checklist reset.",
-      "at": ""
-    },
-    "no_webhook_status": {
-      "ht": "No Discord webhook configured.",
-      "at": ""
-    },
-    "sending_status": {
-      "ht": "Sending report to Discord...",
+    "enhancement_block": {
+      "ht": "  {app} enhancements ({total} total):\n{lines}",
       "at": ""
     }
   },
@@ -2671,7 +2203,7 @@
       "at": ""
     },
     "export_failed_body": {
-      "ht": "Could not write the backup zip.\n\n{error_type}: {error}",
+      "ht": "Could not write the backup zip.\n\n{error}",
       "at": ""
     },
     "import_dialog_title": {
@@ -2699,7 +2231,7 @@
       "at": ""
     },
     "import_failed_body": {
-      "ht": "Could not write the imported overrides.\n\n{error_type}: {error}\n\nNo settings were changed.",
+      "ht": "Could not write the imported overrides.\n\n{error}\n\nNo settings were changed.",
       "at": ""
     },
     "import_done_title": {
@@ -2716,46 +2248,6 @@
     },
     "import_done_body_no_install": {
       "ht": "Imported {applied} settings and string overrides for: {channels}.\n\nNo Star Citizen install was found on this PC — set it on the Config tab after the restart.\n\nSCXtool needs to restart to load your imported settings.",
-      "at": ""
-    },
-    "restart_now_btn": {
-      "ht": "Restart Now",
-      "at": ""
-    },
-    "restart_later_btn": {
-      "ht": "Restart Later",
-      "at": ""
-    },
-    "relaunch_failed_title": {
-      "ht": "Restart Failed",
-      "at": ""
-    },
-    "relaunch_failed_body": {
-      "ht": "SCXtool could not restart itself. Please start it again manually — your imported settings will load then.",
-      "at": ""
-    },
-    "post_import_no_install_title": {
-      "ht": "Set Your Star Citizen Folder",
-      "at": ""
-    },
-    "post_import_no_install_body": {
-      "ht": "Your imported settings are loaded, but no Star Citizen install is configured yet. Set the installation folder on the Config tab, then use Apply Enhancements to put your customizations into the game.",
-      "at": ""
-    },
-    "post_import_apply_title": {
-      "ht": "Almost Done — Apply to Your Game?",
-      "at": ""
-    },
-    "post_import_apply_body": {
-      "ht": "Your settings are imported. The last step is to build your enhancements from this PC's game files and write them into the game.\n\nBackups store your settings, not the generated game text, so this has to be done once on each new PC. It usually takes a few minutes — a little longer the first time, while your game files are unpacked.\n\nYou can also do this later with the Apply Enhancements button.",
-      "at": ""
-    },
-    "post_import_apply_now_btn": {
-      "ht": "Apply Now",
-      "at": ""
-    },
-    "post_import_apply_later_btn": {
-      "ht": "Later",
       "at": ""
     }
   },
@@ -3910,10 +3402,6 @@
     },
     "empty_slot": {
       "ht": "Empty",
-      "at": ""
-    },
-    "change_btn": {
-      "ht": "Change",
       "at": ""
     },
     "picker_title": {
@@ -5986,10 +5474,6 @@
     },
     "attach_magazine": {
       "ht": "Magazine",
-      "at": ""
-    },
-    "kit": {
-      "ht": "Kit",
       "at": ""
     },
     "carried": {

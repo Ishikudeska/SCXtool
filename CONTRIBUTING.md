@@ -29,14 +29,14 @@ The presets in `CMakePresets.json` expect Qt 6.12 with MinGW 13.1 under `C:\Qt`,
 ```sh
 cmake --preset mingw-debug
 cmake --build --preset mingw-debug
-ctest --preset mingw-debug -LE parity
+ctest --preset mingw-debug
 ```
 
-On other platforms, configure with CMake and point `CMAKE_PREFIX_PATH` at your Qt install. To speed up builds, put LLVM's `ld.lld` on your PATH and Debug builds link with it automatically. You can also use ccache by setting `CMAKE_CXX_COMPILER_LAUNCHER=ccache` and `CMAKE_C_COMPILER_LAUNCHER=ccache` in your environment before configuring.
+On Linux, use the `linux-debug` preset with `CMAKE_PREFIX_PATH` pointing at your Qt install. On other platforms, configure with CMake and point `CMAKE_PREFIX_PATH` at your Qt install. To speed up builds, put LLVM's `ld.lld` on your PATH and Debug builds link with it automatically. You can also use ccache by setting `CMAKE_CXX_COMPILER_LAUNCHER=ccache` and `CMAKE_C_COMPILER_LAUNCHER=ccache` in your environment before configuring.
 
 ## Before you open a pull request
 
-CI runs these checks on every push. Running them locally first saves a round trip.
+CI runs these checks on every push and on pull requests from forks, on Windows and Linux. Running them locally first saves a round trip.
 
 1. **Formatting.** C++ is formatted with the repo's `.clang-format`, using **clang-format 22.1.8** (the version that ships with Qt Creator). Other versions lay some code out differently and will fail the check.
 
@@ -62,14 +62,18 @@ CI runs these checks on every push. Running them locally first saves a round tri
 4. **Tests.**
 
    ```sh
-   ctest --preset mingw-debug -LE parity
+   ctest --preset mingw-debug
    ```
+
+   This includes `app_smoke`, which starts the app with `--smoke-test` and fails if the QML doesn't load.
 
 5. **UI text keys**, if you touched any UI text (see [Translations](#translations)):
 
    ```sh
    python tools/i18n/check_keys.py
    ```
+
+   It fails if the code uses a key that `english/ui.json` doesn't have, if a language file has a key that English and the tour don't, or if a translation's `{placeholders}` differ from the English ones. It also reports how many strings each language is missing; those show in English until someone translates them, and they don't fail the check.
 
 ## Pull requests
 
@@ -91,10 +95,10 @@ CI runs these checks on every push. Running them locally first saves a round tri
 | `src/core/` | Everything that isn't UI: enhancement generation, merging, applying to the game, blueprints, missions, loadouts, settings. |
 | `src/app/` | Qt controllers and models, plus the QML interface in `src/app/qml/`. |
 | `tests/engine`, `tests/core`, `tests/app` | Qt Test unit tests for each layer. |
-| `tests/parity` | Checks that generated output matches the original Python Smart Citizen. |
+| `tests/fixtures/` | Sample inputs and expected outputs the unit tests compare against. |
 | `resources/languages/` | UI translations, and `sources.json` for the community `global.ini` downloads. |
 | `resources/patches/` | Workarounds for known bugs in CIG's game data. |
-| `tools/` | Command-line tools for development, plus the i18n and parity helper scripts. |
+| `tools/` | Command-line tools for development, plus the i18n helper scripts. |
 
 The [wiki](../../wiki) explains how the app works and has notes for each source folder.
 
@@ -102,18 +106,12 @@ The [wiki](../../wiki) explains how the app works and has notes for each source 
 
 - Keep `engine` free of app and UI code, and keep `core` free of UI code. Logic in `core` should be testable without the interface.
 - Follow the style of the code around you. clang-format takes care of layout.
-- Don't write comments in the code. Explain *why* the code does something in the folder's page of the wiki's [source notes](../../wiki/Notes), and update a note when you change the code it describes.
+- Comment the *why* when the code can't show it, such as a quirk of CIG's data, where a formula comes from, or a rule a value has to follow. Don't restate what the code does. The wiki's [source notes](../../wiki/Notes) explain each folder in more depth; update a note when you change the code it describes.
 - Add or update tests for what you change. Tests use Qt Test and are registered in the folder's `CMakeLists.txt` with `sc_add_test`. Small sample inputs go in `tests/fixtures/`.
 
-### Keeping output similar to Smart Citizen
+### Changing generated text
 
-The generated text has to match the original Python Smart Citizen byte for byte. If your change touches enhancement generation, tags or merging, run the parity tests. They need the Python app and a `Data.p4k`; setup is described in the wiki's [Testing](../../wiki/Dev-Testing#parity-tests) page:
-
-```sh
-ctest --preset mingw-debug -L parity
-```
-
-If your change intentionally makes the output different from Smart Citizen, say so in the pull request description.
+`tests/fixtures/generator_calls.json` and `tests/fixtures/tag_builder.json` record the arguments and expected result of each enhancement and tag function, and the unit tests check the code against them. If your change makes the generated text different on purpose, update the expected `result` values in the fixture in the same pull request, and say in the description what changed and why.
 
 ### Game data patches
 
@@ -125,6 +123,7 @@ UI text lives in `resources/languages/<language>/ui.json`. English (`resources/l
 
 - **Adding UI text in code:** use a dotted key (`qsTr("section.key")` in QML, `tr("section.key")` in C++). Add the English text with `python tools/i18n/add_keys.py strings.json`, then run `python tools/i18n/check_keys.py` to check that no keys are missing.
 - **Translating:** every entry has an `ht` field (human translation) and an `at` field (machine fallback). Fill in `ht`. To find strings that still need a human translator, search the language file for `"ht": ""`. Leave `at` as it is.
+- **Before a release:** run `python tools/i18n/check_keys.py --strict`. It lists every string a language still has no translation for at all, and fails until each one has at least an `at` fallback.
 
 [`resources/languages/TRANSLATIONS.md`](resources/languages/TRANSLATIONS.md) has the full details.
 

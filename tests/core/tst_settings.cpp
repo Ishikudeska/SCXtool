@@ -277,6 +277,27 @@ private slots:
         QCOMPARE(pickLiveInstall({stale}), stale);
         QVERIFY(pickLiveInstall({}).isEmpty());
     }
+
+    void findsInstallsInWinePrefixes()
+    {
+        QTemporaryDir dir;
+        const QString home = dir.filePath(QStringLiteral("home"));
+        const QString sc = QStringLiteral("/drive_c/Program Files/Roberts Space Industries/StarCitizen");
+        const QString lug = home + QStringLiteral("/Games/star-citizen") + sc;
+        const QString steam = home + QStringLiteral("/.local/share/Steam/steamapps/compatdata/123/pfx") + sc;
+        const QString custom = dir.filePath(QStringLiteral("prefix")) + sc;
+        QDir().mkpath(lug + QStringLiteral("/LIVE"));
+        QDir().mkpath(steam + QStringLiteral("/PTU"));
+        QDir().mkpath(custom + QStringLiteral("/LIVE"));
+        QDir().mkpath(home + QStringLiteral("/.wine/drive_c"));
+        QDir().mkpath(home + QStringLiteral("/Games/other-game/drive_c/Program Files"));
+
+        QCOMPARE(scanWinePrefixes(home), (QStringList{lug, steam}));
+        QCOMPARE(scanWinePrefixes(home, dir.filePath(QStringLiteral("prefix"))),
+                 (QStringList{custom, lug, steam}));
+        QVERIFY(scanWinePrefixes(dir.filePath(QStringLiteral("nowhere"))).isEmpty());
+        QVERIFY(scanWinePrefixes({}).isEmpty());
+    }
 };
 
 QTEST_GUILESS_MAIN(TestSettings)

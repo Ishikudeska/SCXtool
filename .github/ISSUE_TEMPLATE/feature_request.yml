@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest something SCXtool could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The problem or task behind the request. For example, "I can't tell which ship components are better without checking a wiki."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What you'd like SCXtool to do
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything else you've tried or considered
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Screenshots or other context

@@ -121,9 +121,6 @@ private slots:
         QTest::newRow("enhanced by") << "| Localizations Enhanced by Smart Citizen 1.3.0";
         QTest::newRow("enhanced by v") << "| Localizations Enhanced by Smart Citizen v1.3.0";
         QTest::newRow("pipe form") << "| Localizations Enhanced with Smart Citizen v1.3.0";
-        QTest::newRow("former name") << "| Localizations Enhanced with Smart Citizen++ v0.0.1";
-        QTest::newRow("former name, current form")
-            << R"(\nLocalizations Enhanced with Smart Citizen++ v0.0.1)";
         QTest::newRow("this app") << R"(\nLocalizations Enhanced with SCXtool v0.0.1)";
         QTest::newRow("extra space") << "  |  Localizations Enhanced with Smart Citizen v1.3.1   ";
     }

@@ -13,7 +13,10 @@ option(SC_BUILD_TESTS "Build the test suite" ON)
 option(SC_BUILD_TOOLS "Build developer tools (scxtool, scxgen, scxmissions, scxloadout)" ON)
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS
-    Core Gui Network Concurrent Qml Quick QuickControls2 Test QuickTest)
+    Core Gui Network Concurrent Qml Quick QuickControls2)
+if(SC_BUILD_TESTS)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Test)
+endif()
 qt_standard_project_setup(REQUIRES 6.8)
 set(QT_QML_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 

@@ -19,11 +19,6 @@ sudo pacman -S --needed --noconfirm base-devel git
 workdir=$(mktemp -d)
 trap 'rm -rf "$workdir"' EXIT
 
-if pacman -Q smart-citizen-plus-plus-git >/dev/null 2>&1; then
-    echo ":: Removing the old smart-citizen-plus-plus-git package"
-    sudo pacman -R --noconfirm smart-citizen-plus-plus-git
-fi
-
 echo ":: Fetching the PKGBUILD"
 curl -fsSL "$repo/raw/$branch/packaging/aur/PKGBUILD" -o "$workdir/PKGBUILD"
 

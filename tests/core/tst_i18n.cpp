@@ -167,7 +167,7 @@ private slots:
         QVERIFY(langs.contains(s("english")));
         QVERIFY(langs.size() >= 7);
         const Catalog en = Catalog::load(shipped(), kDefaultLanguage);
-        QCOMPARE(en.lookup(s("branding.title")), s("SMART CITIZEN"));
+        QCOMPARE(en.lookup(s("dialogs.success_title")), s("Success"));
         for (const QString &lang : langs) {
             QFile f(shipped() + u'/' + lang + s("/ui.json"));
             QVERIFY2(f.open(QIODevice::ReadOnly), qPrintable(lang));

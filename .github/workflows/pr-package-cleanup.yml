@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Delete the pull request's packages
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -40,7 +40,7 @@ jobs:
             core.info(`Deleted ${deleted} artifacts from ${runs.length} Release runs on ${branch}.`);
 
       - name: Mark the package comments as deleted
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const { owner, repo } = context.repo;

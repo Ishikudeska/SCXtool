@@ -5,6 +5,7 @@
 #include "core/enhancements/Context.h"
 #include "core/enhancements/Crafting.h"
 #include "core/enhancements/Missions.h"
+#include "core/i18n/Translator.h"
 #include "core/pipeline/Patcher.h"
 #include "core/text/IniFile.h"
 #include "core/text/PyText.h"
@@ -161,7 +162,8 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
         return !options.categories || options.categories->contains(QString::fromLatin1(category));
     };
     const auto cancelled = [&] { return cancel && cancel->isCancelled(); };
-    const auto tick = [&](const QString &message) {
+    const auto tick = [&](const char *key, const QVariantHash &args = {}) {
+        const QString message = i18n::tr(key, args);
         qCInfo(lcEnh).noquote() << "CHECKPOINT:" << message;
         if (progress)
             progress->advance(1, message);
@@ -197,7 +199,7 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
                        (want("medical_consumables") ? 1 : 0) + 1;
     if (progress)
         progress->setTotal(phases);
-    tick(QStringLiteral("Loaded base.ini (%1 keys)").arg(loc.size()));
+    tick("progress.loaded_base_ini", {{QStringLiteral("count"), static_cast<qlonglong>(loc.size())}});
 
     QThreadPool pool;
     pool.setMaxThreadCount(options.threads > 0 ? options.threads : std::max(2, QThread::idealThreadCount()));
@@ -241,14 +243,14 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
         for (QFuture<void> &job : jobs)
             job.waitForFinished();
         if (needAmmo)
-            tick(QStringLiteral("Built ammo lookups"));
+            tick("progress.built_ammo_lookups");
         if (needAmmo || needNames)
-            tick(QStringLiteral("Built scitem lookups"));
+            tick("progress.built_item_lookups");
         if (want("ship_descs"))
-            tick(QStringLiteral("Built ship controller + armor lookups"));
+            tick("progress.built_ship_lookups");
         if (want("mission_rewards")) {
-            tick(QStringLiteral("Built reputation lookup"));
-            tick(QStringLiteral("Built standings + track lookups"));
+            tick("progress.built_reputation_lookup");
+            tick("progress.built_standings_lookups");
         }
     }
     if (cancelled())
@@ -283,7 +285,7 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
             run("medical_consumables", [&] { outMedical = generateMedicalConsumables(ctx); });
         for (Job &job : jobs) {
             job.future.waitForFinished();
-            tick(QStringLiteral("Finished %1").arg(QString::fromLatin1(job.name)));
+            tick("progress.finished_job", {{QStringLiteral("name"), QString::fromLatin1(job.name)}});
         }
     }
     if (cancelled())
@@ -326,7 +328,7 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
         result.files << path;
         result.entries += entries->size();
     }
-    tick(QStringLiteral("Wrote all output files"));
+    tick("progress.wrote_output_files");
     if (progress)
         progress->flush();
     return result;

@@ -1,6 +1,5 @@
 #include "core/apply/Stamps.h"
 
-#include "core/AppIdentity.h"
 #include "core/model/StringEntry.h"
 #include "core/text/PyText.h"
 
@@ -14,9 +13,7 @@ constexpr auto kUnicode = QRegularExpression::UseUnicodePropertiesOption;
 
 QString stampedBy(const QString &appName)
 {
-    return QStringLiteral("(?:Smart Citizen|%1|%2)")
-        .arg(QRegularExpression::escape(QString::fromUtf8(identity::kLegacyAppName)),
-             QRegularExpression::escape(appName));
+    return QStringLiteral("(?:Smart Citizen|%1)").arg(QRegularExpression::escape(appName));
 }
 
 }

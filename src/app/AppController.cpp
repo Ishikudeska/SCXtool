@@ -668,7 +668,7 @@ bool AppController::saveUserIni()
     const UserIni ini(paths_->userIni());
     const auto saved = ini.save(strings_->entries());
     if (!saved)
-        qCWarning(lcApp) << "could not save" << ini.path();
+        qCWarning(lcApp).noquote() << "could not save" << saved.error();
     return saved.has_value();
 }
 
@@ -687,10 +687,8 @@ void AppController::applyToGame()
     const auto userCount = ini.save(strings_->entries());
     if (!userCount) {
         prompts_->error(text("apply.cannot_save_edits_title"),
-                        text("apply.cannot_save_edits_body",
-                             {{QStringLiteral("path"), ini.path()},
-                              {QStringLiteral("error_type"), QStringLiteral("OSError")},
-                              {QStringLiteral("error"), QStringLiteral("write failed")}}));
+                        text("apply.cannot_save_edits_body", {{QStringLiteral("path"), ini.path()},
+                                                              {QStringLiteral("error"), userCount.error()}}));
         return;
     }
 
@@ -742,9 +740,9 @@ void AppController::applyToGame()
             if (!out.validation.isEmpty()) {
                 const QString note =
                     out.restoredBackup
-                        ? QStringLiteral("\n\nThe previous file has been restored from backup:\n%1")
-                              .arg(QFileInfo(out.backupPath).fileName())
-                        : QStringLiteral("\n\nNo backup was available to restore.");
+                        ? text("apply.restore_note_restored",
+                               {{QStringLiteral("name"), QFileInfo(out.backupPath).fileName()}})
+                        : text("apply.restore_note_none");
                 setStatus(text("dialogs.apply_failed_status"));
                 prompts_->error(
                     text("dialogs.validation_failed_title"),
@@ -764,14 +762,15 @@ void AppController::applyToGame()
                              [](const auto &a, const auto &b) { return a.second > b.second; });
             QString block;
             if (cats.isEmpty()) {
-                block = QStringLiteral("  %1 enhancements: 0").arg(appName());
+                block = text("apply.enhancement_block_none", {{QStringLiteral("app"), appName()}});
             } else {
                 QStringList lines;
                 for (const auto &[cat, count] : cats)
                     lines << QStringLiteral("    %1: %2").arg(cat, QLocale(QLocale::English).toString(count));
-                block = QStringLiteral("  %1 enhancements (%2 total):\n%3")
-                            .arg(appName(), QLocale(QLocale::English).toString(enhancementTotal),
-                                 lines.join(u'\n'));
+                block = text("apply.enhancement_block",
+                             {{QStringLiteral("app"), appName()},
+                              {QStringLiteral("total"), QLocale(QLocale::English).toString(enhancementTotal)},
+                              {QStringLiteral("lines"), lines.join(u'\n')}});
             }
             setStatus(
                 text("dialogs.apply_status", {{QStringLiteral("user_count"), users},
@@ -831,11 +830,11 @@ void AppController::clearLocalization()
         text("dialogs.clear_localization_body",
              {{QStringLiteral("loc_dir"), QDir::toNativeSeparators(QFileInfo(file).absolutePath())}}),
         [this, file] {
-            if (!QFile::remove(file)) {
-                prompts_->error(
-                    text("dialogs.error_title"),
-                    text("dialogs.failed_to_delete_global_ini",
-                         {{QStringLiteral("error"), QStringLiteral("could not delete %1").arg(file)}}));
+            if (QFile target(file); !target.remove()) {
+                prompts_->error(text("dialogs.error_title"),
+                                text("dialogs.failed_to_delete_global_ini",
+                                     {{QStringLiteral("error"),
+                                       QStringLiteral("%1: %2").arg(file, target.errorString())}}));
                 return;
             }
             qCInfo(lcApp) << "deleted" << file;
@@ -859,10 +858,7 @@ void AppController::clearCache()
     QStringList names;
     for (const QFileInfo &f : files)
         names << QStringLiteral("  ") + f.fileName();
-    const QString body =
-        QStringLiteral("This will delete the following cached files:\n\n%1\n\nbase.ini will need to be "
-                       "re-extracted from Data.p4k before strings can be loaded.")
-            .arg(names.join(u'\n'));
+    const QString body = text("dialogs.clear_cache_body", {{QStringLiteral("files"), names.join(u'\n')}});
     prompts_->confirm(text("dialogs.clear_cache_title"), body, [this, files, hasForge] {
         QStringList deleted, failed;
         for (const QFileInfo &f : files) {
@@ -876,9 +872,10 @@ void AppController::clearCache()
             loaded_ = false;
             emit loadedChanged();
             emit pathsChanged();
-            QString msg = QStringLiteral("Deleted %1 item(s) from cache.").arg(gone.size());
+            QString msg = text("dialogs.cache_cleared_body", {{QStringLiteral("count"), gone.size()}});
             if (!stuck.isEmpty())
-                msg += QStringLiteral("\n\nFailed to delete:\n") + stuck.join(u'\n');
+                msg +=
+                    text("dialogs.cache_clear_failed_suffix", {{QStringLiteral("files"), stuck.join(u'\n')}});
             prompts_->info(text("dialogs.cache_cleared_title"), msg);
             checkP4kThenLoad();
         };
@@ -887,12 +884,7 @@ void AppController::clearCache()
             return;
         }
         prompts_->confirm(
-            text("dialogs.dataforge_cache_title"),
-            QStringLiteral(
-                "Also clear the DataForge entity cache?\n\nRecreating it takes a little while.\n\n"
-                "The DataForge cache holds the extracted entity data used to generate ship and weapon "
-                "stats. Keep it if you only want to refresh the localization strings.\n\nClear DataForge "
-                "cache?"),
+            text("dialogs.dataforge_cache_title"), text("dialogs.dataforge_cache_body"),
             [this, deleted, failed, finish]() mutable {
                 if (QDir(dataForgeDir()).removeRecursively())
                     deleted << QStringLiteral("dataforge/");
@@ -912,11 +904,9 @@ void AppController::openLocalizationDir()
     }
     const QString dir = QFileInfo(gameGlobalIni()).absolutePath();
     if (!QFileInfo(dir).isDir()) {
-        prompts_->warning(
-            text("dialogs.dir_not_found_title"),
-            QStringLiteral("Localization directory not found:\n%1\n\nCheck your game install path on the "
-                           "Config page.")
-                .arg(QDir::toNativeSeparators(dir)));
+        prompts_->warning(text("dialogs.dir_not_found_title"),
+                          text("dialogs.localization_dir_not_found_body",
+                               {{QStringLiteral("path"), QDir::toNativeSeparators(dir)}}));
         return;
     }
     openFolder(dir);

@@ -1,6 +1,7 @@
 #include "core/pipeline/Extraction.h"
 
 #include "core/EnginePaths.h"
+#include "core/i18n/Translator.h"
 #include "engine/Try.h"
 #include "engine/cryxml/CryXml.h"
 #include "engine/forge/DataForge.h"
@@ -313,7 +314,9 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
     if (!dcb)
         return fail(Errc::NotFound, "no DataForge database (.dcb) in " + archive.path().string());
 
-    report(QStringLiteral("Reading %1").arg(QString::fromUtf8(archive.name(*dcb))), 0, 1);
+    report(
+        i18n::tr("progress.reading_file", {{QStringLiteral("file"), QString::fromUtf8(archive.name(*dcb))}}),
+        0, 1);
     auto bytes = archive.read(*dcb);
     if (!bytes)
         return std::unexpected(bytes.error());
@@ -341,9 +344,9 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
         return false;
     };
     options.cancel = cancel;
+    const QString converting = i18n::tr("progress.converting_dataforge_records");
     options.progress = [&](std::size_t done, std::size_t total) {
-        report(QStringLiteral("Converting DataForge records"), static_cast<qint64>(done),
-               static_cast<qint64>(total));
+        report(converting, static_cast<qint64>(done), static_cast<qint64>(total));
     };
     auto stats = engine::forge::exportRecords(*forge, fsPath(staging), options);
     if (!stats) {
@@ -358,14 +361,14 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
         engine::io::removeAll(fsPath(staging));
         return std::unexpected(tags.error());
     }
-    report(QStringLiteral("Converting vehicle definitions"), 0, 1);
+    report(i18n::tr("progress.converting_vehicles"), 0, 1);
     if (auto vehicles = writeVehicleDefinitions(archive, QDir(staging).filePath(QStringLiteral("vehicles")));
         !vehicles) {
         engine::io::removeAll(fsPath(staging));
         return std::unexpected(vehicles.error());
     }
 
-    report(QStringLiteral("Replacing the DataForge cache"), 0, 1);
+    report(i18n::tr("progress.replacing_dataforge_cache"), 0, 1);
     SC_TRY(engine::io::removeAll(fsPath(previous)));
     if (QFileInfo::exists(raw) && !renameDir(raw, previous)) {
         engine::io::removeAll(fsPath(staging));
@@ -379,17 +382,17 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
 
     DataForgeExtraction result;
     result.records = stats->written;
-    report(QStringLiteral("Reading game settings definitions"), 0, 1);
+    report(i18n::tr("progress.reading_game_settings"), 0, 1);
     if (auto config = extractGameConfig(archive, cacheDir))
         result.configFiles = *config;
     else
         result.configError = QString::fromStdString(config.error().message);
-    report(QStringLiteral("Applying data patches"), 0, 1);
+    report(i18n::tr("progress.applying_patches"), 0, 1);
     result.patches = applyPatches(patchRoot, dataForgeRecordsDir(cacheDir));
 
     if (const auto stamp = P4kStamp::of(QString::fromStdU16String(archive.path().u16string())))
         stamp->write(QDir(cacheDir).filePath(kP4kStampName));
-    report(QStringLiteral("Done"), 1, 1);
+    report(i18n::tr("progress.done"), 1, 1);
     return result;
 }
 
@@ -422,7 +425,9 @@ engine::Result<QStringList> exportGameData(const engine::p4k::Archive &archive, 
     const auto dcb = findEntry(archive, [](std::string_view name) { return iendsWith(name, ".dcb"); });
     if (!dcb)
         return fail(Errc::NotFound, "no DataForge database (.dcb) in " + archive.path().string());
-    report(QStringLiteral("Reading %1").arg(QString::fromUtf8(archive.name(*dcb))), 0, 2);
+    report(
+        i18n::tr("progress.reading_file", {{QStringLiteral("file"), QString::fromUtf8(archive.name(*dcb))}}),
+        0, 2);
     auto bytes = archive.read(*dcb);
     if (!bytes)
         return std::unexpected(bytes.error());
@@ -430,7 +435,7 @@ engine::Result<QStringList> exportGameData(const engine::p4k::Archive &archive, 
     if (!forge)
         return std::unexpected(forge.error());
 
-    report(QStringLiteral("Building game data"), 1, 2);
+    report(i18n::tr("progress.building_game_data"), 1, 2);
     engine::gamedata::Options options;
     options.baseIniPath = baseIniPath.toStdString();
     options.overlayPath = overlayPath.toStdString();
@@ -443,7 +448,8 @@ engine::Result<QStringList> exportGameData(const engine::p4k::Archive &archive, 
         return std::unexpected(json.error());
     SC_TRY(engine::io::createDirectories(fsPath(QFileInfo(outputPath).absolutePath())));
     SC_TRY(engine::io::writeFile(fsPath(outputPath), std::string_view(*json)));
-    report(QStringLiteral("Wrote %1").arg(QDir::toNativeSeparators(outputPath)), 2, 2);
+    report(i18n::tr("progress.wrote_file", {{QStringLiteral("path"), QDir::toNativeSeparators(outputPath)}}),
+           2, 2);
     return lines;
 }
 

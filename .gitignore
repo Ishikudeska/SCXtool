@@ -1,6 +1,3 @@
-/Smart Citizen CPLusPLus/
-/unp4k/
-
 /build/
 /out/
 /dist/
@@ -13,11 +10,6 @@ CMakeUserPresets.json
 .idea/
 .qtcreator/
 compile_commands.json
-.ckaude/
-
-/tools/parity/.venv/
-/tools/parity/out/
-
-/smart-citizen-main/
+.claude/
 
 /graphify-out/

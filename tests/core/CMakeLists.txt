@@ -35,12 +35,6 @@ sc_add_test(tst_core_settings
 )
 target_compile_definitions(tst_core_settings PRIVATE SC_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
-sc_add_test(tst_core_legacydata
-    SOURCES tst_legacydata.cpp
-    LIBS sccore
-    LABELS unit core
-)
-
 sc_add_test(tst_core_pipeline
     SOURCES tst_pipeline.cpp
     LIBS sccore libzstd_static zlibstatic
@@ -78,7 +72,6 @@ sc_add_test(tst_core_blueprints
     LIBS sccore
     LABELS unit core
 )
-target_compile_definitions(tst_core_blueprints PRIVATE SC_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 sc_add_test(tst_core_i18n
     SOURCES tst_i18n.cpp

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Ishikudeska/SCXtool/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: Documentation
+    url: https://github.com/Ishikudeska/SCXtool/wiki
+    about: How SCXtool works, and answers to common questions.
