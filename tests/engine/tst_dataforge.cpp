@@ -389,7 +389,9 @@ private slots:
         auto stats = forge::exportRecordsToPack(df, packPath, options, "libs/foundry/records/");
         QVERIFY(stats);
         QCOMPARE(stats->written, std::size_t(5));
-        QVERIFY(!std::filesystem::exists(packPath.native() + L".part"));
+        std::filesystem::path partPath = packPath;
+        partPath += ".part";
+        QVERIFY(!std::filesystem::exists(partPath));
 
         auto pack = pack::Pack::open(packPath);
         QVERIFY(pack);
