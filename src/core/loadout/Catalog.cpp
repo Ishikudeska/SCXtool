@@ -4,9 +4,9 @@
 #include "core/enhancements/RecordStore.h"
 #include "core/loadout/Parse.h"
 #include "core/missions/Places.h"
+#include "core/util/OrderedParallel.h"
 
 #include <QDir>
-#include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QSet>
@@ -178,7 +178,7 @@ private:
 Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
     : sources_(sources), store_(store), loc_(*sources.loc), manufacturer_(store, loc_)
 {
-    ammoFiles_.add(store.rglob(QStringLiteral("ammoparams/vehicle")));
+    ammoFiles_.add(store, store.rglob(QStringLiteral("ammoparams/vehicle")));
 }
 
 const AmmoInfo *Builder::ammo(const QString &guid)
@@ -188,7 +188,7 @@ const AmmoInfo *Builder::ammo(const QString &guid)
     const QString file = ammoFiles_.file(guid);
     if (file.isEmpty())
         return nullptr;
-    const XmlDoc doc = XmlDoc::load(file);
+    const XmlDoc doc = store_.load(file);
     if (!doc)
         return nullptr;
     const Node root = doc.root();
@@ -292,26 +292,31 @@ const QSet<QString> &wantedTypes()
 
 void Builder::addItems(const std::atomic<bool> *cancel)
 {
-    static const QRegularExpression attachType(QStringLiteral("<AttachDef [^>]*?\\bType=\"([A-Za-z]+)\""));
     QStringList files;
     for (const char *dir :
          {"entities/scitem/ships", "entities/scitem/vehicles", "entities/scitem/weaponmounts",
           "entities/scitem/weapons/weapon_mounted", "entities/scitem/doors"})
         files += store_.rglob(QLatin1StringView(dir));
-    for (const QString &file : std::as_const(files)) {
-        if (cancel && cancel->load())
-            return;
-        QFile f(file);
-        if (!f.open(QIODevice::ReadOnly))
-            continue;
-        const QByteArray bytes = f.readAll();
-        const QRegularExpressionMatch m = attachType.match(QString::fromUtf8(bytes));
-        if (!m.hasMatch() || !wantedTypes().contains(m.captured(1)))
-            continue;
-        const XmlDoc doc = XmlDoc::parse(std::string_view(bytes.constData(), std::size_t(bytes.size())));
-        if (doc)
-            addItem(file, doc.root());
-    }
+    core::forEachInOrder(
+        std::size_t(files.size()),
+        [&](std::size_t i) -> XmlDoc {
+            thread_local const QRegularExpression attachType(
+                QStringLiteral("<AttachDef [^>]*?\\bType=\"([A-Za-z]+)\""));
+            const QByteArray bytes = store_.read(files[qsizetype(i)]);
+            const QRegularExpressionMatch m = attachType.match(QString::fromUtf8(bytes));
+            if (!m.hasMatch() || !wantedTypes().contains(m.captured(1)))
+                return {};
+            return XmlDoc::parse(std::string_view(bytes.constData(), std::size_t(bytes.size())));
+        },
+        [&](std::size_t i, const XmlDoc &doc) {
+            if (cancel && cancel->load())
+                return false;
+            if (doc)
+                addItem(files[qsizetype(i)], doc.root());
+            return true;
+        });
+    if (cancel && cancel->load())
+        return;
     for (std::size_t i = 0; i < catalog_.items.size(); ++i) {
         const Item &item = catalog_.items[i];
         catalog_.byId.insert(item.id.toLower(), int(i));
@@ -588,7 +593,7 @@ void Builder::addShip(const QString &file, bool ground)
     const QString stem = enh::fileStem(file);
     if (!isPlayerShipRecord(stem))
         return;
-    const XmlDoc doc = XmlDoc::load(file);
+    const XmlDoc doc = store_.load(file);
     if (!doc)
         return;
     const Node root = doc.root();

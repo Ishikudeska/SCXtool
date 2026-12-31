@@ -183,7 +183,7 @@ generateEnhancements(const GeneratorOptions &options, ProgressSink *progress, co
     }
 
     const QString records = QDir(options.forgeDir).filePath(QStringLiteral("raw/libs/foundry/records"));
-    if (!QFileInfo(options.forgeDir).isDir() || !QFileInfo(records).isDir())
+    if (!QFileInfo(options.forgeDir).isDir() || !RecordStore::exists(records))
         return std::unexpected(QStringLiteral("DataForge cache not found at %1. Extract DataForge first.")
                                    .arg(options.forgeDir));
     const std::shared_ptr<const RecordStore> store = RecordStore::scan(records);

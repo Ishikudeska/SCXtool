@@ -1,7 +1,9 @@
 #include "core/pipeline/Extraction.h"
 
 #include "core/EnginePaths.h"
+#include "core/enhancements/RecordStore.h"
 #include "core/i18n/Translator.h"
+#include "core/util/Discard.h"
 #include "engine/Try.h"
 #include "engine/cryxml/CryXml.h"
 #include "engine/forge/DataForge.h"
@@ -30,6 +32,8 @@ using engine::Errc;
 using engine::fail;
 
 namespace {
+
+constexpr const char *kRecordsPrefix = "libs/foundry/records/";
 
 std::optional<std::size_t> findEntry(const engine::p4k::Archive &archive,
                                      const std::function<bool(std::string_view)> &match)
@@ -326,16 +330,20 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
 
     const QString raw = QDir(cacheDir).filePath(QStringLiteral("raw"));
     const QString staging = raw + QStringLiteral(".new");
-    const QString previous = raw + QStringLiteral(".old");
-    SC_TRY(engine::io::removeAll(fsPath(staging)));
+    for (const QString &leftover : {staging, raw + QStringLiteral(".old")})
+        if (!discard::moveAsideAndDelete(leftover))
+            SC_TRY(engine::io::removeAll(fsPath(leftover)));
+    discard::sweep(raw);
+    discard::sweep(staging);
 
     QStringList prefixes;
     for (const QString &sub : dataForgeKeepSubpaths())
-        prefixes << QStringLiteral("libs/foundry/records/") + sub + u'/';
+        prefixes << QString::fromLatin1(kRecordsPrefix) + sub + u'/';
     std::vector<std::string> stdPrefixes;
     for (const QString &p : std::as_const(prefixes))
         stdPrefixes.push_back(p.toStdString());
 
+    RecordPatches patches = RecordPatches::load(patchRoot);
     engine::forge::ExportOptions options;
     options.include = [&stdPrefixes](std::string_view path) {
         for (const std::string &p : stdPrefixes)
@@ -343,12 +351,19 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
                 return true;
         return false;
     };
+    options.indent = false;
+    options.rewrite = [&patches](std::string_view path, std::string &xml) {
+        path.remove_prefix(std::min(path.size(), std::string_view(kRecordsPrefix).size()));
+        patches.apply(QString::fromLatin1(path.data(), qsizetype(path.size())), xml, false);
+    };
     options.cancel = cancel;
     const QString converting = i18n::tr("progress.converting_dataforge_records");
     options.progress = [&](std::size_t done, std::size_t total) {
         report(converting, static_cast<qint64>(done), static_cast<qint64>(total));
     };
-    auto stats = engine::forge::exportRecords(*forge, fsPath(staging), options);
+    const QString stagedPack =
+        enh::RecordStore::packPath(QDir(staging).filePath(QStringLiteral("libs/foundry/records")));
+    auto stats = engine::forge::exportRecordsToPack(*forge, fsPath(stagedPack), options, kRecordsPrefix);
     if (!stats) {
         engine::io::removeAll(fsPath(staging));
         return std::unexpected(stats.error());
@@ -369,26 +384,27 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
     }
 
     report(i18n::tr("progress.replacing_dataforge_cache"), 0, 1);
-    SC_TRY(engine::io::removeAll(fsPath(previous)));
-    if (QFileInfo::exists(raw) && !renameDir(raw, previous)) {
+    const QString previous = QFileInfo::exists(raw) ? discard::aside(raw) : QString();
+    if (!previous.isEmpty() && !renameDir(raw, previous)) {
         engine::io::removeAll(fsPath(staging));
         return fail(Errc::Io, "cannot replace " + raw.toStdString() + " (is a file in it open?)");
     }
     if (!renameDir(staging, raw)) {
-        renameDir(previous, raw);
+        if (!previous.isEmpty())
+            renameDir(previous, raw);
         return fail(Errc::Io, "cannot move the new DataForge cache into " + raw.toStdString());
     }
-    engine::io::removeAll(fsPath(previous));
+    if (!previous.isEmpty())
+        discard::inBackground(previous);
 
     DataForgeExtraction result;
     result.records = stats->written;
+    result.patches = patches.report();
     report(i18n::tr("progress.reading_game_settings"), 0, 1);
     if (auto config = extractGameConfig(archive, cacheDir))
         result.configFiles = *config;
     else
         result.configError = QString::fromStdString(config.error().message);
-    report(i18n::tr("progress.applying_patches"), 0, 1);
-    result.patches = applyPatches(patchRoot, dataForgeRecordsDir(cacheDir));
 
     if (const auto stamp = P4kStamp::of(QString::fromStdU16String(archive.path().u16string())))
         stamp->write(QDir(cacheDir).filePath(kP4kStampName));
@@ -403,15 +419,22 @@ bool baseIniIsFresh(const QString &p4kPath, const QString &baseIniPath)
     return current && stamped && QFileInfo::exists(baseIniPath) && current->size == stamped->size;
 }
 
+bool dataForgeRecordsExist(const QString &cacheDir)
+{
+    const QString records = dataForgeRecordsDir(cacheDir);
+    if (QFileInfo::exists(enh::RecordStore::packPath(records)))
+        return true;
+    QDirIterator it(records, {QStringLiteral("*.xml")}, QDir::Files, QDirIterator::Subdirectories);
+    return it.hasNext();
+}
+
 bool dataForgeCacheIsFresh(const QString &p4kPath, const QString &cacheDir)
 {
     const auto current = P4kStamp::of(p4kPath);
     const auto stamped = P4kStamp::read(QDir(cacheDir).filePath(kP4kStampName));
     if (!current || !stamped || current->size != stamped->size)
         return false;
-    QDirIterator it(dataForgeRecordsDir(cacheDir), {QStringLiteral("*.xml")}, QDir::Files,
-                    QDirIterator::Subdirectories);
-    return it.hasNext();
+    return dataForgeRecordsExist(cacheDir);
 }
 
 engine::Result<QStringList> exportGameData(const engine::p4k::Archive &archive, const QString &outputPath,

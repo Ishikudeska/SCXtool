@@ -19,16 +19,16 @@ Well, for a few reasons:
 
 ### How much faster is it?
 
-SCXtool takes about **37 seconds** to extract the game data and generate the enhanced text. The Python version takes about **3 minutes** to do the same work. That makes it **391% faster** (4.9 times as fast) overall:
+SCXtool takes about **8 seconds** to extract the game data and generate the enhanced text. The Python version takes about **3 minutes** to do the same work. That makes it **2,294% faster** (23.9 times as fast) overall:
 
 | Step | Smart Citizen (Python) | SCXtool | Faster by |
 |---|---|---|---|
-| Extract `global.ini` from `Data.p4k` | 23.30 s | 0.54 s | 4,215% (43.2×) |
-| Extract and convert the DataForge records | 125.65 s | 27.73 s | 353% (4.5×) |
-| Generate the enhancements | 31.1 s | 8.4 s | 270% (3.7×) |
-| **Total** | **180.05 s** | **36.67 s** | **391% (4.9×)** |
+| Extract `global.ini` from `Data.p4k` | 23.30 s | 0.66 s | 3,430% (35.3×) |
+| Extract and convert the DataForge records | 125.65 s | 2.79 s | 4,404% (45.0×) |
+| Generate the enhancements | 31.1 s | 4.07 s | 664% (7.6×) |
+| **Total** | **180.05 s** | **7.52 s** | **2,294% (23.9×)** |
 
-Measured in October 2026 on the LIVE `Data.p4k` (157 GB), on a Windows PC with a 16-thread CPU, taking the median of three fresh runs of each app. SCXtool also does extra work in the DataForge step (a tag table and vehicle definitions) that the Python version doesn't.
+Measured on the LIVE `Data.p4k`, on a Windows PC with a 16-thread CPU, taking the median of three fresh runs of each step. SCXtool's times are from December 2026. Smart Citizen's are from October 2026 and haven't been measured again since, and the game data has changed in between, so treat the comparison as approximate. SCXtool also does extra work in the DataForge step (a tag table and vehicle definitions) that the Python version doesn't.
 
 ## Documentation
 

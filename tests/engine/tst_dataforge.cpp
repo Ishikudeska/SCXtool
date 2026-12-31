@@ -3,11 +3,13 @@
 #include "engine/forge/DotNetFormat.h"
 #include "engine/forge/Exporter.h"
 #include "engine/forge/RecordBuilder.h"
+#include "engine/pack/Pack.h"
 
 #include <QFile>
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <filesystem>
 #include <limits>
 
 using namespace engine;
@@ -130,6 +132,64 @@ forge::DataForge loadFixture()
     if (!df)
         qFatal("fixture failed to load: %s", df.error().message.c_str());
     return std::move(*df);
+}
+
+constexpr int kSharedProps = 6;
+
+// A contract whose properties each exclude all the others by pointer, so writing every pointer in full
+// grows combinatorially.
+forge::DataForge loadSharedFixture()
+{
+    DcbBuilder b;
+    const auto prop = b.addStruct("Prop");
+    b.addProperty(prop, "name", DataType::String);
+    b.addProperty(prop, "excludes", DataType::StrongPointer, Conversion::ComplexArray);
+    const auto contract = b.addStruct("Contract");
+    b.addProperty(contract, "props", DataType::StrongPointer, Conversion::ComplexArray);
+
+    std::vector<Inst> entries;
+    for (int i = 0; i < kSharedProps; ++i)
+        for (int j = 0; j < kSharedProps; ++j)
+            if (j != i)
+                entries.push_back(Inst().ptr(prop, static_cast<std::uint16_t>(j)));
+    for (int i = 0; i < kSharedProps; ++i)
+        entries.push_back(Inst().ptr(prop, static_cast<std::uint16_t>(i)));
+    const auto first = b.addPool(Pool::StrongPointer, entries);
+    for (int i = 0; i < kSharedProps; ++i)
+        b.addInstance(prop, Inst()
+                                .u32(b.text("p" + std::to_string(i)))
+                                .array(kSharedProps - 1, first + std::uint32_t(i * (kSharedProps - 1))));
+    b.addInstance(contract,
+                  Inst().array(kSharedProps, first + std::uint32_t(kSharedProps * (kSharedProps - 1))));
+    b.addRecord("Contract.Board", "libs/foundry/records/board.xml", contract, 0, makeGuid(1));
+    auto df = forge::DataForge::load(b.build());
+    if (!df)
+        qFatal("fixture failed to load: %s", df.error().message.c_str());
+    return std::move(*df);
+}
+
+std::size_t count(const std::string &text, std::string_view needle)
+{
+    std::size_t n = 0;
+    for (std::size_t at = text.find(needle); at != std::string::npos; at = text.find(needle, at + 1))
+        ++n;
+    return n;
+}
+
+std::string withoutIndents(std::string xml)
+{
+    std::string out;
+    for (std::size_t i = 0; i < xml.size(); ++i) {
+        if (xml[i] == '\r' && i + 1 < xml.size() && xml[i + 1] == '\n') {
+            i += 2;
+            while (i < xml.size() && xml[i] == ' ')
+                ++i;
+            --i;
+            continue;
+        }
+        out.push_back(xml[i]);
+    }
+    return out;
 }
 
 std::optional<std::string> recordXml(const forge::DataForge &df, std::string_view path,
@@ -277,6 +337,88 @@ private slots:
         QVERIFY(stats);
         QCOMPARE(stats->written, std::size_t(1));
         QVERIFY(QFile::exists(only.filePath("libs/foundry/records/things/alpha.xml")));
+    }
+
+    void sharedInstancesCollapseInsideRepeats()
+    {
+        const auto df = loadSharedFixture();
+        const std::string path = "libs/foundry/records/board.xml";
+        forge::BuildOptions full, always;
+        full.collapseSharedAbove = std::numeric_limits<std::size_t>::max();
+        always.collapseSharedAbove = 0;
+        const std::string expanded = recordXml(df, path, full).value_or("");
+        const std::string collapsed = recordXml(df, path, always).value_or("");
+        QVERIFY(!expanded.empty() && !collapsed.empty());
+        QCOMPARE(count(expanded, "__pointer"), std::size_t(0));
+        QVERIFY(count(collapsed, "__pointer=\"Prop[") > 0);
+        QVERIFY(collapsed.size() * 10 < expanded.size());
+        // Every property the contract lists is still written in full where the contract lists it.
+        for (int i = 0; i < kSharedProps; ++i)
+            QVERIFY(collapsed.find("\r\n    <Prop name=\"p" + std::to_string(i) + "\">") !=
+                    std::string::npos);
+    }
+
+    void onlyRecordsPastTheBudgetCollapse()
+    {
+        const auto df = loadSharedFixture();
+        const std::string path = "libs/foundry/records/board.xml";
+        forge::BuildOptions full, always, small;
+        full.collapseSharedAbove = std::numeric_limits<std::size_t>::max();
+        always.collapseSharedAbove = 0;
+        small.collapseSharedAbove = 50;
+        QCOMPARE(recordXml(df, path), recordXml(df, path, full));
+        QCOMPARE(recordXml(df, path, small), recordXml(df, path, always));
+        const auto fixture = loadFixture();
+        QCOMPARE(recordXml(fixture, "libs/foundry/records/holder.xml", always).value_or("<skipped>"),
+                 holderXml(true));
+    }
+
+    void exportsPack()
+    {
+        const auto df = loadFixture();
+        QTemporaryDir out;
+        const std::filesystem::path packPath =
+            std::filesystem::path(out.path().toStdWString()) / "records.pack";
+        forge::ExportOptions options;
+        options.threads = 2;
+        options.indent = false;
+        options.rewrite = [](std::string_view path, std::string &xml) {
+            if (path == "libs/foundry/records/things/alpha.xml")
+                xml.replace(xml.find("count=\"-5\""), 10, "count=\"42\"");
+        };
+        auto stats = forge::exportRecordsToPack(df, packPath, options, "libs/foundry/records/");
+        QVERIFY(stats);
+        QCOMPARE(stats->written, std::size_t(5));
+        QVERIFY(!std::filesystem::exists(packPath.native() + L".part"));
+
+        auto pack = pack::Pack::open(packPath);
+        QVERIFY(pack);
+        QCOMPARE((*pack)->count(), std::size_t(5));
+        const auto holder = (*pack)->find("holder.xml");
+        QVERIFY(holder);
+        QCOMPARE((*pack)->read(*holder).value_or(""), withoutIndents(holderXml(true)));
+        const auto alpha = (*pack)->find("things/alpha.xml");
+        QVERIFY(alpha);
+        QVERIFY((*pack)->read(*alpha).value_or("").find("count=\"42\"") != std::string::npos);
+        QVERIFY(!(*pack)->find("loop.xml"));
+    }
+
+    void rejectsBadPacks()
+    {
+        QTemporaryDir dir;
+        QFile f(dir.filePath("bad.pack"));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write(QByteArray(64, 'x'));
+        f.close();
+        QVERIFY(!pack::Pack::open(std::filesystem::path(f.fileName().toStdWString())));
+
+        const std::filesystem::path path = std::filesystem::path(dir.path().toStdWString()) / "empty.pack";
+        auto writer = pack::PackWriter::create(path);
+        QVERIFY(writer);
+        QVERIFY(writer->finish());
+        auto empty = pack::Pack::open(path);
+        QVERIFY(empty);
+        QCOMPARE((*empty)->count(), std::size_t(0));
     }
 
     void rejectsBadFiles()

@@ -3,7 +3,6 @@
 #include "core/enhancements/Missions.h"
 #include "core/text/PyText.h"
 
-#include <QFile>
 #include <QLoggingCategory>
 #include <QSet>
 
@@ -151,14 +150,26 @@ const QStringList *lookupCommodityLocations(const QHash<QString, QStringList> &l
 
 namespace {
 
-std::vector<std::pair<QString, QString>> discoverCommodityLocPairs(const QString &internalName,
-                                                                   const Loc &loc)
+const QString kCommodityKeyPrefix = QStringLiteral("items_commodities_");
+
+// The loc keys that name or describe a commodity, lowercased alongside, in loc order.
+using CommodityKeys = std::vector<std::pair<QString, QString>>;
+CommodityKeys commodityKeys(const Loc &loc)
 {
-    const QString prefix = QStringLiteral("items_commodities_") + internalName.toLower();
+    CommodityKeys keys;
+    for (const auto &[key, value] : loc)
+        if (QString low = key.toLower(); low.startsWith(kCommodityKeyPrefix))
+            keys.emplace_back(std::move(low), key);
+    return keys;
+}
+
+std::vector<std::pair<QString, QString>> discoverCommodityLocPairs(const QString &internalName,
+                                                                   const CommodityKeys &keys)
+{
+    const QString prefix = kCommodityKeyPrefix + internalName.toLower();
     QStringList nameKeys;
     QHash<QString, QString> descByBase;
-    for (const auto &[key, value] : loc) {
-        const QString low = key.toLower();
+    for (const auto &[low, key] : keys) {
         if (!low.startsWith(prefix))
             continue;
         if (low.endsWith(QStringLiteral("_desc")))
@@ -434,17 +445,16 @@ std::pair<Loc, Loc> generateCommodityJournal(const Context &ctx)
         return uid;
     };
     QSet<QString> uuids;
-    for (const auto files = store.indexRglob(bpDir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.indexRglob(bpDir), [&](const QString &, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         forEachElement(doc.root(), [&](Node el) {
             const QString uid = materialUuid(el);
             if (!uid.isEmpty() && uid != nullUuid)
                 uuids.insert(uid);
             return true;
         });
-    }
+    });
 
     QHash<QString, QString> uuidNames;
     if (store.dirExists(carryables) && !uuids.isEmpty()) {
@@ -453,33 +463,36 @@ std::pair<Loc, Loc> generateCommodityJournal(const Context &ctx)
         std::vector<QByteArray> needles;
         for (const QString &u : uuids)
             needles.push_back(u.toUtf8());
-        for (const auto files = store.indexRglob(carryables); const QString &file : files) {
-            QFile f(file);
-            if (!f.open(QIODevice::ReadOnly))
-                continue;
-            const QByteArray content = f.readAll();
-            QStringList matched;
-            for (const QByteArray &n : needles)
-                if (content.contains(n))
-                    matched << QString::fromUtf8(n);
-            if (matched.isEmpty())
-                continue;
-            if (const QRegularExpressionMatch m = stemRe.match(fileStem(file)); m.hasMatch()) {
-                const QString commodity = normalizeCommodityName(m.captured(1));
-                for (const QString &u : std::as_const(matched))
-                    uuidNames.insert(u, commodity);
-            }
-        }
+        const QStringList files = store.indexRglob(carryables);
+        forEachInOrder(
+            std::size_t(files.size()),
+            [&](std::size_t i) {
+                const QByteArray content = store.read(files[qsizetype(i)]);
+                QStringList matched;
+                for (const QByteArray &n : needles)
+                    if (content.contains(n))
+                        matched << QString::fromUtf8(n);
+                return matched;
+            },
+            [&](std::size_t i, const QStringList &matched) {
+                if (matched.isEmpty())
+                    return;
+                if (const QRegularExpressionMatch m = stemRe.match(fileStem(files[qsizetype(i)]));
+                    m.hasMatch()) {
+                    const QString commodity = normalizeCommodityName(m.captured(1));
+                    for (const QString &u : matched)
+                        uuidNames.insert(u, commodity);
+                }
+            });
     }
 
     OrderedMap<std::vector<std::pair<QString, QString>>> commodityItems;
     QStringList bpFiles = store.indexRglob(bpDir);
     std::stable_sort(bpFiles.begin(), bpFiles.end(), pathLess);
     const QString bpRoot = store.absolute(bpDir) + u'/';
-    for (const QString &file : std::as_const(bpFiles)) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(bpFiles, [&](const QString &file, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const QString rel = file.mid(bpRoot.size());
         const qsizetype slash = rel.lastIndexOf(u'/');
         const QString category = slash < 0 ? QStringLiteral(".") : rel.first(slash);
@@ -503,10 +516,11 @@ std::pair<Loc, Loc> generateCommodityJournal(const Context &ctx)
         });
         for (const QString &mat : materials)
             commodityItems[mat].emplace_back(category, itemName);
-    }
+    });
 
     const QHash<QString, QStringList> mineralLocations =
         parseCompendiumLocations(loc.value(QStringLiteral("Journal_General_Mining_Compendium_Content")));
+    const CommodityKeys locCommodityKeys = commodityKeys(loc);
 
     Loc out;
     QStringList commodities;
@@ -515,7 +529,7 @@ std::pair<Loc, Loc> generateCommodityJournal(const Context &ctx)
     std::sort(commodities.begin(), commodities.end(), pyLess);
     QStringList skipped;
     for (const QString &commodity : std::as_const(commodities)) {
-        const auto pairs = discoverCommodityLocPairs(commodity, loc);
+        const auto pairs = discoverCommodityLocPairs(commodity, locCommodityKeys);
         if (pairs.empty()) {
             skipped << commodity;
             continue;
@@ -580,7 +594,7 @@ std::pair<Loc, Loc> generateCommodityJournal(const Context &ctx)
             if (condensed.isEmpty())
                 continue;
             QSet<QString> keys = {internal.toLower()};
-            for (const auto &[nameKey, descKey] : discoverCommodityLocPairs(internal, loc)) {
+            for (const auto &[nameKey, descKey] : discoverCommodityLocPairs(internal, locCommodityKeys)) {
                 const QString display = py::strip(loc.value(nameKey)).toLower();
                 if (display.isEmpty())
                     continue;

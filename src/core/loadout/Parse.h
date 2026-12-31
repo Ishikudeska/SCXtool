@@ -49,7 +49,7 @@ Port portFromItemDef(Node def, const missions::LocText &loc);
 class RefIndex
 {
 public:
-    void add(const QStringList &files);
+    void add(const enh::RecordStore &store, const QStringList &files);
     QString file(const QString &guid) const { return files_.value(guid); }
 
 private:
@@ -64,6 +64,7 @@ public:
     std::pair<QString, QString> operator()(const QString &guid);
 
 private:
+    const enh::RecordStore &store_;
     const missions::LocText &loc_;
     RefIndex files_;
     QHash<QString, std::pair<QString, QString>> cache_;

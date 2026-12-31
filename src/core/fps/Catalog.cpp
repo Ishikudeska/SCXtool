@@ -4,8 +4,8 @@
 #include "core/enhancements/RecordStore.h"
 #include "core/loadout/Parse.h"
 #include "core/missions/Places.h"
+#include "core/util/OrderedParallel.h"
 
-#include <QFile>
 #include <QRegularExpression>
 #include <QSet>
 
@@ -158,14 +158,14 @@ private:
 Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
     : store_(store), loc_(*sources.loc), manufacturer_(store, loc_)
 {
-    containers_.add(store.rglob(QStringLiteral("inventorycontainers/armor")));
+    containers_.add(store, store.rglob(QStringLiteral("inventorycontainers/armor")));
 }
 
 void Builder::addBody()
 {
     Body &body = catalog_.body;
     for (const QString &file : store_.rglob(QStringLiteral("damage"))) {
-        const XmlDoc doc = XmlDoc::load(file);
+        const XmlDoc doc = store_.load(file);
         if (!doc || !enh::tag(doc.root()).starts_with("DamageResistanceMacro."))
             continue;
         const Node root = doc.root();
@@ -175,14 +175,14 @@ void Builder::addBody()
         body.resistances.insert(name.toLower(), resistance);
     }
     for (const QString &file : store_.rglob(QStringLiteral("actorhealthcomponent/bodymapping/bodypart"))) {
-        const XmlDoc doc = XmlDoc::load(file);
+        const XmlDoc doc = store_.load(file);
         if (doc)
             bodyParts_.insert(qs(getOr(doc.root(), "__ref")),
                               bodyPartKey(qs(getOr(doc.root(), "partHealthStat"))));
     }
     QHash<QString, std::pair<double, double>> multipliers;
     for (const QString &file : store_.rglob(QStringLiteral("actorhealthcomponent/healthconfig"))) {
-        const XmlDoc doc = XmlDoc::load(file);
+        const XmlDoc doc = store_.load(file);
         if (!doc || enh::recordClassName(doc.root(), enh::fileStem(file))
                             .compare(u"HealthConfig_Player", Qt::CaseInsensitive) != 0)
             continue;
@@ -195,7 +195,7 @@ void Builder::addBody()
         }
     }
     for (const QString &file : store_.rglob(QStringLiteral("actorstatuscomponent"))) {
-        const XmlDoc doc = XmlDoc::load(file);
+        const XmlDoc doc = store_.load(file);
         if (!doc || enh::recordClassName(doc.root(), enh::fileStem(file))
                             .compare(u"PlayerStatus", Qt::CaseInsensitive) != 0)
             continue;
@@ -228,7 +228,7 @@ void Builder::addBody()
 void Builder::addAmmo()
 {
     for (const QString &file : store_.rglob(QStringLiteral("ammoparams/fps"))) {
-        const XmlDoc doc = XmlDoc::load(file);
+        const XmlDoc doc = store_.load(file);
         if (!doc)
             continue;
         const Node root = doc.root();
@@ -441,35 +441,40 @@ double Builder::storage(Node root)
     const QString file = containers_.file(qs(getOr(inv, "containerParams")));
     if (file.isEmpty())
         return 0;
-    const XmlDoc doc = XmlDoc::load(file);
+    const XmlDoc doc = store_.load(file);
     return doc ? microScu(findDescendant(doc.root(), "capacity")) : 0;
 }
 
 void Builder::addItems(const std::atomic<bool> *cancel)
 {
-    static const QRegularExpression attachType(
-        QStringLiteral("<AttachDef [^>]*?\\bType=\"([A-Za-z_]+)\"[^>]*?\\bSubType=\"([A-Za-z_]*)\""));
     QStringList files;
     for (const char *dir : kItemDirs)
         files += store_.rglob(QLatin1StringView(dir));
-    for (const QString &file : std::as_const(files)) {
-        if (cancel && cancel->load())
-            return;
-        if (file.contains(u"/fps_weapons/dev/", Qt::CaseInsensitive))
-            continue;
-        QFile f(file);
-        if (!f.open(QIODevice::ReadOnly))
-            continue;
-        const QByteArray bytes = f.readAll();
-        const QRegularExpressionMatch m = attachType.match(QString::fromUtf8(bytes.left(65536)));
-        if (!m.hasMatch() || !wantedTypes().contains(m.captured(1)))
-            continue;
-        if (m.captured(1) == u"Light" && m.captured(2) != u"Weapon")
-            continue;
-        const XmlDoc doc = XmlDoc::parse(std::string_view(bytes.constData(), std::size_t(bytes.size())));
-        if (doc)
-            addItem(file, doc.root());
-    }
+    core::forEachInOrder(
+        std::size_t(files.size()),
+        [&](std::size_t i) -> XmlDoc {
+            thread_local const QRegularExpression attachType(
+                QStringLiteral("<AttachDef [^>]*?\\bType=\"([A-Za-z_]+)\"[^>]*?\\bSubType=\"([A-Za-z_]*)\""));
+            const QString &file = files[qsizetype(i)];
+            if (file.contains(u"/fps_weapons/dev/", Qt::CaseInsensitive))
+                return {};
+            const QByteArray bytes = store_.read(file);
+            const QRegularExpressionMatch m = attachType.match(QString::fromUtf8(bytes.left(65536)));
+            if (!m.hasMatch() || !wantedTypes().contains(m.captured(1)))
+                return {};
+            if (m.captured(1) == u"Light" && m.captured(2) != u"Weapon")
+                return {};
+            return XmlDoc::parse(std::string_view(bytes.constData(), std::size_t(bytes.size())));
+        },
+        [&](std::size_t i, const XmlDoc &doc) {
+            if (cancel && cancel->load())
+                return false;
+            if (doc)
+                addItem(files[qsizetype(i)], doc.root());
+            return true;
+        });
+    if (cancel && cancel->load())
+        return;
     for (std::size_t i = 0; i < catalog_.items.size(); ++i) {
         const Item &item = catalog_.items[i];
         catalog_.byId.insert(item.id.toLower(), int(i));

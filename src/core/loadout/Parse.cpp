@@ -2,7 +2,6 @@
 
 #include "core/enhancements/Common.h"
 
-#include <QFile>
 #include <QRegularExpression>
 
 #include <algorithm>
@@ -149,22 +148,20 @@ Port portFromItemDef(Node def, const missions::LocText &loc)
     return p;
 }
 
-void RefIndex::add(const QStringList &files)
+void RefIndex::add(const enh::RecordStore &store, const QStringList &files)
 {
     static const QRegularExpression ref(QStringLiteral("__ref=\"([0-9a-f-]{36})\""));
     for (const QString &file : files) {
-        QFile f(file);
-        if (!f.open(QIODevice::ReadOnly))
-            continue;
-        const QString head = QString::fromUtf8(f.read(4096));
+        const QString head = QString::fromUtf8(store.read(file).left(4096));
         if (const QRegularExpressionMatch m = ref.match(head); m.hasMatch())
             files_.insert(m.captured(1), file);
     }
 }
 
-Manufacturers::Manufacturers(const enh::RecordStore &store, const missions::LocText &loc) : loc_(loc)
+Manufacturers::Manufacturers(const enh::RecordStore &store, const missions::LocText &loc)
+    : store_(store), loc_(loc)
 {
-    files_.add(store.rglob(QStringLiteral("scitemmanufacturer")));
+    files_.add(store, store.rglob(QStringLiteral("scitemmanufacturer")));
 }
 
 std::pair<QString, QString> Manufacturers::operator()(const QString &guid)
@@ -175,7 +172,7 @@ std::pair<QString, QString> Manufacturers::operator()(const QString &guid)
         return *it;
     std::pair<QString, QString> m;
     if (const QString file = files_.file(guid); !file.isEmpty())
-        if (const enh::XmlDoc doc = enh::XmlDoc::load(file)) {
+        if (const enh::XmlDoc doc = store_.load(file)) {
             const Node root = doc.root();
             m.second = qs(getOr(root, "Code"));
             m.first = loc_(qs(getOr(find(root, "Localization"), "Name")));

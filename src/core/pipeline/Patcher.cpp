@@ -104,6 +104,43 @@ EditOutcome applyEdit(pugi::xml_node root, const QJsonObject &edit)
     return EditOutcome::NoMatch;
 }
 
+// Applies the edits to the XML, writing it again into out if any of them changed it. nullopt if the
+// XML is not well-formed.
+std::optional<bool> patchXml(std::string_view xml, const QJsonArray &edits, PatchReport &report, bool indent,
+                             std::string &out)
+{
+    pugi::xml_document doc;
+    if (!doc.load_buffer(xml.data(), xml.size()))
+        return std::nullopt;
+
+    bool changed = false;
+    for (const QJsonValue &edit : edits) {
+        switch (applyEdit(doc.document_element(), edit.toObject())) {
+        case EditOutcome::Applied:
+            ++report.editsApplied;
+            changed = true;
+            break;
+        case EditOutcome::AlreadyApplied:
+            ++report.editsAlreadyApplied;
+            break;
+        case EditOutcome::Mismatch:
+            ++report.editsMismatched;
+            break;
+        case EditOutcome::NoMatch:
+            ++report.editsUnmatched;
+            break;
+        }
+    }
+    if (!changed)
+        return false;
+
+    engine::xml::XmlTree tree;
+    const auto root = tree.copyFrom(doc.document_element());
+    out.clear();
+    engine::xml::writeDotNet(tree, root, out, indent);
+    return true;
+}
+
 }
 
 QString PatchReport::summary() const
@@ -143,50 +180,80 @@ PatchReport applyPatches(const QString &patchRoot, const QString &recordsRoot)
             report.errors << QStringLiteral("patch target missing: %1").arg(target);
             continue;
         }
-        std::vector<std::uint8_t> bytes(static_cast<std::size_t>(file->size()));
-        if (!file->readAt(0, bytes)) {
+        std::string bytes(static_cast<std::size_t>(file->size()), '\0');
+        if (!file->readAt(0, std::span(reinterpret_cast<std::uint8_t *>(bytes.data()), bytes.size()))) {
             report.errors << QStringLiteral("cannot read %1").arg(target);
             continue;
         }
         file = engine::io::RandomAccessFile();
 
-        pugi::xml_document doc;
-        if (!doc.load_buffer(bytes.data(), bytes.size())) {
+        std::string out;
+        const auto changed = patchXml(bytes, edits, report, true, out);
+        if (!changed) {
             report.errors << QStringLiteral("%1 is not well-formed XML").arg(target);
             continue;
         }
-
-        bool changed = false;
-        for (const QJsonValue &edit : edits) {
-            switch (applyEdit(doc.document_element(), edit.toObject())) {
-            case EditOutcome::Applied:
-                ++report.editsApplied;
-                changed = true;
-                break;
-            case EditOutcome::AlreadyApplied:
-                ++report.editsAlreadyApplied;
-                break;
-            case EditOutcome::Mismatch:
-                ++report.editsMismatched;
-                break;
-            case EditOutcome::NoMatch:
-                ++report.editsUnmatched;
-                break;
-            }
-        }
-        if (!changed)
+        if (!*changed)
             continue;
-
-        engine::xml::XmlTree tree;
-        const auto root = tree.copyFrom(doc.document_element());
-        std::string out;
-        engine::xml::writeDotNet(tree, root, out);
         if (auto ok = engine::io::writeFile(targetPath, out); !ok) {
             report.errors << QString::fromStdString(ok.error().message);
             continue;
         }
         ++report.filesRewritten;
     }
+    return report;
+}
+
+RecordPatches RecordPatches::load(const QString &patchRoot)
+{
+    RecordPatches patches;
+    for (const auto files = patchFiles(patchRoot); const QString &patchFile : files) {
+        ++patches.report_.patchesSeen;
+        const QString name = QFileInfo(patchFile).fileName();
+        QString error;
+        const auto patch = readJson(patchFile, &error);
+        if (!patch) {
+            patches.report_.errors << error;
+            continue;
+        }
+        const QString target = patch->value(QStringLiteral("target")).toString();
+        const QJsonArray edits = patch->value(QStringLiteral("edits")).toArray();
+        if (target.isEmpty() || edits.isEmpty()) {
+            patches.report_.errors << QStringLiteral("%1 has no target or edits").arg(name);
+            continue;
+        }
+        patches.byTarget_[target.toLower()] << int(patches.patches_.size());
+        patches.patches_ << Patch{name, target, edits};
+    }
+    return patches;
+}
+
+void RecordPatches::apply(const QString &relativePath, std::string &xml, bool indent)
+{
+    const auto it = byTarget_.constFind(relativePath.toLower());
+    if (it == byTarget_.cend())
+        return;
+    std::lock_guard lock(*mutex_);
+    applied_.insert(it.key());
+    for (const int i : *it) {
+        std::string out;
+        const auto changed = patchXml(xml, patches_[i].edits, report_, indent, out);
+        if (!changed) {
+            report_.errors << QStringLiteral("%1 is not well-formed XML").arg(patches_[i].target);
+        } else if (*changed) {
+            xml = std::move(out);
+            ++report_.filesRewritten;
+        }
+    }
+}
+
+PatchReport RecordPatches::report() const
+{
+    std::lock_guard lock(*mutex_);
+    PatchReport report = report_;
+    for (const Patch &p : patches_)
+        if (!applied_.contains(p.target.toLower()))
+            report.errors << QStringLiteral("patch target missing: %1").arg(p.target);
     return report;
 }
 

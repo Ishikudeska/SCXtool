@@ -47,6 +47,8 @@ engine::Result<DataForgeExtraction> extractDataForge(const engine::p4k::Archive 
                                                      const std::atomic<bool> *cancel = nullptr);
 
 QString dataForgeRecordsDir(const QString &cacheDir);
+// Whether the cache holds records, packed (current) or as files (older caches).
+bool dataForgeRecordsExist(const QString &cacheDir);
 QString dataForgeTagTablePath(const QString &cacheDir);
 engine::Result<std::size_t> writeTagTable(const engine::forge::DataForge &forge, const QString &path);
 QString dataForgeVehiclesDir(const QString &cacheDir);

@@ -83,6 +83,9 @@ add_library(sccore STATIC
     util/Progress.cpp
     util/OneDrive.h
     util/OneDrive.cpp
+    util/Discard.h
+    util/Discard.cpp
+    util/OrderedParallel.h
 
     enhancements/Xml.h
     enhancements/Xml.cpp

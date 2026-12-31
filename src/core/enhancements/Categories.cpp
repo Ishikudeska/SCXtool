@@ -34,15 +34,14 @@ Loc scanEntityDir(const RecordStore &store, const QString &relDir, const Enhance
     Loc out;
     int matched = 0, missed = 0, skipped = 0, discovered = 0;
     const auto keyFn = options.locKeyFn ? options.locKeyFn : locKey;
-    for (const auto files = store.indexRglob(relDir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.indexRglob(relDir), [&](const QString &file, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const Node root = doc.root();
         const QString key = keyFn(root);
         if (key.isEmpty()) {
             ++skipped;
-            continue;
+            return;
         }
         const QString *stock = loc.find(key);
         const bool isDiscovered = stock == nullptr;
@@ -54,7 +53,7 @@ Loc scanEntityDir(const RecordStore &store, const QString &relDir, const Enhance
             block = fn(root);
         } catch (const PyError &e) {
             qCWarning(lcEnh) << "Enhancements failed for" << QFileInfo(file).fileName() << e.what();
-            continue;
+            return;
         }
         if (!block.isEmpty()) {
             out.insert(key, appendEnhancements(base, block, options.separator, options.prepend));
@@ -70,24 +69,24 @@ Loc scanEntityDir(const RecordStore &store, const QString &relDir, const Enhance
         if (options.generateNameTags && !loc.isEmpty()) {
             const QString nameKey = locNameKey(root);
             if (nameKey.isEmpty())
-                continue;
+                return;
             const QString *nameStock = loc.find(nameKey);
             const QString name = nameStock ? *nameStock : humanizeKey(fileStem(file));
             if (name.isEmpty())
-                continue;
+                return;
             QString source = options.tagLoc ? options.tagLoc->value(key) : QString();
             if (source.isEmpty())
                 source = base;
             const QString tag =
                 options.nameTagger ? options.nameTagger(source, root) : componentNameTag(source, root);
             if (tag.isEmpty())
-                continue;
+                return;
             out.insert(nameKey, tags::joinTag(name, tag, options.nameTagPlacement));
             const QString shortKey = nameKey + QStringLiteral("_short");
             if (const QString shortValue = loc.value(shortKey); !shortValue.isEmpty())
                 out.insert(shortKey, tags::joinTag(shortValue, tag, options.nameTagPlacement));
         }
-    }
+    });
     qCInfo(lcEnh).noquote() << QStringLiteral(
                                    "%1: %2 matched, %3 discovered, %4 no enhancements, %5 no loc key")
                                    .arg(relDir.section(u'/', -1))
@@ -305,25 +304,24 @@ Loc generateShips(const Context &ctx)
     });
     Loc out;
     int matched = 0, missed = 0, skipped = 0, discovered = 0;
-    for (const QString &file : std::as_const(files)) {
+    ctx.store->forEachDoc(files, [&](const QString &file, const XmlDoc &doc) {
         const QString stem = fileStem(file).toLower();
         if (stem.contains(u"_pu_ai_") || stem.contains(u"_ai_template") || stem.contains(u"_unmanned_")) {
             ++skipped;
-            continue;
+            return;
         }
-        const XmlDoc doc = XmlDoc::load(file);
         if (!doc)
-            continue;
+            return;
         const Node root = doc.root();
         const Node vpc = findDescendant(root, "VehicleComponentParams");
         if (!vpc) {
             ++skipped;
-            continue;
+            return;
         }
         const std::string_view descAttr = getOr(vpc, "vehicleDescription");
         if (!descAttr.starts_with('@') || isSentinelLocRef(descAttr)) {
             ++skipped;
-            continue;
+            return;
         }
         QString key = qs(descAttr);
         while (key.startsWith(u'@'))
@@ -340,7 +338,7 @@ Loc generateShips(const Context &ctx)
             block = enhancementsShip(root, controller, ctx.loc, &ctx.armor);
         } catch (const PyError &e) {
             qCWarning(lcEnh) << "Ship enhancements failed for" << QFileInfo(file).fileName() << e.what();
-            continue;
+            return;
         }
         if (!block.isEmpty()) {
             if (!out.contains(key)) {
@@ -354,7 +352,7 @@ Loc generateShips(const Context &ctx)
         } else {
             ++missed;
         }
-    }
+    });
     qCInfo(lcEnh) << "Spaceships:" << matched << "matched," << discovered << "discovered," << missed
                   << "no enhancements/key," << skipped << "skipped (AI/templates)";
     return out;

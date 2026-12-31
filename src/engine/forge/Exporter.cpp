@@ -2,12 +2,68 @@
 
 #include "engine/Parallel.h"
 #include "engine/io/FileSystem.h"
+#include "engine/pack/Pack.h"
 #include "engine/xml/DotNetXmlWriter.h"
 
 #include <mutex>
 #include <unordered_set>
 
 namespace engine::forge {
+
+namespace {
+
+using WriteRecord = std::function<Result<void>(std::uint32_t index, const std::string &xml)>;
+
+Result<ExportStats> exportWith(const DataForge &forge, const ExportOptions &options, const WriteRecord &write)
+{
+    const std::vector<std::uint32_t> records = selectRecords(forge, options.include);
+
+    ExportStats stats;
+    std::mutex mutex;
+    std::atomic<std::size_t> written{0};
+    std::atomic<std::size_t> skipped{0};
+    std::atomic<std::uint64_t> bytes{0};
+
+    parallelFor(
+        records.size(), options.threads,
+        [&] {
+            return [&, builder = RecordBuilder(forge, options.build), tree = xml::XmlTree(),
+                    out = std::string()](std::size_t i) mutable {
+                const std::uint32_t index = records[i];
+                std::string failure;
+                try {
+                    if (!writeRecordXml(builder, tree, index, out, options.indent)) {
+                        skipped.fetch_add(1, std::memory_order_relaxed);
+                    } else {
+                        if (options.rewrite)
+                            options.rewrite(forge.recordFileName(index), out);
+                        if (auto ok = write(index, out); !ok) {
+                            failure = ok.error().message;
+                        } else {
+                            written.fetch_add(1, std::memory_order_relaxed);
+                            bytes.fetch_add(out.size(), std::memory_order_relaxed);
+                        }
+                    }
+                } catch (const std::exception &e) {
+                    failure = std::string(forge.recordFileName(index)) + ": " + e.what();
+                }
+                if (!failure.empty()) {
+                    std::lock_guard lock(mutex);
+                    stats.failures.push_back(std::move(failure));
+                }
+            };
+        },
+        options.progress, options.cancel);
+
+    if (options.cancel && options.cancel->load())
+        return fail(Errc::Cancelled, "cancelled");
+    stats.written = written.load();
+    stats.skipped = skipped.load();
+    stats.bytes = bytes.load();
+    return stats;
+}
+
+}
 
 std::vector<std::uint32_t> selectRecords(const DataForge &forge,
                                          const std::function<bool(std::string_view)> &include)
@@ -32,16 +88,9 @@ std::filesystem::path recordOutputPath(const std::filesystem::path &outRoot, std
 Result<ExportStats> exportRecords(const DataForge &forge, const std::filesystem::path &outRoot,
                                   const ExportOptions &options)
 {
-    const std::vector<std::uint32_t> records = selectRecords(forge, options.include);
-
-    ExportStats stats;
     std::mutex mutex;
     std::unordered_set<std::filesystem::path::string_type> createdDirs;
-    std::atomic<std::size_t> written{0};
-    std::atomic<std::size_t> skipped{0};
-    std::atomic<std::uint64_t> bytes{0};
-
-    auto writeOne = [&](std::uint32_t index, const std::string &xml) -> Result<void> {
+    return exportWith(forge, options, [&](std::uint32_t index, const std::string &xml) -> Result<void> {
         const std::filesystem::path path = recordOutputPath(outRoot, forge.recordFileName(index));
         const std::filesystem::path dir = path.parent_path();
         bool needDir = false;
@@ -56,40 +105,32 @@ Result<ExportStats> exportRecords(const DataForge &forge, const std::filesystem:
             createdDirs.insert(dir.native());
         }
         return io::writeFile(path, xml, false);
-    };
+    });
+}
 
-    parallelFor(
-        records.size(), options.threads,
-        [&] {
-            return [&, builder = RecordBuilder(forge, options.build), tree = xml::XmlTree(),
-                    out = std::string()](std::size_t i) mutable {
-                const std::uint32_t index = records[i];
-                std::string failure;
-                try {
-                    if (!writeRecordXml(builder, tree, index, out)) {
-                        skipped.fetch_add(1, std::memory_order_relaxed);
-                    } else if (auto ok = writeOne(index, out); !ok) {
-                        failure = ok.error().message;
-                    } else {
-                        written.fetch_add(1, std::memory_order_relaxed);
-                        bytes.fetch_add(out.size(), std::memory_order_relaxed);
-                    }
-                } catch (const std::exception &e) {
-                    failure = std::string(forge.recordFileName(index)) + ": " + e.what();
-                }
-                if (!failure.empty()) {
-                    std::lock_guard lock(mutex);
-                    stats.failures.push_back(std::move(failure));
-                }
-            };
-        },
-        options.progress, options.cancel);
-
-    if (options.cancel && options.cancel->load())
-        return fail(Errc::Cancelled, "cancelled");
-    stats.written = written.load();
-    stats.skipped = skipped.load();
-    stats.bytes = bytes.load();
+Result<ExportStats> exportRecordsToPack(const DataForge &forge, const std::filesystem::path &packPath,
+                                        const ExportOptions &options, std::string_view namePrefix)
+{
+    if (auto ok = io::createDirectories(packPath.parent_path()); !ok)
+        return std::unexpected(ok.error());
+    auto pack = pack::PackWriter::create(packPath);
+    if (!pack)
+        return std::unexpected(pack.error());
+    std::mutex mutex;
+    auto stats = exportWith(forge, options, [&](std::uint32_t index, const std::string &xml) -> Result<void> {
+        std::string_view path = forge.recordFileName(index);
+        if (path.starts_with(namePrefix))
+            path.remove_prefix(namePrefix.size());
+        std::string name;
+        xml::appendLatin1AsUtf8(name, path);
+        std::lock_guard lock(mutex);
+        return pack->add(name, xml);
+    });
+    if (!stats)
+        return stats;
+    if (stats->failures.empty())
+        if (auto ok = pack->finish(); !ok)
+            return std::unexpected(ok.error());
     return stats;
 }
 

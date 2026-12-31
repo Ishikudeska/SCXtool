@@ -150,13 +150,12 @@ BlueprintPools buildBlueprintPoolLookup(const RecordStore &store, const QHash<QS
         QString fallback;
     };
     QHash<QString, Blueprint> byRef;
-    for (const auto files = store.rglob(bpDir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.rglob(bpDir), [&](const QString &file, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const QString ref = qs(getOr(doc.root(), "__ref"));
         if (ref.isEmpty())
-            continue;
+            return;
         QString entityClass;
         forEachElement(doc.root(), [&](Node el) {
             if (polyType(el) != "CraftingProcess_Creation")
@@ -171,15 +170,14 @@ BlueprintPools buildBlueprintPoolLookup(const RecordStore &store, const QHash<QS
                 break;
             }
         byRef.insert(ref, {entityClass, stem.toLower(), nameFromBlueprintFilename(file)});
-    }
+    });
 
-    for (const auto files = store.rglob(poolDir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.rglob(poolDir), [&](const QString &file, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const QString poolId = qs(getOr(doc.root(), "__ref"));
         if (poolId.isEmpty())
-            continue;
+            return;
         QStringList names;
         for (const Node reward : iter(doc.root(), "BlueprintReward")) {
             const QString bpRef = qs(getOr(reward, "blueprintRecord"));
@@ -203,7 +201,7 @@ BlueprintPools buildBlueprintPoolLookup(const RecordStore &store, const QHash<QS
                 names << name;
         }
         if (names.isEmpty())
-            continue;
+            return;
         std::sort(names.begin(), names.end(),
                   [](const QString &a, const QString &b) { return py::less(a, b); });
         out.items.insert(poolId, names);
@@ -214,7 +212,7 @@ BlueprintPools buildBlueprintPoolLookup(const RecordStore &store, const QHash<QS
                 break;
             }
         out.names.insert(poolId, stem);
-    }
+    });
     return out;
 }
 
@@ -405,13 +403,12 @@ QHash<QString, TemplateKeys> buildTemplateLookup(const RecordStore &store)
     const QString dir = QStringLiteral("contracts/contracttemplates");
     if (!store.dirExists(dir))
         return lookup;
-    for (const auto files = store.indexRglob(dir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.indexRglob(dir), [&](const QString &, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const QString ref = qs(getOr(doc.root(), "__ref"));
         if (ref.isEmpty())
-            continue;
+            return;
         QString title, desc;
         for (const Node lid : findAll(doc.root(), ".//LocID")) {
             const QString val = qs(getOr(lid, "value"));
@@ -428,7 +425,7 @@ QHash<QString, TemplateKeys> buildTemplateLookup(const RecordStore &store)
         }
         if (!title.isEmpty())
             lookup.insert(ref, {title, desc});
-    }
+    });
     return lookup;
 }
 
@@ -478,10 +475,9 @@ RsTags buildBattagliaRsTags(const RecordStore &store, const QHash<QString, Templ
     const QString dir = QStringLiteral("contracts/contractgenerator");
     if (!store.dirExists(dir))
         return out;
-    for (const auto files = store.indexRglob(dir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.indexRglob(dir), [&](const QString &, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         for (const Node contract : allContracts(doc.root())) {
             if (!find(contract, ".//ContractStringParam[@param='Title']"))
                 continue;
@@ -510,7 +506,7 @@ RsTags buildBattagliaRsTags(const RecordStore &store, const QHash<QString, Templ
                                         [](const QString &o) { return !rsValueSteps(o).empty(); }))
                 out.descOres.insert(descKey, ores);
         }
-    }
+    });
     return out;
 }
 
@@ -603,10 +599,9 @@ ContractScan scanContractGenerators(const Context &ctx, const BlueprintPools &po
     const QString nullUuid = qs(kNullUuid);
 
     try {
-        for (const auto files = ctx.store->indexRglob(dir); const QString &file : files) {
-            const XmlDoc doc = XmlDoc::load(file);
+        ctx.store->forEachDoc(ctx.store->indexRglob(dir), [&](const QString &, const XmlDoc &doc) {
             if (!doc)
-                continue;
+                return;
             for (const auto &[handlerPath, contractPath] :
                  {std::pair{".//ContractGeneratorHandler_Career", ".//CareerContract"},
                   {".//ContractGeneratorHandler_List", ".//Contract"}}) {
@@ -776,7 +771,7 @@ ContractScan scanContractGenerators(const Context &ctx, const BlueprintPools &po
                     }
                 }
             }
-        }
+        });
     } catch (const PyError &e) {
         qCWarning(lcEnh) << "Error scanning contract generators:" << e.what();
     }
@@ -826,13 +821,12 @@ Loc generateMissions(const Context &ctx)
     QSet<QString> spawnAmbiguous;
     {
         QHash<QString, QSet<QString>> signatures;
-        for (const QString &file : puFiles) {
-            const XmlDoc doc = XmlDoc::load(file);
+        store.forEachDoc(puFiles, [&](const QString &, const XmlDoc &doc) {
             if (!doc)
-                continue;
+                return;
             const QString dk = missionLocKey(doc.root());
             if (dk.isEmpty())
-                continue;
+                return;
             try {
                 const QMap<QString, qint64> host = extractSpawnCounts(doc.root())[Spawn::Hostile];
                 QStringList sig;
@@ -841,7 +835,7 @@ Loc generateMissions(const Context &ctx)
                 signatures[dk].insert(sig.join(QChar(0x1E)));
             } catch (const PyError &) {
             }
-        }
+        });
         for (auto it = signatures.cbegin(); it != signatures.cend(); ++it)
             if (it->size() > 1)
                 spawnAmbiguous.insert(it.key());
@@ -875,23 +869,22 @@ Loc generateMissions(const Context &ctx)
 
     QHash<QString, QSet<QString>> puTitleToDescs;
     QSet<QString> puCargoDeliveryDescs;
-    for (const QString &file : puFiles) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(puFiles, [&](const QString &file, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const std::string_view titleAttr = getOr(doc.root(), "title");
         const std::string_view descAttr = getOr(doc.root(), "description");
         if (!titleAttr.starts_with('@') || !descAttr.starts_with('@'))
-            continue;
+            return;
         if (isSentinelLocRef(titleAttr) || isSentinelLocRef(descAttr))
-            continue;
+            return;
         const QString descKey = qs(lstripAt(descAttr));
         puTitleToDescs[qs(lstripAt(titleAttr))].insert(descKey);
         const QStringList parts = file.mid(store.recordsDir().size()).split(u'/', Qt::SkipEmptyParts);
         const qsizetype i = parts.indexOf(QStringLiteral("pu_missions"));
         if (i >= 0 && i + 1 < parts.size() && (parts[i + 1] == u"cargo" || parts[i + 1] == u"delivery"))
             puCargoDeliveryDescs.insert(descKey);
-    }
+    });
 
     const auto sortedDescs = [](const QSet<QString> &set) {
         QStringList list(set.cbegin(), set.cend());
@@ -1201,20 +1194,19 @@ Loc generateMissions(const Context &ctx)
     }
 
     OrderedMap<std::vector<qint64>> puTitleXps;
-    for (const QString &file : puFiles) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(puFiles, [&](const QString &, const XmlDoc &doc) {
         if (!doc)
-            continue;
+            return;
         const std::string_view titleAttr = getOr(doc.root(), "title");
         const std::string_view descAttr = getOr(doc.root(), "description");
         if (!titleAttr.starts_with('@') || !descAttr.starts_with('@'))
-            continue;
+            return;
         if (isSentinelLocRef(titleAttr) || isSentinelLocRef(descAttr))
-            continue;
+            return;
         const qint64 xp = extractMissionXp(doc.root(), ctx.reputation);
         if (xp > 0)
             puTitleXps[qs(lstripAt(titleAttr))].push_back(xp);
-    }
+    });
 
     static const QRegularExpression xpTag = py::re(
         QStringLiteral("<EM4>\\[\\d[\\d,]*(?:[–\\-]\\d[\\d,]*)?\\s*\\w+(?:\\s*\\([^)]*\\))?\\]</EM4>"));

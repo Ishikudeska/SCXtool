@@ -254,7 +254,7 @@ void LoadoutController::build()
     const QString cache = app().dataForgeDir();
     const QString records = dataForgeRecordsDir(cache);
     builtKey_ = sourceKey();
-    if (!QFileInfo(records).isDir()) {
+    if (!dataForgeRecordsExist(app().dataForgeDir())) {
         catalog_.reset();
         ships_.clear();
         selectShip(nullptr);

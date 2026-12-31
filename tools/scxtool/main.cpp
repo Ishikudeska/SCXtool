@@ -535,8 +535,10 @@ int cmdForgeCompare(int argc, char **argv)
     std::vector<std::string> mismatches, noRecord, notWritten;
     std::atomic<std::size_t> next{0}, matched{0};
     const auto start = Clock::now();
+    forge::BuildOptions unforge;
+    unforge.collapseSharedAbove = SIZE_MAX;
     auto worker = [&] {
-        forge::RecordBuilder builder(*df);
+        forge::RecordBuilder builder(*df, unforge);
         xml::XmlTree tree;
         std::string actual;
         for (std::size_t i; (i = next.fetch_add(1)) < cached.size();) {
@@ -577,7 +579,7 @@ int cmdForgeCompare(int argc, char **argv)
     for (const auto index : df->fileRecords()) {
         const auto path = df->recordFileName(index);
         if (underAny(path, prefixes) && !std::binary_search(sortedCached.begin(), sortedCached.end(), path)) {
-            forge::RecordBuilder builder(*df);
+            forge::RecordBuilder builder(*df, unforge);
             xml::XmlTree tree;
             std::string out;
             if (forge::writeRecordXml(builder, tree, index, out))

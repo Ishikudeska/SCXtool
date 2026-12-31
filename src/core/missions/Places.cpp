@@ -184,13 +184,12 @@ PlaceIndex PlaceIndex::build(const enh::RecordStore &store, const TagTable &tags
         QStringList strings;
     };
     std::vector<Row> rows;
-    for (const auto files = store.rglob(dir); const QString &file : files) {
-        const XmlDoc doc = XmlDoc::load(file);
+    store.forEachDoc(store.rglob(dir), [&](const QString &file, const XmlDoc &doc) {
         if (!doc || getOr(doc.root(), "__type") != "MissionLocationTemplate")
-            continue;
+            return;
         const Node data = find(doc.root(), "locationData");
         if (!data || getOr(data, "disabled") == "1")
-            continue;
+            return;
         Row row;
         row.place.id = qs(getOr(doc.root(), "__ref"));
         row.stem = enh::fileStem(file).toLower();
@@ -221,7 +220,7 @@ PlaceIndex PlaceIndex::build(const enh::RecordStore &store, const TagTable &tags
         if (row.place.name.isEmpty())
             row.place.name = enh::humanizeKey(enh::lastDotPart(enh::tag(doc.root())));
         rows.push_back(std::move(row));
-    }
+    });
 
     QHash<QString, int> systemRoots;
     for (const Row &row : rows)

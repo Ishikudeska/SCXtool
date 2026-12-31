@@ -1,7 +1,9 @@
 #include "../engine/DcbBuilder.h"
 #include "../engine/P4kBuilder.h"
+#include "core/enhancements/RecordStore.h"
 #include "core/pipeline/Extraction.h"
 #include "core/pipeline/Patcher.h"
+#include "core/util/OrderedParallel.h"
 #include "engine/forge/DotNetFormat.h"
 
 #include <QDir>
@@ -10,6 +12,9 @@
 #include <QFileInfo>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
+
+#include <algorithm>
 
 using namespace core;
 using testing::DataType;
@@ -81,6 +86,23 @@ const QByteArray kKeptXml =
     "  <info name=\"old\" />\r\n"
     "</Holder.Kept>";
 
+const QByteArray kKeptXmlPacked =
+    "<Holder.Kept __type=\"Holder\" __ref=\"08070605-0403-0201-100f-0e0d0c0b0a09\" "
+    "__path=\"libs/foundry/records/entities/scitem/ships/kept.xml\" __team=\"Unknown\">"
+    "<info name=\"old\" />"
+    "</Holder.Kept>";
+
+// Old caches are deleted on a background thread.
+bool waitUntilGone(const QString &dir, const QString &pattern)
+{
+    for (int i = 0; i < 100; ++i) {
+        if (QDir(dir).entryList({pattern}, QDir::AllEntries | QDir::NoDotAndDotDot).isEmpty())
+            return true;
+        QThread::msleep(50);
+    }
+    return false;
+}
+
 QString patch(const QString &xpath, const QString &expected, const QString &set)
 {
     return QStringLiteral(R"({"xpath": "%1", "attribute": "name", "expected": "%2", "set": "%3"})")
@@ -133,19 +155,98 @@ private slots:
         QVERIFY(steps.contains(QStringLiteral("progress.converting_dataforge_records")));
 
         const QString records = dataForgeRecordsDir(cache);
-        QCOMPARE(readAll(records + QStringLiteral("/entities/scitem/ships/kept.xml")), kKeptXml);
-        QVERIFY(QFileInfo::exists(records + QStringLiteral("/missionbroker/pu_missions/m.xml")));
-        QVERIFY(!QFileInfo::exists(records + QStringLiteral("/tagdatabase/dropped.xml")));
+        QVERIFY(QFileInfo::exists(enh::RecordStore::packPath(records)));
+        QVERIFY(!QFileInfo::exists(records));
+        auto store = enh::RecordStore::scan(records);
+        QCOMPARE(store->fileCount(), qsizetype(2));
+        QCOMPARE(store->read(store->absolute(QStringLiteral("entities/scitem/ships/kept.xml"))),
+                 kKeptXmlPacked);
+        QVERIFY(store->load(store->absolute(QStringLiteral("missionbroker/pu_missions/m.xml"))));
+        QVERIFY(!store->dirExists(QStringLiteral("tagdatabase")));
+        QVERIFY(dataForgeRecordsExist(cache));
         QVERIFY(dataForgeCacheIsFresh(p4k, cache));
         QVERIFY(!QFileInfo::exists(cache + QStringLiteral("/raw.new")));
         QVERIFY(!QFileInfo::exists(cache + QStringLiteral("/raw.old")));
 
-        writeFile(records + QStringLiteral("/entities/scitem/stale.xml"), "old build");
+        // An open store holds the pack open, and Windows will not move a folder with an open file in it.
+        store.reset();
+        writeFile(cache + QStringLiteral("/raw/stale.txt"), "old build");
         QVERIFY(extractDataForge(*archive, cache, dir.filePath(QStringLiteral("no-patches"))));
-        QVERIFY(!QFileInfo::exists(records + QStringLiteral("/entities/scitem/stale.xml")));
+        QVERIFY(!QFileInfo::exists(cache + QStringLiteral("/raw/stale.txt")));
+        QVERIFY(waitUntilGone(cache, QStringLiteral("raw.discard-*")));
 
         QVERIFY(QDir(cache + QStringLiteral("/raw")).removeRecursively());
+        QVERIFY(!dataForgeRecordsExist(cache));
         QVERIFY(!dataForgeCacheIsFresh(p4k, cache));
+    }
+
+    void replacesAnOlderCacheOfFiles()
+    {
+        QTemporaryDir dir;
+        const QString p4k = buildP4k(dir);
+        auto archive = open(p4k);
+        const QString cache = dir.filePath(QStringLiteral("cache"));
+        const QString records = dataForgeRecordsDir(cache);
+        writeFile(records + QStringLiteral("/entities/scitem/ships/kept.xml"), kKeptXml);
+        writeFile(records + QStringLiteral("/entities/scitem/ships/old.xml"), kKeptXml);
+        QVERIFY(dataForgeRecordsExist(cache));
+        auto store = enh::RecordStore::scan(records);
+        QCOMPARE(store->fileCount(), qsizetype(2));
+        QVERIFY(store->load(store->absolute(QStringLiteral("entities/scitem/ships/kept.xml"))));
+        QCOMPARE(store->read(store->absolute(QStringLiteral("entities/scitem/ships/old.xml"))), kKeptXml);
+
+        QVERIFY(extractDataForge(*archive, cache, dir.filePath(QStringLiteral("no-patches"))));
+        store = enh::RecordStore::scan(records);
+        QCOMPARE(store->fileCount(), qsizetype(2));
+        QCOMPARE(store->glob(QStringLiteral("entities/scitem/ships"), QStringLiteral("*.xml")).size(), 1);
+        QVERIFY(waitUntilGone(cache, QStringLiteral("raw.discard-*")));
+    }
+
+    void patchesAreAppliedWhileExtracting()
+    {
+        QTemporaryDir dir;
+        const QString p4k = buildP4k(dir);
+        auto archive = open(p4k);
+        const QString patches = dir.filePath(QStringLiteral("patches"));
+        writeFile(patches + QStringLiteral("/kept.patch.json"),
+                  QStringLiteral(R"({"target": "entities/scitem/ships/kept.xml", "edits": [%1]})")
+                      .arg(patch(QStringLiteral(".//info"), QStringLiteral("old"), QStringLiteral("new")))
+                      .toUtf8());
+        writeFile(patches + QStringLiteral("/gone.patch.json"),
+                  QStringLiteral(R"({"target": "entities/gone.xml", "edits": [%1]})")
+                      .arg(patch(QStringLiteral(".//info"), QStringLiteral("old"), QStringLiteral("new")))
+                      .toUtf8());
+        const QString cache = dir.filePath(QStringLiteral("cache"));
+        const auto result = extractDataForge(*archive, cache, patches);
+        QVERIFY(result);
+        QCOMPARE(result->patches.patchesSeen, 2);
+        QCOMPARE(result->patches.filesRewritten, 1);
+        QCOMPARE(result->patches.editsApplied, 1);
+        QCOMPARE(result->patches.errors,
+                 QStringList{QStringLiteral("patch target missing: entities/gone.xml")});
+        const auto store = enh::RecordStore::scan(dataForgeRecordsDir(cache));
+        QByteArray expected = kKeptXmlPacked;
+        expected.replace("name=\"old\"", "name=\"new\"");
+        QCOMPARE(store->read(store->absolute(QStringLiteral("entities/scitem/ships/kept.xml"))), expected);
+    }
+
+    void forEachInOrderVisitsInOrder()
+    {
+        std::vector<int> seen;
+        forEachInOrder(
+            1000, [](std::size_t i) { return int(i) * 2; },
+            [&](std::size_t i, int value) {
+                QCOMPARE(value, int(i) * 2);
+                seen.push_back(value);
+            });
+        QCOMPARE(seen.size(), std::size_t(1000));
+        QVERIFY(std::is_sorted(seen.begin(), seen.end()));
+
+        std::size_t visited = 0;
+        forEachInOrder(
+            1000, [](std::size_t i) { return QString::number(i); },
+            [&](std::size_t, const QString &) { return ++visited < 10; });
+        QCOMPARE(visited, std::size_t(10));
     }
 
     void writesTagTable()

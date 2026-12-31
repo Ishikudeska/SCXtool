@@ -5,6 +5,7 @@
 
 #include <cstdint>
 #include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -16,6 +17,11 @@ struct BuildOptions
     int maxReferenceDepth = 1;
     int maxNodes = 10000;
     bool nullArrayErrors = true;
+    // unforge writes a struct instance in full at every pointer to it, which grows combinatorially when
+    // shared instances point at each other. A record that passes this many elements is built again so
+    // that, inside a repeated copy of an instance, instances already written become a stub naming them:
+    // <Struct __pointer="Struct[0012]" />. 0 does that for every record; SIZE_MAX never does.
+    std::size_t collapseSharedAbove = 1'000'000;
 };
 
 class RecordBuilder
@@ -71,8 +77,12 @@ private:
     std::vector<std::pair<std::uint32_t, std::uint32_t>> structStack_;
     std::vector<std::uint32_t> recordStack_;
     std::string scratch_;
+    bool collapse_ = false;
+    std::unordered_map<std::uint64_t, bool> written_;
+    int repeatDepth_ = 0;
 };
 
-bool writeRecordXml(RecordBuilder &builder, xml::XmlTree &tree, std::uint32_t index, std::string &out);
+bool writeRecordXml(RecordBuilder &builder, xml::XmlTree &tree, std::uint32_t index, std::string &out,
+                    bool indent = true);
 
 }

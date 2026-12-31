@@ -78,10 +78,10 @@ bool isNullGuid(const std::uint8_t *g)
     return true;
 }
 
-std::string pointerText(const std::string &structName, std::uint16_t variant)
+std::string pointerText(const std::string &structName, std::uint32_t variant)
 {
-    char hex[8];
-    std::snprintf(hex, sizeof hex, "%04X", variant);
+    char hex[12];
+    std::snprintf(hex, sizeof hex, "%04X", static_cast<unsigned>(variant));
     return structName + "[" + hex + "]";
 }
 
@@ -95,6 +95,10 @@ template <class F> struct ScopeExit
 };
 template <class F> ScopeExit(F) -> ScopeExit<F>;
 
+struct TooLarge
+{
+};
+
 }
 
 RecordBuilder::RecordBuilder(const DataForge &forge, BuildOptions options) : forge_(forge), options_(options)
@@ -102,12 +106,21 @@ RecordBuilder::RecordBuilder(const DataForge &forge, BuildOptions options) : for
 
 NodeId RecordBuilder::build(std::uint32_t index, xml::XmlTree &tree)
 {
-    tree.clear();
-    tree_ = &tree;
-    pos_ = 0;
-    structStack_.clear();
-    recordStack_.clear();
-    return readRecordAtIndex(index);
+    collapse_ = options_.collapseSharedAbove == 0;
+    for (;;) {
+        tree.clear();
+        tree_ = &tree;
+        pos_ = 0;
+        structStack_.clear();
+        recordStack_.clear();
+        written_.clear();
+        repeatDepth_ = 0;
+        try {
+            return readRecordAtIndex(index);
+        } catch (const TooLarge &) {
+            collapse_ = true;
+        }
+    }
 }
 
 const std::uint8_t *RecordBuilder::take(std::size_t n)
@@ -262,7 +275,28 @@ NodeId RecordBuilder::readStructAtIndex(NodeId node, std::uint32_t structIndex, 
                                   " not found in Struct to Data Offset Map",
                               kStructFrame};
     pos_ = *offset;
-    return readStructAs(node, structIndex);
+    if (!collapse_) {
+        if (tree_->nodeCount() > options_.collapseSharedAbove)
+            throw TooLarge{};
+        return readStructAs(node, structIndex);
+    }
+
+    // An instance on the current path was cut above, so one found here has been written out already.
+    const std::uint64_t id = (std::uint64_t(structIndex) << 32) | variant;
+    if (const auto it = written_.find(id); it != written_.end()) {
+        if (!it->second)
+            return kNone;
+        if (repeatDepth_ > 0) {
+            tree_->appendAttribute(node, "__pointer", pointerText(forge_.structName(structIndex), variant));
+            return node;
+        }
+        ++repeatDepth_;
+        ScopeExit leave{[this] { --repeatDepth_; }};
+        return readStructAs(node, structIndex);
+    }
+    const NodeId result = readStructAs(node, structIndex);
+    written_.emplace(id, result != kNone);
+    return result;
 }
 
 NodeId RecordBuilder::readStructAs(NodeId node, std::uint32_t structIndex)
@@ -546,13 +580,14 @@ NodeId RecordBuilder::readArrayValue(std::uint32_t property, std::uint32_t first
     return withValue(newPropertyElement(property), "TBC");
 }
 
-bool writeRecordXml(RecordBuilder &builder, xml::XmlTree &tree, std::uint32_t index, std::string &out)
+bool writeRecordXml(RecordBuilder &builder, xml::XmlTree &tree, std::uint32_t index, std::string &out,
+                    bool indent)
 {
     out.clear();
     const auto root = builder.build(index, tree);
     if (root == xml::XmlTree::kNone)
         return false;
-    xml::writeDotNet(tree, root, out);
+    xml::writeDotNet(tree, root, out, indent);
     return true;
 }
 

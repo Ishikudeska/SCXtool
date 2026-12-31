@@ -13,6 +13,7 @@
 #include "core/pipeline/Extraction.h"
 #include "core/text/IniFile.h"
 #include "core/user/UserIni.h"
+#include "core/util/Discard.h"
 #include "core/util/OneDrive.h"
 
 #include <QClipboard>
@@ -255,7 +256,7 @@ QString AppController::dataForgeStatus() const
     const QString p4k = p4kPath();
     if (p4k.isEmpty() || !QFileInfo::exists(p4k))
         return QStringLiteral("noarchive");
-    if (!QFileInfo(dataForgeRecordsDir(dataForgeDir())).isDir())
+    if (!dataForgeRecordsExist(dataForgeDir()))
         return QStringLiteral("missing");
     return dataForgeCacheIsFresh(p4k, dataForgeDir()) ? QStringLiteral("fresh") : QStringLiteral("stale");
 }
@@ -405,7 +406,7 @@ void AppController::setLanguage(const QString &language)
             loadEntries(text("dialogs.merging_sources"));
             return;
         }
-        if (enhancementsFresh() || !QFileInfo(dataForgeRecordsDir(dataForgeDir())).isDir()) {
+        if (enhancementsFresh() || !dataForgeRecordsExist(dataForgeDir())) {
             loadEntries(text("dialogs.merging_sources"));
             return;
         }
@@ -437,6 +438,8 @@ void AppController::startup()
         return;
     startupDone_ = true;
     qCInfo(lcApp).noquote() << buildInfo();
+    discard::sweep(dataForgeDir());
+    discard::sweep(QDir(dataForgeDir()).filePath(QStringLiteral("raw")));
     if (updates_->enabled())
         updates_->check(false);
     warnIfOneDrive();
@@ -886,7 +889,7 @@ void AppController::clearCache()
         prompts_->confirm(
             text("dialogs.dataforge_cache_title"), text("dialogs.dataforge_cache_body"),
             [this, deleted, failed, finish]() mutable {
-                if (QDir(dataForgeDir()).removeRecursively())
+                if (discard::moveAsideAndDelete(dataForgeDir()))
                     deleted << QStringLiteral("dataforge/");
                 else
                     failed << QStringLiteral("dataforge/");
@@ -1058,7 +1061,7 @@ void AppController::writeEnhancementsStamp()
 
 void AppController::generateEnhancements()
 {
-    if (!QFileInfo(dataForgeRecordsDir(dataForgeDir())).isDir() || dataForgeStatus() == u"stale") {
+    if (!dataForgeRecordsExist(dataForgeDir()) || dataForgeStatus() == u"stale") {
         if (p4kStatus() == u"noarchive") {
             simpleRunActive_ = false;
             prompts_->warning(text("extract.path_required_title"), text("extract.path_required_body"));

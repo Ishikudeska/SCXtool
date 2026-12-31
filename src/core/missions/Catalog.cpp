@@ -85,8 +85,8 @@ class Builder
 public:
     Builder(const CatalogSources &sources, const enh::RecordStore &store);
 
-    void addBrokerEntry(const QString &file);
-    void addContractGenerator(const QString &file);
+    void addBrokerEntry(const QString &file, const XmlDoc &doc);
+    void addContractGenerator(const QString &file, const XmlDoc &doc);
     Catalog take();
 
 private:
@@ -134,7 +134,7 @@ Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
 
     if (store.dirExists(QStringLiteral("missiontype")))
         for (const auto files = store.rglob(QStringLiteral("missiontype")); const QString &file : files) {
-            const XmlDoc doc = XmlDoc::load(file);
+            const XmlDoc doc = store.load(file);
             if (!doc || getOr(doc.root(), "__type") != "MissionType")
                 continue;
             QString name = loc_(qs(getOr(doc.root(), "LocalisedTypeName")));
@@ -145,7 +145,7 @@ Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
     if (store.dirExists(QStringLiteral("missiondata/pu_organizations")))
         for (const auto files = store.rglob(QStringLiteral("missiondata/pu_organizations"));
              const QString &file : files) {
-            const XmlDoc doc = XmlDoc::load(file);
+            const XmlDoc doc = store.load(file);
             if (!doc || getOr(doc.root(), "__type") != "MissionOrganization")
                 continue;
             Organization &org = organizations_[qs(getOr(doc.root(), "__ref"))];
@@ -168,7 +168,7 @@ Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
     if (store.dirExists(QStringLiteral("contracts/contracttemplates")))
         for (const auto files = store.rglob(QStringLiteral("contracts/contracttemplates"));
              const QString &file : files)
-            if (XmlDoc doc = XmlDoc::load(file))
+            if (XmlDoc doc = store.load(file))
                 templates_.insert(qs(getOr(doc.root(), "__ref")), std::move(doc));
 
     reputation_ = enh::buildReputationLookup(store);
@@ -178,7 +178,7 @@ Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
         if (!store.dirExists(QLatin1StringView(dir)))
             return;
         for (const auto files = store.rglob(QLatin1StringView(dir)); const QString &file : files) {
-            const XmlDoc doc = XmlDoc::load(file);
+            const XmlDoc doc = store.load(file);
             if (!doc || getOr(doc.root(), "__type") != type)
                 continue;
             QString name = loc_(qs(getOr(doc.root(), nameAttr)));
@@ -211,7 +211,7 @@ Builder::Builder(const CatalogSources &sources, const enh::RecordStore &store)
             const QString item = itemFiles.value(stem);
             if (item.isEmpty() || itemNames.contains(stem))
                 continue;
-            const XmlDoc doc = XmlDoc::load(item);
+            const XmlDoc doc = store.load(item);
             QString name;
             enh::forEachElement(doc.root(), [&](Node el) {
                 const std::string_view key = getOr(el, "Name");
@@ -479,9 +479,8 @@ void Builder::finish(Mission &m, const Tokens &t, const QString &nameHints)
     catalog_.missions.push_back(std::move(m));
 }
 
-void Builder::addBrokerEntry(const QString &file)
+void Builder::addBrokerEntry(const QString &file, const XmlDoc &doc)
 {
-    const XmlDoc doc = XmlDoc::load(file);
     if (!doc)
         return;
     const Node root = doc.root();
@@ -531,9 +530,8 @@ void Builder::addBrokerEntry(const QString &file)
     finish(m, t, m.id);
 }
 
-void Builder::addContractGenerator(const QString &file)
+void Builder::addContractGenerator(const QString &file, const XmlDoc &doc)
 {
-    const XmlDoc doc = XmlDoc::load(file);
     if (!doc)
         return;
     const QStringList parts = relative(file).split(u'/');
@@ -661,17 +659,18 @@ Catalog buildCatalog(const CatalogSources &sources, const std::atomic<bool> *can
 {
     const auto store = enh::RecordStore::scan(sources.recordsDir);
     Builder builder(sources, *store);
-    const auto each = [&](const QString &dir, void (Builder::*add)(const QString &)) {
+    const auto each = [&](const QString &dir, void (Builder::*add)(const QString &, const XmlDoc &)) {
         if (!store->dirExists(dir))
             return;
-        for (const auto files = store->rglob(dir); const QString &file : files) {
+        store->forEachDoc(store->rglob(dir), [&](const QString &file, const XmlDoc &doc) {
             if (cancelled(cancel))
-                return;
+                return false;
             try {
-                (builder.*add)(file);
+                (builder.*add)(file, doc);
             } catch (const std::exception &) {
             }
-        }
+            return true;
+        });
     };
     each(QStringLiteral("missionbroker/pu_missions"), &Builder::addBrokerEntry);
     each(QStringLiteral("contracts/contractgenerator"), &Builder::addContractGenerator);

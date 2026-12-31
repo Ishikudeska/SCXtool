@@ -28,6 +28,9 @@ add_library(scengine STATIC
     zip/ZipWriter.h
     zip/ZipWriter.cpp
 
+    pack/Pack.h
+    pack/Pack.cpp
+
     xml/XmlTree.h
     xml/XmlTree.cpp
     xml/DotNetXmlWriter.h

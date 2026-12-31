@@ -77,9 +77,10 @@ void appendCData(std::string &out, std::string_view text)
     out += "]]>";
 }
 
-void writeElement(const XmlTree &tree, XmlTree::NodeId node, int depth, bool parentMixed, std::string &out)
+void writeElement(const XmlTree &tree, XmlTree::NodeId node, int depth, bool parentMixed, bool pretty,
+                  std::string &out)
 {
-    if (depth > 0 && !parentMixed)
+    if (pretty && depth > 0 && !parentMixed)
         indent(out, depth);
     out.push_back('<');
     out += tree.name(node);
@@ -102,10 +103,10 @@ void writeElement(const XmlTree &tree, XmlTree::NodeId node, int depth, bool par
             appendCData(out, tree.text(c));
             mixed = true;
         } else {
-            writeElement(tree, c, depth + 1, mixed, out);
+            writeElement(tree, c, depth + 1, mixed, pretty, out);
         }
     }
-    if (!mixed)
+    if (pretty && !mixed)
         indent(out, depth);
     out += "</";
     out += tree.name(node);
@@ -141,9 +142,9 @@ std::optional<std::string> checkPart(std::string_view part)
 
 }
 
-void writeDotNet(const XmlTree &tree, XmlTree::NodeId root, std::string &out)
+void writeDotNet(const XmlTree &tree, XmlTree::NodeId root, std::string &out, bool indent)
 {
-    writeElement(tree, root, 0, false, out);
+    writeElement(tree, root, 0, false, indent, out);
 }
 
 void appendLatin1AsUtf8(std::string &out, std::string_view latin1)

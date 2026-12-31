@@ -294,7 +294,7 @@ void FpsLoadoutController::build()
 {
     const QString records = dataForgeRecordsDir(app().dataForgeDir());
     builtKey_ = sourceKey();
-    if (!QFileInfo(records).isDir()) {
+    if (!dataForgeRecordsExist(app().dataForgeDir())) {
         pending_ = currentEntries();
         kit_ = Kit();
         catalog_.reset();
